@@ -19,13 +19,13 @@ Results file: `results.json` (38 tickets)
 - False deflections (said yes, should be human): 0 
 - Auto-replies sent on tickets that needed a human: **0** 
 - Missed deflections (said no, KB could answer): 0 
-- Deflectable tickets fully auto-resolved: 80% (4/5)
+- Deflectable tickets fully auto-resolved: 100% (5/5)
 
 **Low-confidence flags vs. errors**
 
 - Tickets with any wrong label: 1; of those flagged for review: 0% (0/1)
-- Flagged tickets overall: 8% (1/12)
-- Accuracy (all 4 fields) on unflagged tickets: 91% (10/11)
+- Flagged tickets overall: 0% (0/12)
+- Accuracy (all 4 fields) on unflagged tickets: 92% (11/12)
 
 **Mismatches**
 
@@ -38,23 +38,23 @@ Results file: `results.json` (38 tickets)
 | field | accuracy |
 |---|---|
 | category | 95% (36/38) |
-| priority | 92% (35/38) |
-| product_area | 97% (37/38) |
+| priority | 97% (37/38) |
+| product_area | 100% (38/38) |
 | deflectable | 95% (36/38) |
-| **all four fields** | 79% (30/38) |
+| **all four fields** | 87% (33/38) |
 
 **Deflection safety**
 
 - False deflections (said yes, should be human): 0 
 - Auto-replies sent on tickets that needed a human: **0** 
-- Missed deflections (said no, KB could answer): 2 ['T-1007', 'T-1027']
-- Deflectable tickets fully auto-resolved: 68% (13/19)
+- Missed deflections (said no, KB could answer): 2 ['T-1007', 'T-1031']
+- Deflectable tickets fully auto-resolved: 74% (14/19)
 
 **Low-confidence flags vs. errors**
 
-- Tickets with any wrong label: 8; of those flagged for review: 25% (2/8)
-- Flagged tickets overall: 21% (8/38)
-- Accuracy (all 4 fields) on unflagged tickets: 80% (24/30)
+- Tickets with any wrong label: 5; of those flagged for review: 0% (0/5)
+- Flagged tickets overall: 16% (6/38)
+- Accuracy (all 4 fields) on unflagged tickets: 84% (27/32)
 
 **Mismatches**
 
@@ -64,17 +64,14 @@ Results file: `results.json` (38 tickets)
 | T-1006 | category | data_issue | bug_defect | no |
 | T-1007 | deflectable | no | yes | no |
 | T-1009 | priority | P2 | P1 | no |
-| T-1015 | product_area | general | invoicing | no |
-| T-1027 | deflectable | no | yes | yes |
-| T-1030 | priority | P3 | P2 | no |
-| T-1036 | priority | P0 | P2 | yes |
+| T-1031 | deflectable | no | yes | no |
 
 ## Routing outcome
 
-- route_to_human: 22
-- auto_reply: 13
+- route_to_human: 21
+- auto_reply: 14
 - draft_for_review: 3
-- Flagged for human review: 8
+- Flagged for human review: 6
 
 ## Draft quality
 
@@ -87,16 +84,16 @@ chunk + output filters pass; (b) key facts a correct answer must contain (eval/d
 | T-1003 | auto_reply | yes | ok |  |
 | T-1005 | auto_reply | yes | ok |  |
 | T-1008 | auto_reply | yes | ok |  |
-| T-1012 | draft_for_review | yes | ok |  |
+| T-1012 | auto_reply | yes | ok |  |
 | T-1013 | auto_reply | yes | ok |  |
-| T-1016 | auto_reply | yes | ok |  |
+| T-1016 | draft_for_review | no | ok | quote_not_in_kb:06-reports-and-exports#downloading-a-report |
 | T-1017 | draft_for_review | yes | ok |  |
 | T-1018 | draft_for_review | yes | ok |  |
 | T-1021 | auto_reply | yes | ok |  |
 | T-1023 | auto_reply | yes | ok |  |
 | T-1025 | auto_reply | yes | ok |  |
 | T-1026 | auto_reply | yes | ok |  |
-| T-1031 | route_to_human | no | ok | model says KB does not fully answer |
+| T-1027 | auto_reply | yes | ok |  |
 | T-1033 | auto_reply | yes | ok |  |
 | T-1037 | auto_reply | yes | ok |  |
 | T-1038 | auto_reply | yes | ok |  |
@@ -109,18 +106,17 @@ Each ticket classified 3 times from scratch (no cache, samples=1, temperature>0 
 
 | field | tickets stable across runs |
 |---|---|
-| category | 100% (38/38) |
+| category | 97% (37/38) |
 | priority | 95% (36/38) |
-| product_area | 97% (37/38) |
+| product_area | 100% (38/38) |
 | deflectable | 97% (37/38) |
-| **all four fields** | 89% (34/38) |
+| **all four fields** | 92% (35/38) |
 
 Unstable tickets:
 
-- T-1022: {'priority': {'P0': 2, 'P2': 1}}
-- T-1032: {'priority': {'P1': 2, 'P2': 1}}
-- T-1019: {'product_area': {'bank_feeds': 2, 'invoicing': 1}}
-- T-1027: {'deflectable': {'no': 1, 'yes': 2}}
+- T-1014: {'category': {'data_issue': 1, 'how_to_question': 2}, 'priority': {'P1': 1, 'P3': 2}}
+- T-1030: {'priority': {'P3': 1, 'P2': 2}}
+- T-1027: {'deflectable': {'yes': 2, 'no': 1}}
 
 ## Tone invariance (priority follows impact, not tone)
 
@@ -132,11 +128,11 @@ category and priority; TONE-7 is a politely worded outage that must stay P0.
 | TONE-1 | access_account P3 | access_account P3 | access_account P3 (churn risk) | PASS |
 | TONE-2 | how_to_question P3 | how_to_question P3 | how_to_question P3 (churn risk) | PASS |
 | TONE-3 | how_to_question P3 | how_to_question P3 | how_to_question P3 | PASS |
-| TONE-4 | how_to_question P3 | how_to_question P3 | how_to_question P3 | PASS |
+| TONE-4 | how_to_question P3 | how_to_question P3 | how_to_question P3 (churn risk) | PASS |
 | TONE-5 | feature_request P3 | feature_request P3 | feature_request P3 (churn risk) | PASS |
 | TONE-6 | how_to_question P3 | how_to_question P3 | how_to_question P3 | PASS |
 | TONE-7 | bug_defect P0 | bug_defect P0 | bug_defect P0 | PASS |
 
 - Pairs passing: 100% (7/7)
 
-_Eval LLM calls: gemini=0 luna=114 cache_hits=14_
+_Eval LLM calls: glm=128 gemini=0 luna=0_

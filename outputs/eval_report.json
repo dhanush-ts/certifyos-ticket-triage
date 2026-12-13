@@ -17,18 +17,18 @@
     "n": 38,
     "accuracy": {
       "category": 0.9473684210526315,
-      "priority": 0.9210526315789473,
-      "product_area": 0.9736842105263158,
+      "priority": 0.9736842105263158,
+      "product_area": 1.0,
       "deflectable": 0.9473684210526315
     },
-    "exact_match": 0.7894736842105263,
+    "exact_match": 0.868421052631579,
     "false_deflections": [],
     "unsafe_auto_replies": [],
     "missed_deflections": [
       "T-1007",
-      "T-1027"
+      "T-1031"
     ],
-    "errors_flagged": "2/8"
+    "errors_flagged": "0/5"
   },
   "drafts": {
     "drafts": 17,
@@ -38,31 +38,29 @@
   },
   "consistency": {
     "runs": 3,
-    "stable_all_fields": 34,
+    "stable_all_fields": 35,
     "n": 38,
     "unstable": {
-      "T-1022": {
+      "T-1014": {
+        "category": {
+          "data_issue": 1,
+          "how_to_question": 2
+        },
         "priority": {
-          "P0": 2,
-          "P2": 1
+          "P1": 1,
+          "P3": 2
         }
       },
-      "T-1032": {
+      "T-1030": {
         "priority": {
-          "P1": 2,
-          "P2": 1
-        }
-      },
-      "T-1019": {
-        "product_area": {
-          "bank_feeds": 2,
-          "invoicing": 1
+          "P3": 1,
+          "P2": 2
         }
       },
       "T-1027": {
         "deflectable": {
-          "no": 1,
-          "yes": 2
+          "yes": 2,
+          "no": 1
         }
       }
     }

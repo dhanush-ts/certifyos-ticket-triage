@@ -133,6 +133,8 @@ because the review list is not empty.
 ### `triage/config.py` (≈40 lines)
 Just constants. `load_dotenv` reads `.env` so keys never live in code.
 - `GEMINI_MODEL = gemini-2.5-flash`: chosen because it was fast (~0.6 s) and stable. Newer previews returned 503 errors or took 38 s.
+- `GLM_MODEL = glm-5.3-abliterated` (primary since the T-1031 fix): Google now serves `gemini-3.5-flash-lite` under the
+  `gemini-2.5-flash` name, and that model auto-replied T-1031; GLM followed the "KB must name the exact value" rule.
 - `GEMINI_RPM = 14`: stays under the free tier's 15/min.
 - `SAMPLES = 3`, `SAMPLE_TEMPERATURE = 0.7`: the self-consistency votes.
 - `TOP_K = 4`: KB chunks shown to the model.

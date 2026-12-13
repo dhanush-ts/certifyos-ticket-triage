@@ -5,8 +5,10 @@ decide.** The LLM does the language work (understanding the ticket, writing the 
 does the safety work: redacting card data and secrets before any LLM call, enforcing the taxonomy's hard
 rules, verifying every citation, and deciding what reaches a customer.
 
-- **Model:** Gemini 2.5 Flash, strict JSON schema validated by pydantic; Luna (GPT on Azure) as automatic
-  fallback.
+- **Model:** GLM 5.3 (via RouterHub), JSON validated against a strict pydantic schema; Gemini, then Luna
+  (GPT on Azure), as automatic fallbacks. I started on Gemini 2.5 Flash, but Google began serving
+  `gemini-3.5-flash-lite` under that name, and it auto-replied T-1031 ("40 currencies" read as "yes, CAD").
+  No prompt wording fixed that; GLM follows the rule (T-1031 routed to a human in 4/4 full runs).
 - **Retrieval:** Gemini embeddings over 37 KB sections. It runs *before* classification so the model can judge
   whether the KB really answers the ticket. Embeddings are multilingual (the Spanish ticket works).
 - **Pipeline, not an autonomous agent:** every ticket takes the same steps, so each step can be tested and every
@@ -20,11 +22,11 @@ rules, verifying every citation, and deciding what reaches a customer.
 |---|---|
 | Official labels, all 4 fields | **92% exact (11/12)**; priority, area, deflectable 100% |
 | Auto-replies on tickets that needed a human | **0** |
-| Drafts | 17/17 contain required facts; 16/17 grounded (the 17th was correctly withheld) |
-| Consistency, 3 uncached runs | 89% of tickets identical on all fields (run on Luna: Gemini's daily quota was spent) |
+| Drafts | 17/17 contain required facts; 16/17 grounded (the 17th was held for review, not sent) |
+| Consistency, 3 fresh runs | 92% of tickets (35/38) identical on all fields |
 | Tone check | 7/7 calm/angry pairs keep the same priority (a polite outage stays P0) |
 
-Outcome: 13 `auto_reply`, 3 `draft_for_review`, 22 `route_to_human`. Caveat: I clarified prompt rules after
+Outcome: 14 `auto_reply`, 3 `draft_for_review`, 21 `route_to_human`. Caveat: I clarified prompt rules after
 seeing the 12 labeled tickets (wording taken from the taxonomy), so that score is optimistic.
 
 **Low confidence = any review reason**, and any reason blocks `auto_reply`. A ticket is flagged if:
@@ -43,7 +45,7 @@ Gap: the flags catch few of the remaining *confident* label disagreements; there
 
 **Tradeoffs**
 - **Safety over deflection rate.** T-1031: the KB says "40 currencies" but never lists CAD or EUR, so we
-  route instead of guessing.
+  route instead of guessing (prompt rule: every specific value asked about must be written in the KB).
 - **Three votes** cost about 2.5× more classification calls (we stop early when the first two agree), but give
   a real uncertainty signal.
 - **The verbatim-quote check** is cheap and deterministic; it can over-flag a correct paraphrase, but only in
@@ -52,11 +54,15 @@ Gap: the flags catch few of the remaining *confident* label disagreements; there
 **Label disagreements:** the one official miss (T-1004: `bug_defect` vs `data_issue`) is a borderline case,
 argued both ways in [eval.md](eval.md).
 
-**Cost and latency.** About 2.6 calls per ticket (≈4.4k input / 0.6k output tokens), roughly **$0.003 per
-ticket**. The free tier (15 requests/min) takes about 8 minutes for 38 tickets; with paid quotas a ticket takes
-3–6 s and throughput scales with workers. During this exercise, retries, a
-daily-quota circuit breaker and the Luna fallback absorbed Gemini 503s and quota exhaustion with zero failed
-tickets.
+**Cost and latency.** About 2.6 calls per ticket (≈5.6k input / 0.9k output tokens), roughly **$0.0034 per
+ticket** on GLM ($0.13 for all 38, checked against the account balance). GLM reasons before answering, so one
+ticket takes 20–40 s; 38 tickets take about 5 minutes with 4 in parallel, and throughput scales with workers.
+During this exercise, retries, a daily-quota circuit breaker and the fallback chain absorbed provider 503s and
+quota exhaustion with zero failed tickets.
+
+**Lesson: models change under a fixed name.** The same code and prompt gave different answers once the
+provider swapped the model behind `gemini-2.5-flash`. In production: pin exact model versions, log which model
+answered each call, and re-run the eval (`eval.py`) before any model or prompt change ships.
 
 **At 10× / 100×**
 - **Quotas:** paid tier, queue, per-provider rate limits and circuit breakers.
@@ -66,16 +72,17 @@ tickets.
 
 **Production deployment.** The same pipeline code, made event-driven: *helpdesk webhook → API → queue →
 stateless workers → write back.* Tickets are asynchronous, so seconds of latency are fine. The queue keeps
-the helpdesk independent of LLM outages and absorbs spikes. Google Cloud, because the model is Gemini:
+the helpdesk independent of LLM outages and absorbs spikes. Shown on Google Cloud (the embeddings are
+Gemini); the same shape maps to AWS as API Gateway → SQS → Lambda/ECS, with Bedrock for the model:
 
 | Piece | Runs on | Why |
 |---|---|---|
 | Webhook intake | Cloud Run (FastAPI) | validates, enqueues, returns in ms; scales to zero |
 | Queue | Pub/Sub | retries + dead-letter queue; a failed ticket is never lost |
 | Workers | Cloud Run, the `triage` package + DeBERTa in the image | stateless, autoscaled, capped by LLM quota |
-| LLM | Gemini on Vertex AI, Luna fallback | paid quota, SLA, data stays in region |
+| LLM | a model hosted in our cloud account (e.g. Vertex AI), re-validated with `eval.py` | paid quota, SLA, data stays in region; GLM via a third-party router is fine for this demo's fictional data, not for real customers |
 | Results, audit, KB vectors | Cloud SQL Postgres + pgvector | one database for everything |
-| Cache, rate limits | Memorystore (Redis) | shared across workers (replaces the disk cache) |
+| Embedding cache, rate limits | Memorystore (Redis) | shared across workers (replaces the local file) |
 | KB | Markdown in git | reviewed like code; CI re-embeds on merge |
 | Secrets | Secret Manager | no keys in code or images |
 | Observability | Cloud Monitoring + LLM traces (e.g. Langfuse) | every prompt, vote and decision traceable |
@@ -87,5 +94,5 @@ category only after shadow mode shows precision ≥ 98%.
 - **Monitoring:** reopen rate and CSAT on auto-replies, agent edits on drafts, flag/fallback rates, p95
   latency, cost per ticket, category drift.
 - **Guardrails:** scrub PII from logs; LLM-as-judge on a sample of replies.
-- **CI/CD (GitHub Actions):** 62 offline tests on every PR; an eval on a gold set grown from agent
+- **CI/CD (GitHub Actions):** 84 offline tests on every PR; an eval on a gold set grown from agent
   corrections blocks deploys on regressions; prompt and model versioned together; canary releases.

@@ -9,6 +9,8 @@ rules, verifying every citation, and deciding what reaches a customer.
   fallback.
 - **Retrieval:** Gemini embeddings over 37 KB sections. It runs *before* classification so the model can judge
   whether the KB really answers the ticket. Embeddings are multilingual (the Spanish ticket works).
+- **Pipeline, not an autonomous agent:** every ticket takes the same steps, so each step can be tested and every
+  decision explained. The model never chooses its own actions or skips a check.
 - **Framework:** plain Python. Six fixed steps are easier to test and change live than a framework's
   abstractions.
 
@@ -47,10 +49,8 @@ Gap: the flags catch few of the remaining *confident* label disagreements; there
 - **The verbatim-quote check** is cheap and deterministic; it can over-flag a correct paraphrase, but only in
   the safe direction.
 
-**Label disagreements**
-- **T-1014:** a payment hold isn't a `data_issue` (nothing about the data is wrong).
-- **T-1004:** a feed delayed past its documented window is arguably a `bug_defect`.
-- More are in the notes column of `eval/author_labels.csv`.
+**Label disagreements:** the one official miss (T-1004: `bug_defect` vs `data_issue`) is a borderline case,
+argued both ways in [eval.md](eval.md).
 
 **Cost and latency.** About 2.6 calls per ticket (≈4.4k input / 0.6k output tokens), roughly **$0.003 per
 ticket**. The free tier (15 requests/min) takes about 8 minutes for 38 tickets; with paid quotas a ticket takes
@@ -59,17 +59,33 @@ daily-quota circuit breaker and the Luna fallback absorbed Gemini 503s and quota
 tickets.
 
 **At 10× / 100×**
-- **Quotas:** paid tier plus a job queue, per-provider rate limits and circuit breakers.
-- **Cost:** adaptive voting (1 call when the case is clear, 3 when uncertain).
-- **Cache:** Redis instead of disk.
-- **KB growth:** a vector DB, hybrid BM25 + embeddings, and a reranker.
+- **Quotas:** paid tier, queue, per-provider rate limits and circuit breakers.
+- **Cost:** adaptive voting (1 call when clear, 3 when uncertain).
+- **KB growth:** pgvector, hybrid BM25 + embeddings, a reranker.
 - **Outage storms:** cluster duplicates (T-1009 ↔ T-1034 are already linked) and answer the incident once.
 
+**Production deployment.** The same pipeline code, made event-driven: *helpdesk webhook → API → queue →
+stateless workers → write back.* Tickets are asynchronous, so seconds of latency are fine. The queue keeps
+the helpdesk independent of LLM outages and absorbs spikes. Google Cloud, because the model is Gemini:
+
+| Piece | Runs on | Why |
+|---|---|---|
+| Webhook intake | Cloud Run (FastAPI) | validates, enqueues, returns in ms; scales to zero |
+| Queue | Pub/Sub | retries + dead-letter queue; a failed ticket is never lost |
+| Workers | Cloud Run, the `triage` package + DeBERTa in the image | stateless, autoscaled, capped by LLM quota |
+| LLM | Gemini on Vertex AI, Luna fallback | paid quota, SLA, data stays in region |
+| Results, audit, KB vectors | Cloud SQL Postgres + pgvector | one database for everything |
+| Cache, rate limits | Memorystore (Redis) | shared across workers (replaces the disk cache) |
+| KB | Markdown in git | reviewed like code; CI re-embeds on merge |
+| Secrets | Secret Manager | no keys in code or images |
+| Observability | Cloud Monitoring + LLM traces (e.g. Langfuse) | every prompt, vote and decision traceable |
+
+Results go back to the helpdesk as tags, an internal note and a suggested macro. Auto-send is enabled per
+category only after shadow mode shows precision ≥ 98%.
+
 **Production next**
-- **Monitoring:** reopen rate and CSAT on auto-replies, agent edit-distance on drafts, flag/fallback rates,
-  p95 latency, cost per ticket, category drift.
-- **Rollout:** shadow mode first, then enable auto-reply per category once precision is ≥ 98%.
+- **Monitoring:** reopen rate and CSAT on auto-replies, agent edits on drafts, flag/fallback rates, p95
+  latency, cost per ticket, category drift.
 - **Guardrails:** scrub PII from logs; LLM-as-judge on a sample of replies.
-- **CI/CD:** run the 27 offline tests on every PR; a nightly eval on a gold set grown from agent corrections
-  that blocks deploys on regressions; prompt and model versioned together with canary releases.
-- **Integration:** Jira is implemented (`--push-jira`); the help-desk (tags, notes, macros) is next.
+- **CI/CD (GitHub Actions):** 62 offline tests on every PR; an eval on a gold set grown from agent
+  corrections blocks deploys on regressions; prompt and model versioned together; canary releases.

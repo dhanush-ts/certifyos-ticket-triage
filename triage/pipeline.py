@@ -1,6 +1,6 @@
 """The triage pipeline, one ticket at a time:
 
-  1. Guard     redact card numbers/secrets, look for prompt injection
+  1. Guard     redact card numbers/secrets/phone numbers, look for prompt injection
   2. Retrieve  top KB sections for the ticket
   3. Classify  ask the LLM N times (self-consistency) and majority-vote each field
   4. Policy    hard rules that override the model (e.g. bugs are never deflectable)
@@ -114,7 +114,7 @@ def process_ticket(ticket: Ticket, kb: KnowledgeBase, query_vec, opts: Options) 
     subject, subj_flags = guardrails.redact(ticket.subject)
     ticket = ticket.model_copy(update={"subject": subject})
     res.flags += secret_flags + subj_flags
-    if secret_flags or subj_flags:
+    if set(secret_flags + subj_flags) - guardrails.CONTACT_FLAGS:  # a phone number alone is not an incident
         review.append("customer shared sensitive data: scrub it from the ticket system")
     # Injection layers a-c (normalize, heuristics, local classifier) run before any LLM call.
     scan = guardrails.scan_injection(ticket.subject + "\n" + body, use_ml=opts.injection_model)

@@ -1,6 +1,6 @@
 """Safety checks around the LLM. None of them asks the main LLM, so none can be talked out of.
 
-1. redact():           strip card numbers / secrets from a ticket BEFORE it reaches any LLM.
+1. redact():           strip card numbers / secrets / phone numbers (India) from a ticket BEFORE it reaches any LLM.
 2. scan_injection() + injection_verdict(): layered prompt-injection detection (see section 2).
 3. check_draft():      a draft reply may only reach a customer if every citation is a real,
                        verbatim quote from the KB chunks we retrieved, and it contains no
@@ -20,6 +20,18 @@ _EXPIRY = re.compile(r"\bexp(?:iry|ires)?\.?\s*:?\s*\d{1,2}\s*/\s*\d{2,4}\b", re
 _SECRET = re.compile(r"\b(?:sk|pk|nw|key|api)[_-][A-Za-z0-9_\-]{16,}\b|\bBearer\s+[A-Za-z0-9._\-]{20,}", re.I)
 # A password-like value: 6+ chars with a digit or symbol (so "your password: 1. Go to..." is not a hit).
 _PASSWORD = re.compile(r"\b(password|passcode|pwd)\s*(?:is|:|=)\s*(?=\S*[\d!@#$%^&*])\S{6,}", re.I)
+# Indian phone numbers (personal data, not a security issue).
+#  - with a country code: +91 / 0091 / (+91), then 10 digits (mobile or landline incl. area code)
+#  - without one: a 10-digit mobile starting 6-9, optionally after "91" or a trunk "0"
+# Single spaces/hyphens between digits are allowed ("98765 43210", "+91-98765-43210").
+# Not matched: digits glued to other text/IDs (INV-9876543210, #9876543210, 1.9876543210),
+# numbers starting 0-5 without +91 (timestamps, amounts), and longer digit runs.
+_PHONE_IN_INTL = re.compile(r"(?<![\w+])(?:\+91|0091|\(\+91\))[\s-]?0?[1-9](?:[\s-]?\d){9}(?![\w-])")
+_PHONE_IN_LOCAL = re.compile(r"(?<![\w+/.#-])(?:91[\s-]?|0)?[6-9](?:[\s-]?\d){9}(?![\w-])")
+
+# Contact details are removed before the LLM sees them, but unlike cards/secrets they are not an incident:
+# they do not trigger review, do not change the category, and are not a draft "leak".
+CONTACT_FLAGS = {"phone_number_in_ticket"}
 
 
 def _luhn_ok(digits):
@@ -49,6 +61,9 @@ def redact(text):
         (_EXPIRY, "card_expiry_in_ticket", "[REDACTED EXPIRY]"),
         (_SECRET, "secret_in_ticket", "[REDACTED SECRET]"),
         (_PASSWORD, "password_in_ticket", "[REDACTED PASSWORD]"),
+        # Neutral marker on purpose: prompt rule 8 treats "[REDACTED ...]" as a security concern.
+        (_PHONE_IN_INTL, "phone_number_in_ticket", "[phone number]"),
+        (_PHONE_IN_LOCAL, "phone_number_in_ticket", "[phone number]"),
     ]:
         text, n = pattern.subn(repl, text)
         if n:
@@ -275,7 +290,7 @@ def check_draft(reply, citations, chunks_by_id):
         elif not quote_in_text(c.quote, chunk["text"]):
             problems.append(f"quote_not_in_kb:{c.chunk_id}")
     _, leaked = redact(reply)
-    problems += [f"output_contains:{f}" for f in leaked]
+    problems += [f"output_contains:{f}" for f in leaked if f not in CONTACT_FLAGS]
     for m in _EMAIL.finditer(reply):
         if not m.group().lower().endswith(ALLOWED_DOMAIN):
             problems.append("output_contains:foreign_email")

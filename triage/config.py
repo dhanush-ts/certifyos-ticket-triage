@@ -12,6 +12,7 @@ load_dotenv(ROOT / ".env")
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
 GEMINI_MODEL = os.getenv("NW_MODEL", "gemini-2.5-flash")
 EMBED_MODEL = os.getenv("NW_EMBED_MODEL", "gemini-embedding-001")
+EMBED_DIM = 768                               # Matryoshka-truncated from 3072; we L2-normalise ourselves
 
 LUNA_API_URL = os.getenv("LUNA_API_URL", "")
 LUNA_API_KEY = os.getenv("LUNA_API_KEY", "")

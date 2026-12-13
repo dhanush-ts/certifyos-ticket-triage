@@ -3,6 +3,8 @@
 Search uses Gemini embeddings (multilingual, so a Spanish ticket still finds English
 articles). If embeddings are unavailable we fall back to simple keyword overlap,
 so the pipeline never stops just because retrieval degraded.
+
+Embeddings are cached per text (see embed_cached): only new or edited KB sections are ever re-embedded.
 """
 import hashlib
 import json
@@ -54,22 +56,16 @@ class KnowledgeBase:
             self.degraded = True
 
     def _chunk_vectors(self):
-        texts = [c["text"] for c in self.chunks]
-        digest = hashlib.sha256(json.dumps([config.EMBED_MODEL, texts]).encode()).hexdigest()[:16]
-        path = config.CACHE_DIR / f"kb_vectors_{digest}.npy"
-        if path.exists():
-            return np.load(path)
-        vecs = _normalize(np.array(llm.embed(texts, "RETRIEVAL_DOCUMENT")))
-        path.parent.mkdir(parents=True, exist_ok=True)
-        np.save(path, vecs)
-        return vecs
+        # prune=True: vectors of deleted/edited sections are dropped from the store.
+        return _normalize(np.array(embed_cached([c["text"] for c in self.chunks], "RETRIEVAL_DOCUMENT",
+                                                prune=True, label="KB sections")))
 
     def embed_queries(self, queries):
         """Embed many queries in one batch. Returns None if embeddings are unavailable."""
         if self.vectors is None:
             return None
         try:
-            return _normalize(np.array(llm.embed(queries, "RETRIEVAL_QUERY")))
+            return _normalize(np.array(embed_cached(queries, "RETRIEVAL_QUERY")))
         except Exception as e:
             print(f"[kb] query embedding failed, using keyword search ({str(e)[:80]})")
             self.degraded = True
@@ -84,6 +80,32 @@ class KnowledgeBase:
             sims = np.array([len(q & _words(c["text"])) / (len(q) or 1) for c in self.chunks])
         top = np.argsort(-sims)[:k]
         return [{**self.chunks[i], "sim": round(float(sims[i]), 3)} for i in top]
+
+
+def embed_cached(texts, task_type, prune=False, label=""):
+    """Embed only texts we have never embedded before; reuse stored vectors for the rest.
+
+    Vectors are stored per text, keyed by the sha256 of the text, in one JSON file per
+    (model, dimensions, task). So adding a KB file embeds only its sections, editing a section
+    re-embeds only that section, and an unchanged KB costs zero API calls.
+    prune=True drops stored vectors that are no longer in `texts` (deleted or edited sections).
+    """
+    path = config.CACHE_DIR / "embeddings" / f"{config.EMBED_MODEL}-{config.EMBED_DIM}-{task_type}.json"
+    store = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    keys = [hashlib.sha256(t.encode("utf-8")).hexdigest() for t in texts]
+    missing = list(dict.fromkeys(k for k in keys if k not in store))  # unique, in order
+    if missing:
+        text_of = dict(zip(keys, texts))
+        store.update(zip(missing, llm.embed([text_of[k] for k in missing], task_type)))
+    if label:
+        print(f"[kb] {label}: {len(set(keys)) - len(missing)} unchanged (reused), {len(missing)} new/changed (embedded)")
+    stale = prune and len(store) > len(set(keys))
+    if stale:
+        store = {k: store[k] for k in keys}
+    if missing or stale:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(store), encoding="utf-8")
+    return [store[k] for k in keys]
 
 
 def _normalize(m):

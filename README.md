@@ -79,7 +79,7 @@ ticket ─► 1 Guard ─► 2 Retrieve ─► 3 Classify ×N ─► 4 Policy �
 
 | step | file | what it does |
 |---|---|---|
-| 1 Guard | `triage/guardrails.py` | Redacts card numbers (Luhn-checked), CVV, expiry, API keys and passwords **before** any LLM sees the ticket. Layered prompt-injection detection (see below), and fake `<ticket>`/`<system>` tags in ticket text are neutralised. |
+| 1 Guard | `triage/guardrails.py` | Redacts card numbers (Luhn-checked), CVV, expiry, API keys, passwords and Indian phone numbers **before** any LLM sees the ticket. Layered prompt-injection detection (see below), and fake `<ticket>`/`<system>` tags in ticket text are neutralised. |
 | 2 Retrieve | `triage/kb.py` | Splits `kb/*.md` into sections (37 chunks) and ranks them by embedding similarity. Embeddings are multilingual, so the Spanish ticket finds the English article. If embeddings fail, it falls back to keyword overlap. |
 | 3 Classify | `triage/pipeline.py`, `triage/prompts.py` | The LLM returns strict JSON (pydantic schema) with the 4 labels and its reasoning. It runs N=3 times at temperature 0.7 and each field is majority-voted. If the first two votes agree, the third is skipped. Ties break to the safe side (`no`, more urgent priority). |
 | 4 Policy | `triage/pipeline.py` `apply_policy` | Deterministic rules the model can't override: only `how_to_question` / `access_account` can be deflectable, P0/P1 always go to a human, and how-to questions and feature requests are P3 (tone can't escalate them). |

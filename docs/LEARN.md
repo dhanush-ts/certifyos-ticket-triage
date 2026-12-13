@@ -186,9 +186,13 @@ Pydantic models = the contracts.
 ### `triage/kb.py` (≈90 lines)
 - `load_chunks()`: splits each article on `## ` headings. Each chunk's text starts with
   "Article > Section" so the model sees context.
-- `KnowledgeBase.__init__`: embeds all chunks once and **caches the vectors to `.cache/*.npy`**
-  (keyed by a hash of the KB text, so editing an article re-embeds automatically). If embedding fails
+- `KnowledgeBase.__init__`: gets a vector for every chunk through `embed_cached()`. If embedding fails
   → `degraded=True` → keyword search.
+- `embed_cached()`: stores **one vector per text**, keyed by the sha256 of that text, in
+  `.cache/embeddings/<model>-<dims>-<task>.json`. Only texts not in the store are sent to the API: a new
+  file embeds only its sections, an edited section re-embeds only itself, an unchanged KB makes **zero**
+  calls. Deleted/edited sections are pruned from the store. Each run prints
+  `[kb] KB sections: 37 unchanged (reused), 0 new/changed (embedded)`. Ticket queries use the same cache.
 - `search()`: `self.vectors @ query_vec` = cosine with every chunk (vectors are normalized) → top-k.
   Keyword fallback = share of query words that appear in the chunk.
 **Why section-level chunks?** The KB is tiny (8 articles). A section is one self-contained answer, so
@@ -196,7 +200,11 @@ it's big enough for context and small enough to be precise. Whole articles would
 sentences would lose context.
 
 ### `triage/guardrails.py` (≈120 lines): no LLM, pure code
-1. `redact()`: regexes for cards (+ Luhn), CVV, expiry, API keys/Bearer tokens and passwords.
+1. `redact()`: regexes for cards (+ Luhn), CVV, expiry, API keys/Bearer tokens, passwords and **Indian
+   phone numbers** (+91/0091/(+91) + 10 digits, or a bare 10-digit mobile starting 6-9; IDs like
+   `INV-9876543210`, amounts and dates are left alone). Phones become a neutral `[phone number]` and the flag
+   `phone_number_in_ticket`. They are personal data, not an incident (`CONTACT_FLAGS`): no review reason,
+   no security_privacy category, not a draft "leak". Only cards/secrets/passwords trigger review.
    Runs **before** the LLM, so sensitive data never leaves our system. Flags name *what* was found, never the value.
 2. **Prompt-injection detection: 4 layers, no extra API calls.** Based on the OWASP LLM Prompt Injection
    cheat sheet, Microsoft's "Spotlighting" work and tools like Rebuff/LLM Guard. They all agree there is no
@@ -363,7 +371,7 @@ Read the final numbers from `outputs/eval_report.md` and `WRITEUP.md`. Roughly:
 | "Add a sentiment field" | `schemas.py` `Classification` (add `sentiment: Literal[...]`) + `TicketResult` + one line in `process_ticket` copying it + a CSV column in `run.py` |
 | "Make P1 also auto-reply" | `apply_policy` in `pipeline.py` (explain why you'd push back) |
 | "Use a different model" | `NW_MODEL=...` env var, or `config.py` |
-| "Add a new KB article" | Drop a `.md` in `kb/`. Chunks are re-embedded automatically (the cache key is a hash of the KB text) |
+| "Add a new KB article" | Drop a `.md` in `kb/`. Only the new/changed sections are embedded (per-text sha256 cache); everything else is reused |
 | "Route Spanish tickets to a Spanish queue" | In `process_ticket` after voting: `if res.language == "es": res.route_queue = "tier1_spanish"` |
 | "Flag VIP customers" | Add a `VIP_ORGS` set to `config.py`; in `process_ticket`, `if ticket.customer_org in VIP_ORGS: review.append("VIP")` |
 | "Faster run" | `--samples 1`, `--provider luna`, or a higher `NW_RPM` on a paid key |

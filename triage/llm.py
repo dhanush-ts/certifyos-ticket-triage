@@ -243,7 +243,7 @@ def embed(texts: list[str], task_type: str) -> list[list[float]]:
         resp = _gemini().models.embed_content(
             model=config.EMBED_MODEL,
             contents=texts[i:i + 100],
-            config=types.EmbedContentConfig(task_type=task_type, output_dimensionality=768),
+            config=types.EmbedContentConfig(task_type=task_type, output_dimensionality=config.EMBED_DIM),
         )
         out += [e.values for e in resp.embeddings]
     return out

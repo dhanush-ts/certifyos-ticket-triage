@@ -11,7 +11,7 @@ python run.py --input path/to/new_tickets.json      # .json or .csv, same fields
 ```
 
 Outputs `outputs/results.json` (full detail per ticket) and `outputs/results.csv` (one row per ticket).
-The write-up is [WRITEUP.md](WRITEUP.md). The latest evaluation is [outputs/eval_report.md](outputs/eval_report.md).
+The write-up is [WRITEUP.md](WRITEUP.md). The latest evaluation is [outputs/eval_report.md](outputs/eval_report.md). The 12 official labels and the one T-1004 difference are explained in [eval.md](eval.md).
 A full code walkthrough is in [docs/LEARN.md](docs/LEARN.md).
 
 ## Setup

@@ -35,6 +35,7 @@ TOP_K = 4                                     # KB chunks shown to the model
 # embedding model changes (cosine values are model-specific).
 MIN_RETRIEVAL_SIM = 0.68
 MIN_SELF_CONFIDENCE = 0.7                     # model's own confidence below this = review
+PROGRESS = False                              # print step-by-step progress (run.py turns it on)
 CONCURRENCY = 4                               # tickets processed in parallel
 
 # --- Paths -----------------------------------------------------------------------

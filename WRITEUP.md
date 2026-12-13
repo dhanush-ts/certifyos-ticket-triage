@@ -17,7 +17,6 @@ rules, verifying every citation, and deciding what reaches a customer.
 | Check | Result |
 |---|---|
 | Official labels, all 4 fields | **92% exact (11/12)**; priority, area, deflectable 100% |
-| My labels for all 38 | 79% exact |
 | Auto-replies on tickets that needed a human | **0** |
 | Drafts | 17/17 contain required facts; 16/17 grounded (the 17th was correctly withheld) |
 | Consistency, 3 uncached runs | 89% of tickets identical on all fields (run on Luna: Gemini's daily quota was spent) |

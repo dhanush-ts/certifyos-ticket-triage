@@ -32,12 +32,11 @@ QUEUES = {
 
 
 class Options:
-    def __init__(self, samples=config.SAMPLES, provider="auto", use_cache=True, draft=True, injection_model=True):
+    def __init__(self, samples=config.SAMPLES, provider="auto", draft=True, injection_model=True):
         self.draft = draft  # False = classify only (used by the eval harness to save calls)
         self.injection_model = injection_model  # False = skip the local injection classifier
         self.samples = samples
         self.provider = provider
-        self.use_cache = use_cache
 
 
 # ------------------------------------------------------------------ step 3: classify + vote
@@ -50,7 +49,7 @@ def classify(ticket, body, chunks, opts):
         try:
             c, provider = ask_json(prompts.CLASSIFY_SYSTEM, user, Classification,
                                    temperature=config.SAMPLE_TEMPERATURE if opts.samples > 1 else 0.0,
-                                   sample=i, provider=opts.provider, use_cache=opts.use_cache)
+                                   sample=i, provider=opts.provider)
         except LLMError:
             if not samples:
                 raise  # no vote at all -> the caller routes the ticket to a human
@@ -101,7 +100,7 @@ def draft_reply(ticket, body, chunks, primary_request, language, opts):
                                      body=body, primary_request=primary_request)
     system = prompts.DRAFT_SYSTEM.format(language=language or "en")
     return ask_json(system, user, DraftReply, temperature=config.DRAFT_TEMPERATURE,
-                    provider=opts.provider, use_cache=opts.use_cache)
+                    provider=opts.provider)
 
 
 # ------------------------------------------------------------------ one ticket

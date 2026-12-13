@@ -54,7 +54,7 @@ argued both ways in [eval.md](eval.md).
 
 **Cost and latency.** About 2.6 calls per ticket (≈4.4k input / 0.6k output tokens), roughly **$0.003 per
 ticket**. The free tier (15 requests/min) takes about 8 minutes for 38 tickets; with paid quotas a ticket takes
-3–6 s and throughput scales with workers. The cache makes re-runs free. During this exercise, retries, a
+3–6 s and throughput scales with workers. During this exercise, retries, a
 daily-quota circuit breaker and the Luna fallback absorbed Gemini 503s and quota exhaustion with zero failed
 tickets.
 

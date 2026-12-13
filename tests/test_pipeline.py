@@ -127,8 +127,7 @@ def test_parse_accepts_fenced_json_and_rejects_garbage():
         llm._parse('{"category": "not_a_category"}', Classification)
 
 
-def test_falls_back_to_luna_when_gemini_fails(monkeypatch, tmp_path):
-    monkeypatch.setattr(llm.config, "CACHE_DIR", tmp_path)
+def test_falls_back_to_luna_when_gemini_fails(monkeypatch):
     monkeypatch.setattr(llm, "gemini_available", lambda: True)
     monkeypatch.setattr(llm, "luna_available", lambda: True)
     monkeypatch.setattr(llm.time, "sleep", lambda s: None)
@@ -270,8 +269,7 @@ def test_partial_vote_failure_keeps_the_votes_we_have(monkeypatch, kb):
     assert any("votes succeeded" in x for x in r.review_reasons)
 
 
-def test_daily_quota_trips_circuit_breaker(monkeypatch, tmp_path):
-    monkeypatch.setattr(llm.config, "CACHE_DIR", tmp_path)
+def test_daily_quota_trips_circuit_breaker(monkeypatch):
     monkeypatch.setattr(llm.config, "GEMINI_API_KEY", "x")
     monkeypatch.setattr(llm, "luna_available", lambda: True)
     monkeypatch.setattr(llm, "_gemini_out_for_the_day", False)

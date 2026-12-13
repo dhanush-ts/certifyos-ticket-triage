@@ -36,7 +36,7 @@ Keys are read only from the environment or `.env`, which is git-ignored.
 python run.py --input data/tickets.json                  # full run (3 votes per ticket)
 python run.py --input new.csv --samples 1                # faster: 1 vote, no self-consistency
 python run.py --input new.json --provider luna           # force the fallback provider
-python run.py --input data/tickets.json --ids T-1017,T-1036 --no-cache   # debug specific tickets
+python run.py --input data/tickets.json --ids T-1017,T-1036              # debug specific tickets
 
 python eval.py                                           # accuracy, safety, flags, draft checks
 python eval.py --consistency 3 --tone                    # + repeat-run stability and tone-invariance
@@ -63,8 +63,8 @@ python run.py --input data/tickets.json --push-jira             # triage + creat
 python -m triage.jira outputs/results.json                      # push an existing results file
 ```
 
-LLM answers are cached in `.cache/`, so re-running the same file costs nothing and gives the same output.
-Pass `--no-cache` to make fresh calls.
+LLM answers are never cached: every run calls the model fresh. Only KB embeddings are cached
+(`.cache/embeddings/`), so an unchanged KB is never re-embedded.
 
 ## How it works
 

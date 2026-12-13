@@ -41,7 +41,7 @@ eval.py                ← Measures quality (accuracy, safety, consistency, tone
 triage/
   config.py            ← every setting in one place (models, keys, thresholds)
   schemas.py           ← data shapes (pydantic): Ticket, Classification, DraftReply, TicketResult
-  llm.py               ← talks to Gemini / Luna: retries, fallback, JSON validation, cache
+  llm.py               ← talks to Gemini / Luna: retries, fallback, JSON validation (no answer cache)
   kb.py                ← loads kb/*.md, splits into sections, searches them (embeddings)
   guardrails.py        ← safety checks: redaction, layered injection detection, draft checks
   prompts.py           ← the exact text we send the LLM
@@ -166,7 +166,7 @@ Pydantic models = the contracts.
 (the model will fill it), then copy it onto `TicketResult` in `process_ticket`.
 
 ### `triage/llm.py` (≈230 lines): the only file that talks to AI providers
-- `usage` dict: counts calls, tokens, cache hits and retries (for the cost line).
+- `usage` dict: counts calls, tokens and retries (for the cost line).
 - `RateLimiter.wait()`: hands out time slots `60/rpm` seconds apart (thread-safe with a lock).
   That's 14/min → one call per ~4.3 s.
 - `_call_gemini()`: calls `generate_content` with `response_mime_type="application/json"` and
@@ -178,9 +178,8 @@ Pydantic models = the contracts.
 - `_parse()`: strips ```json fences, `json.loads`, `model_validate`. **Invalid output = retryable
   failure**, so malformed JSON is retried and then falls back. It never crashes and is never silently accepted.
 - `_with_retries()`: up to N attempts with exponential backoff plus random jitter (so threads don't retry in sync).
-- `ask_json()` (the public function): (1) cache lookup → (2) Gemini (3 attempts) → (3) Luna
-  (4 attempts) → (4) `LLMError` if all fail. It saves the successful answer to `.cache/llm/<sha256>.json`.
-  The cache key includes `sample` so the 3 votes are cached separately.
+- `ask_json()` (the public function): (1) Gemini (3 attempts) → (2) Luna (4 attempts) → (3) `LLMError`
+  if all fail. Answers are never cached, so every run reflects the model's current behaviour.
 - `embed()`: Gemini embeddings in batches of 100.
 
 ### `triage/kb.py` (≈90 lines)
@@ -299,7 +298,7 @@ sentences would lose context.
   (catches T-1009 ↔ T-1034, the same webhook outage reported twice).
 
 ### `run.py` (≈120 lines)
-CLI with argparse: `--input` (required), `--output`, `--samples`, `--provider`, `--no-cache`, `--ids`,
+CLI with argparse: `--input` (required), `--output`, `--samples`, `--provider`, `--ids`,
 `--push-jira`, `--jira-dry-run`. `load_tickets` handles JSON or CSV (`utf-8-sig` also strips Excel's
 BOM), `{"tickets": [...]}` wrappers, missing ids and duplicates.
 
@@ -311,7 +310,7 @@ BOM), `{"tickets": [...]}` wrappers, missing ids and duplicates.
   for all 38, clearly marked as not ground truth, with a note column explaining the debatable ones).
 - `score_drafts()`: grounding pass rate + required facts per ticket (`eval/draft_checks.json`, e.g.
   T-1026 must mention "Resend", "14 days" and "spam").
-- `consistency()`: classifies everything R times **without cache** and counts how many tickets got
+- `consistency()`: classifies everything R times and counts how many tickets got
   identical labels every time.
 - `tone_check()`: 7 calm/angry pairs (`eval/tone_pairs.json`). Both versions must get the same
   expected category and priority. Pair 7 is a *politely* worded outage that must stay P0.
@@ -349,7 +348,7 @@ calm outage stays P0, input loading, and the Jira payload.
 | Verbatim-quote citation check in code | Cheap, deterministic hallucination check; no second LLM call | Paraphrased-but-correct answers can be flagged (safe direction) |
 | Redact before the LLM | Card data/secrets never reach a third party | The model sees `[REDACTED]` (still enough to classify) |
 | "When in doubt → human" everywhere | A wrong confident answer costs more than a human touch | A lower auto-resolve rate |
-| Disk cache | Re-runs are free and repeatable; good for demos and CI | Must pass `--no-cache` to measure fresh behaviour |
+| No LLM answer cache | Every run shows the model's real, current behaviour | Each run costs API calls |
 
 ---
 
@@ -408,7 +407,7 @@ After any change: `python -m pytest -q` (seconds, free), then rerun the affected
   Vote disagreement is the main one because it is measured, not self-reported.
 - **What breaks at 10× / 100×?**
   - The free-tier rate limit. Fix: a paid tier, batching, a queue with workers.
-  - The disk cache. Fix: Redis.
+  - The embedding cache is a local file. Fix: Redis / pgvector.
   - Sequential retries during provider outages. Fix: circuit breaker, multi-provider routing.
   - The KB growing to thousands of articles. Fix: a vector DB, hybrid BM25+embeddings, a reranker.
   - Cost: 3 votes per ticket. Fix: use 1 vote when the first answer is high-confidence and the case is
@@ -434,7 +433,7 @@ After any change: `python -m pytest -q` (seconds, free), then rerun the affected
 ## 9. Hands-on exercises (do these once and you'll own it)
 
 1. `python -m pytest -q`, then open a test, break the code it covers, and watch it fail.
-2. `python run.py --input data/tickets.json --ids T-1017 --no-cache`, then read T-1017 in `outputs/results.json`.
+2. `python run.py --input data/tickets.json --ids T-1017`, then read T-1017 in `outputs/results.json`.
 3. Write your own angry how-to ticket in a JSON file and run it. Check that it stays P3 with `churn_risk`.
 4. Temporarily set `MIN_RETRIEVAL_SIM = 0.9` in `config.py`, rerun, and see the drafts move to review. Explain why.
 5. In `prompts.py`, delete rule 4 (impact vs tone), run `python eval.py --tone`, and compare.

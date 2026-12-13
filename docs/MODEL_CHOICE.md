@@ -23,7 +23,7 @@ Google's deprecations page is the source for this redirect. Web snapshots disagr
 What it means:
 - **Pin the model by name.** Set `NW_GEMINI_MODEL=gemini-3.5-flash-lite`, so the config states what really runs.
 - **Re-run the eval on it.** Some of the cached results were produced before the switch.
-- **The LLM cache key does not include the model name.** Pinning changes nothing for cached answers; use `--no-cache` to measure the new model fresh.
+- LLM answers are not cached, so every run measures the model that is actually serving.
 
 ## Shortlist
 
@@ -43,7 +43,7 @@ Cost per ticket = 4.4k input + 0.6k output at list price. Thinking tokens are ex
 
 ## Recommendation
 
-**Today, with no code change:** pin `gemini-3.5-flash-lite` and re-run `python run.py --input data/tickets.json --no-cache` and `python eval.py`. It is what is already serving us, it has the best grounding score in the shortlist, and the cost stays at about $0.003 per ticket.
+**Today, with no code change:** pin `gemini-3.5-flash-lite` and re-run `python run.py --input data/tickets.json` and `python eval.py`. It is what is already serving us, it has the best grounding score in the shortlist, and the cost stays at about $0.003 per ticket.
 
 **Best value, if we add a provider: Claude Haiku 5.5 as primary.**
 - **Why:** about ¼ of the current cost, a higher AA index than 3.5 Flash-Lite at low effort, built for classification and routing, and stated injection hardening.

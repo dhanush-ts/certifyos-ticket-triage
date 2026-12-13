@@ -113,7 +113,7 @@ def consistency(tickets, runs, samples, provider):
     all_runs = []
     for i in range(runs):
         print(f"  run {i + 1}/{runs}")
-        all_runs.append({r.ticket_id: r for r in run(tickets, Options(samples, provider, use_cache=False, draft=False))})
+        all_runs.append({r.ticket_id: r for r in run(tickets, Options(samples, provider, draft=False))})
     lines = ["## Consistency", "",
              f"Each ticket classified {runs} times from scratch (no cache, samples={samples}, temperature>0 when "
              "samples>1). A ticket is stable on a field if every run gave the same value.", "",
@@ -281,7 +281,7 @@ def main():
 
     u = llm.usage
     if u["gemini_calls"] or u["luna_calls"]:
-        report += [f"_Eval LLM calls: gemini={u['gemini_calls']} luna={u['luna_calls']} cache_hits={u['cache_hits']}_"]
+        report += [f"_Eval LLM calls: gemini={u['gemini_calls']} luna={u['luna_calls']}_"]
 
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text("\n".join(report) + "\n", encoding="utf-8")

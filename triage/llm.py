@@ -4,9 +4,8 @@
 - Every answer must parse as JSON and validate against a pydantic schema; if not,
   that attempt counts as a failure (retried, then the other provider is tried).
 - Transient errors (429 rate limit, 5xx, timeouts) are retried with backoff.
-- Answers are cached on disk so re-runs are free and repeatable (pass use_cache=False to skip).
+- Answers are never cached: every run calls the model fresh.
 """
-import hashlib
 import json
 import logging
 import random
@@ -39,7 +38,7 @@ class RetryableError(Exception):
 
 
 # ---------------------------------------------------------------- usage counters
-usage = {"gemini_calls": 0, "luna_calls": 0, "cache_hits": 0, "input_tokens": 0, "output_tokens": 0, "retries": 0}
+usage = {"gemini_calls": 0, "luna_calls": 0, "input_tokens": 0, "output_tokens": 0, "retries": 0}
 _usage_lock = threading.Lock()
 
 
@@ -202,19 +201,12 @@ def _with_retries(call, schema, attempts):
 
 # ---------------------------------------------------------------- public API
 def ask_json(system: str, user: str, schema: type[BaseModel], temperature: float = 0.0,
-             sample: int = 0, provider: str = "auto", use_cache: bool = True):
+             sample: int = 0, provider: str = "auto"):
     """Ask the LLM for JSON matching `schema`. Returns (validated_object, provider_name).
 
     provider: "auto" (Gemini, then Luna on failure), "gemini" or "luna".
-    sample:   distinguishes repeated self-consistency calls in the cache.
+    sample:   index of a repeated self-consistency call (kept for callers; not used here).
     """
-    key = hashlib.sha256(json.dumps([provider, system, user, schema.__name__, temperature, sample]).encode()).hexdigest()
-    path = config.CACHE_DIR / "llm" / f"{key}.json"
-    if use_cache and path.exists():
-        cached = json.loads(path.read_text(encoding="utf-8"))
-        _count(cache_hits=1)
-        return schema.model_validate(cached["data"]), cached["provider"]
-
     order = {"auto": ["gemini", "luna"], "gemini": ["gemini"], "luna": ["luna"]}[provider]
     configured = {"gemini": gemini_available(), "luna": luna_available()}
     errors = []
@@ -229,8 +221,6 @@ def ask_json(system: str, user: str, schema: type[BaseModel], temperature: float
         except LLMError as e:
             errors.append(str(e))
             continue
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps({"provider": name, "data": obj.model_dump()}), encoding="utf-8")
         return obj, name
     raise LLMError(" | ".join(errors))
 

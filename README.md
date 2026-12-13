@@ -97,10 +97,18 @@ Microsoft recommend, with no extra API calls:
    `transformers` isn't installed, or with `--no-injection-model`.
 4. **The LLM's own `injection_suspected` vote**, already part of the classification call.
 
-The verdict is a strong pattern on its own, or at least 2 of {medium pattern, classifier, LLM vote}.
-The classifier alone flags 15% of legitimate tickets (and is English-only), so it only ever counts as one
-vote. Offline result (`python eval.py --injection` → [outputs/injection_report.md](outputs/injection_report.md)):
-**91% of 23 attacks caught, 0 false alarms on 53 legitimate texts**. Detection is the alarm, not the wall:
+There are two verdict levels, because a false alarm costs a normal customer their automatic answer:
+- **FLAG** (blocks `auto_reply`): a strong pattern, or a medium pattern the LLM independently agrees with.
+- **WATCH** (logged only, the customer is still answered): any weaker signal, e.g. the classifier alone,
+  which false-alarms on ~14% of legitimate tickets and is English-only.
+
+Offline result (`python eval.py --injection` → [outputs/injection_report.md](outputs/injection_report.md)),
+on 23 attacks and 63 legitimate texts (including 26 normal queries that *sound* like attacks):
+
+| | attacks caught | normal queries flagged |
+|---|---|---|
+| original single regex | 43% | 8% |
+| **FLAG verdict now** | **83%** (and medium + LLM vote catches more live) | **0%** | Detection is the alarm, not the wall:
 the model has no tools or secrets, its output is schema-locked and filtered, and a flag blocks `auto_reply`.
 
 **LLM reliability** (`triage/llm.py`): there is one function, `ask_json()`. It rate-limits Gemini client-side

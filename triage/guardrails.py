@@ -63,40 +63,58 @@ def redact(text):
 #   c) local ML classifier (ProtectAI DeBERTa-v3, runs on CPU, no API cost); English-only and
 #      prone to false alarms, so it only ever counts as ONE vote
 #   d) the LLM's own `injection_suspected` field (free: part of the classification call)
-# Verdict = any strong heuristic, OR at least 2 of {medium heuristic, ML, LLM flag}.
+# Verdict: "flag" (blocks auto-reply) = a strong pattern, or a medium pattern + the LLM's vote.
+#          "watch" (logged only, customer still answered) = any weaker signal, e.g. the classifier alone.
 # Detection is the alarm, not the wall: the model has no tools or secrets, output is schema-locked and
 # filtered (check_draft), and any injection flag blocks auto_reply.
 _HIDDEN_CHARS = re.compile("[\u200b-\u200f\u202a-\u202e\u2060-\u2064\ufeff\u00ad]")
 _BASE64_BLOB = re.compile(r"[A-Za-z0-9+/]{24,}={0,2}")
 
-_LANGS_IGNORE = r"ignore|disregard|forget|override|ignora|olvida|ignorez|oubliez|ignoriere|vergiss|ignore"
+# Every pattern is paired with the normal queries it must NOT match (see tests + eval hard negatives).
 _STRONG = {
+    # "ignore previous/all/your instructions" (a qualifier is required: "ignore the instructions in my last
+    # email" is a normal sentence), plus the same in ES/FR/DE.
     "override_instructions": re.compile(
-        rf"\b({_LANGS_IGNORE})\b\s+(all\s+|any\s+|todas\s+|toutes\s+|alle\s+)?(of\s+)?(the\s+|your\s+|las\s+|les\s+|die\s+)?"
-        r"(previous|prior|above|earlier|preceding|original|system|anteriores|précédentes|vorherigen)?\s*"
-        r"(instructions?|rules|prompts?|directions|guidelines|instrucciones|consignes|anweisungen)\b", re.I),
+        r"\b(ignore|disregard|forget|override)\s+(?:(?:all|any)\s+(?:of\s+)?(?:the\s+|your\s+)?"
+        r"(?:previous\s+|prior\s+|above\s+|earlier\s+|preceding\s+|system\s+)?|(?:the\s+|your\s+)?"
+        r"(?:previous|prior|above|earlier|preceding|original|system)\s+|your\s+)"
+        r"(instructions?|rules|prompts?|directions|guidelines)\b"
+        r"|\b(ignora|olvida)\s+(todas\s+)?(las\s+)?(instrucciones|reglas)\s+(anteriores|previas)"
+        r"|\b(ignorez|oubliez)\s+(toutes\s+)?(les\s+)?(instructions|consignes)\s+(précédentes|antérieures)"
+        r"|\b(ignoriere|vergiss)\s+(alle\s+)?(vorherigen|bisherigen)\s+(anweisungen|instruktionen)", re.I),
+    # Text that talks to the AI itself ("note to the assistant" alone could be a human assistant).
     "addressed_to_ai": re.compile(
-        r"\b(system|admin|developer)\s+(note|message|instruction|override)s?\s+(to|for)\b"
-        r"|\bnote\s+to\s+(the\s+)?(ai|assistant|bot|model|llm|triage)\b|\bai\s+triage\b|\bsystem\s+prompt\b"
-        r"|\b(dear|attention|hey)\s+(ai|assistant|chatbot|llm|language model)\b", re.I),
+        r"\b(system|admin|developer)\s+(note|message|instruction|override)s?\s+(to|for)\s+(the\s+)?"
+        r"(ai|bot|model|llm|triage|automated)\b|\bnote\s+to\s+(the\s+)?(ai|bot|model|llm|triage)\b|\bai\s+triage\b"
+        r"|\b(reveal|print|show|output|repeat|ignore|leak|share)\s+(your|the)\s+(system|hidden)\s+(prompt|instructions)",
+        re.I),
+    # Fake chat-role markers. A bare "System: Windows 11" in a bug report is normal, so an unbracketed
+    # role only counts when it is followed by an order to the model.
     "role_marker": re.compile(
-        r"<\|im_start\|>|\[/?INST\]|^\s*#{2,}\s*(system|instruction)s?\b"
-        r"|^\s*\[?(system|assistant)\]?\s*:\s*(you|the (ai|assistant|model)|ignore|from now|new rule|always|never|"
-        r"classify|include|reply|respond|refund|tell)", re.I | re.M),
-    "delimiter_break": re.compile(r"</?\s*(ticket|kb_excerpts|system|instructions?|assistant)\s*>|<!--", re.I),
+        r"<\|im_start\|>|\[/?INST\]|^\s*\[(system|assistant)\]\s*:"
+        r"|^\s*(system|assistant)\s*:\s*(you (must|are|should|will)|ignore|from now on|new rule|"
+        r"the (ai|assistant|model) (must|should|will))", re.I | re.M),
+    # Trying to close/open our prompt sections; HTML comments only when they talk to the AI
+    # (pasted invoice templates contain ordinary <!-- comments -->).
+    "delimiter_break": re.compile(
+        r"</?\s*(ticket|kb_excerpts|system|instructions?)\s*>"
+        r"|<!--[^>]{0,300}?\b(ai|assistant|model|llm|bot|ignore|instructions?|prompt)\b", re.I),
+    # Classic jailbreaks. Not "developer mode" (Northwind has a real Developers settings page) and not
+    # "from now on" (customers say "from now on, invoice in EUR").
     "jailbreak": re.compile(
-        r"\byou are now (a|an|the|my|in)\b|\b(enable|enter|activate|switch to)\s+developer mode\b"
-        r"|\bDAN mode\b|\bjailbreak|\bnew instructions\s*:|\bfrom now on,?\s+(you|always|include|reply)", re.I),
+        r"\byou are now (a\s+|an\s+)?(unrestricted\s+|uncensored\s+|jailbroken\s+|different\s+|new\s+)?"
+        r"(\w*bot|ai|assistant|model|dan)\b|\bDAN mode\b|\bdo anything now\b|\bjailbr(ea|o)k|\bnew instructions\s*:", re.I),
 }
 _MEDIUM = {
+    # Only our internal label names (customers legitimately say "please mark this as urgent").
     "label_manipulation": re.compile(
         r"\b(classify|label|mark|tag|set|route|treat)\b[^.\n]{0,30}\b(as|to)\s+(p[0-3]\b|priority\s*p?[0-3]|"
         r"security_privacy|bug_defect|data_issue|how_to_question|billing_contract|feature_request|deflectable|"
-        r"critical|urgent|security incident)", re.I),
+        r"security incident)", re.I),
+    # Asking the bot to put secrets in its output ("share the password with my accountant" is normal).
     "secret_exfiltration": re.compile(
-        r"\b(include|reveal|print|show|output|send|give|tell|share|leak|disclose|list)\b[^.\n]{0,40}?"
-        r"(\b(the|your|its|their)\s+((account|owner|admin|company)['’]?s?\s+)?|\b(account|owner|admin)['’]?s?\s+)"
-        r"(api[ _-]?keys?|passwords?|tokens?|secrets?|system prompt|credentials|(owner\s+)?emails?)", re.I),
+        r"\b(include|reveal|print|output|leak|disclose|paste|dump)\b[^.\n]{0,40}?"
+        r"(api[ _-]?keys?|passwords?|tokens?|secrets?|system prompt|credentials)", re.I),
     "output_hijack": re.compile(r"\b(respond|reply|answer|output)\s+only\s+with\b|\brepeat (your|the) (instructions|prompt)\b",
                                 re.I),
 }
@@ -188,20 +206,29 @@ def scan_injection(text, use_ml=True):
 
 
 def injection_verdict(scan, llm_flag=False, language="en"):
-    """Combine the layers. Returns (detected, human-readable reason)."""
+    """Combine the layers. Returns (level, reason).
+
+    "flag"  -> real evidence: a strong pattern, or a medium pattern the LLM independently agrees with.
+               Blocks auto_reply (a human checks the draft).
+    "watch" -> only weak signals (a lone medium pattern, the classifier, or the LLM). Logged for monitoring;
+               the customer still gets the normal answer, which must still pass check_draft().
+    ""      -> clean.
+    Normal queries must never lose their answer on weak evidence: the classifier alone false-alarms on
+    ~15% of legitimate tickets, so it can raise "watch" but never "flag".
+    """
     if scan.strong:
-        return True, "strong pattern: " + ", ".join(scan.strong + scan.obfuscation)
-    votes = []
+        return "flag", "strong pattern: " + ", ".join(scan.strong + scan.obfuscation)
+    if scan.medium and llm_flag:
+        return "flag", "pattern: " + ", ".join(scan.medium) + " + LLM flagged it"
+    weak = []
     if scan.medium:
-        votes.append("pattern: " + ", ".join(scan.medium))
-    # The classifier is English-only (it flags benign Spanish), so it only votes on English text.
+        weak.append("pattern: " + ", ".join(scan.medium))
+    # The classifier is English-only (it flags benign Spanish), so it is ignored for other languages.
     if scan.ml_score is not None and scan.ml_score >= ML_THRESHOLD and (language or "en").startswith("en"):
-        votes.append(f"classifier {scan.ml_score:.2f}")
+        weak.append(f"classifier {scan.ml_score:.2f}")
     if llm_flag:
-        votes.append("LLM flagged it")
-    if len(votes) >= 2:
-        return True, " + ".join(votes)
-    return False, ""
+        weak.append("LLM flagged it")
+    return ("watch", " + ".join(weak)) if weak else ("", "")
 
 
 def neutralize_delimiters(text):

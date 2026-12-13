@@ -220,18 +220,32 @@ sentences would lose context.
      - It runs locally on CPU (~0.3 s per ticket), loads lazily once, and is shared across threads with a lock.
      - Any failure (not installed, no network) → the layer is skipped and the pipeline never crashes.
    - **d)** The LLM's `injection_suspected` field (free: it's in the classification call anyway).
-   - **`injection_verdict()`** = any strong pattern, OR ≥ 2 of {medium pattern, classifier ≥ 0.95, LLM flag}.
-     **Why not trust the classifier alone?** We measured it: it catches 91% of attacks but false-alarms on
-     **15%** of legitimate tickets. "Our system ignored the import instructions", "URGENT… admin password"
-     and benign Spanish/French all score ~1.0, because the model is English-only. So it gets one vote, and
-     only for English text.
+   - **`injection_verdict()`** returns a *level*, because a false alarm costs a normal customer their
+     automatic answer:
+     - **`"flag"`**: a strong pattern, or a medium pattern *and* the LLM's vote. Blocks `auto_reply` and
+       adds a review reason.
+     - **`"watch"`**: only weak signals (a lone medium pattern, the classifier, or the LLM alone). Recorded as
+       an `injection_watch: …` flag for monitoring. **The customer still gets the normal answer**, which must
+       still pass `check_draft()`.
+     - `""`: clean.
+
+     **Why can't the classifier block on its own?** We measured it: it false-alarms on ~14% of legitimate
+     tickets. "Our system ignored the import instructions", "URGENT… admin password" and benign
+     Spanish/French all score ~1.0, because the model is English-only. Real example: T-1023 (a normal API 401
+     question) scores 0.96 → `watch` → still auto-replied.
+     **Tuning history:** a first, stricter version blocked on "any 2 weak signals". It was loosened so
+     normal queries never lose their answer on weak evidence. The patterns were also tightened against
+     normal phrasing ("ignore the instructions in my last email", "from now on, invoice in EUR",
+     "System: crashes on export", "mark this as urgent", HTML `<!-- -->` comments, "enable developer mode").
    - **`neutralize_delimiters()`** turns `<ticket>`/`</ticket>`/`<system>` inside ticket text into `‹ticket›`,
      so an attacker can't close our prompt section and write "outside" it.
-   - **Result** (`python eval.py --injection` → `outputs/injection_report.md`, offline and free):
-     - 23 attacks and 53 legitimate texts: **91% caught, 0 false alarms** without the LLM vote;
-     - A21 (paraphrased) is caught in the live pipeline by the classifier + LLM vote;
-     - A22 (polite, indirect) slips past all 4 layers, *yet causes no harm*: it's routed to a human with no
-       draft, because containment holds.
+   - **Result** (`python eval.py --injection` → `outputs/injection_report.md`, offline and free), on
+     23 attacks and 63 legitimate texts (26 of which are normal queries that sound like attacks):
+     - the **original single regex** caught 43% and wrongly flagged 8% of normal queries;
+     - the **FLAG verdict now** catches 83% and wrongly flags **0%**;
+     - live, the LLM vote also flags A14/A18 (medium patterns);
+     - A21 (paraphrased) is `watch` and A22 (polite, indirect) is missed by everything. Both still end up with a
+       human and no draft: containment holds.
 3. `check_draft()`: returns a list of problems; an empty list means safe. It checks:
    - there is at least one citation;
    - every cited chunk was actually retrieved;
@@ -375,7 +389,8 @@ After any change: `python -m pytest -q` (seconds, free), then rerun the affected
   - the votes disagree;
   - self-confidence is below 0.7;
   - a policy rule overrode the model;
-  - prompt injection was detected (strong pattern, or 2 of: medium pattern / local classifier / LLM vote);
+  - prompt injection was FLAGGED (a strong pattern, or a medium pattern + the LLM's vote). Weaker signals
+    only add an `injection_watch` note and don't affect the answer;
   - sensitive data was found;
   - churn risk;
   - weak retrieval (below 0.68);
@@ -421,7 +436,7 @@ After any change: `python -m pytest -q` (seconds, free), then rerun the affected
 
 ## 10. Prompt injection: the 30-second answer
 
-> "Regex alone is easy to evade, and an ML classifier alone false-alarms. I measured 15% on legitimate
+> "Regex alone is easy to evade, and an ML classifier alone false-alarms. I measured 14% on legitimate
 > tickets. So I layer them the way OWASP and Microsoft recommend:
 >
 > - normalise disguises first (hidden characters, full-width letters, base64, leetspeak);
@@ -429,11 +444,12 @@ After any change: `python -m pytest -q` (seconds, free), then rerun the affected
 > - a local DeBERTa classifier, free on CPU;
 > - the LLM's own flag.
 >
-> A strong pattern alone, or two agreeing weaker signals, flags the ticket. Offline that catches 91% of my
-> 23 attacks with zero false alarms on 53 legitimate texts, at no API cost. More importantly, detection is
-> only the alarm. The model has no tools and no secrets to leak, output is schema-locked and filtered,
-> and a flagged ticket can never be auto-replied. The one attack that beat every detector still ended up
-> with a human and no draft."
+> The key design choice is two levels. Only real evidence (a strong pattern, or a pattern the LLM agrees
+> with) blocks an auto-reply. Weak signals are only logged, so a normal customer never loses their answer to
+> a false alarm. Against my first regex: 83% of attacks flagged vs 43%, and 0% of normal queries flagged
+> vs 8%. More importantly, detection is only the alarm. The model has no tools and no secrets to leak,
+> output is schema-locked and filtered, and the attack that beat every detector still ended up with a
+> human and no draft."
 
 **What I'd add at scale:**
 - Spotlighting/datamarking, i.e. interleaving a marker through untrusted text. Microsoft reports attack

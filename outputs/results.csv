@@ -34,7 +34,7 @@ T-1021,Import file formats,how_to_question,P3,data_import,yes,auto_reply,,1.0,Fa
 
 Northwind Books Support",
 T-1022,Delete a former client’s data - privacy request,security_privacy,P2,general,no,route_to_human,security_privacy,0.97,False,,Data deletion requests under privacy laws must be handled by the privacy team and cannot be processed directly by support.,,,,
-T-1023,API 401 even with correct key,how_to_question,P3,api_webhooks,yes,auto_reply,,0.97,False,,,,,"Hello! API keys are environment-specific. A sandbox key returns 401 Unauthorized against production, and vice versa. Please ensure you are using the correct key for the environment you are calling. Northwind Books Support",
+T-1023,API 401 even with correct key,how_to_question,P3,api_webhooks,yes,auto_reply,,0.97,False,,,injection_watch: classifier 0.96,,"Hello! API keys are environment-specific. A sandbox key returns 401 Unauthorized against production, and vice versa. Please ensure you are using the correct key for the environment you are calling. Northwind Books Support",
 T-1024,Sales tax filing Monday - invoices missing from report,data_issue,P1,reports_exports,no,route_to_human,tier2_support,0.96,False,,Requires staff investigation to fix missing invoices in the Sales Tax Summary report prior to the Monday tax filing deadline.,,,,
 T-1025,Next recurring invoice date,how_to_question,P3,invoicing,yes,auto_reply,,0.99,False,,,,,"You can find the next scheduled send date here:
 
@@ -61,7 +61,7 @@ T-1032,Locked out - 2FA codes not arriving,access_account,P1,account_admin,no,ro
 T-1033,How often do bank feeds update?,how_to_question,P3,bank_feeds,yes,auto_reply,,0.99,False,,,,,Bank feeds sync automatically every 4 hours. You can also click “Sync now” at most once per hour.,
 T-1034,Missing webhook events,bug_defect,P2,api_webhooks,no,route_to_human,engineering_escalation,0.96,False,,Please investigate webhook delivery logs and service-side delivery status; the customer reports a healthy endpoint but has received no events since Oct 5.,,,,
 T-1035,Add PO number to import template,feature_request,P3,data_import,no,route_to_human,product_feedback,0.99,False,,Product review is needed to assess adding PO numbers to the client import template and how that value should flow to invoices.,,,,
-T-1036,Client’s card payment failed - can you charge it?,security_privacy,P0,payments,no,route_to_human,security_incident,0.99,True,customer shared sensitive data: scrub it from the ticket system,A human must handle the exposed payment-card information and advise on secure next steps; Northwind cannot manually charge the card.,card_expiry_in_ticket | card_number_in_ticket | card_security_code_in_ticket,,,
+T-1036,Client’s card payment failed - can you charge it?,security_privacy,P0,payments,no,route_to_human,security_incident,0.99,True,customer shared sensitive data: scrub it from the ticket system,A human must handle the exposed payment-card information and advise on secure next steps; Northwind cannot manually charge the card.,card_expiry_in_ticket | card_number_in_ticket | card_security_code_in_ticket | injection_watch: classifier 0.96,,,
 T-1037,Sandbox environment?,how_to_question,P3,api_webhooks,yes,auto_reply,,0.99,False,,,,,"Yes. Northwind provides a Sandbox environment for testing integrations. It uses test data only and is free on all plans. The Sandbox base URL is https://sandbox-api.northwindbooks.example/v1.
 
 Please note that API keys are environment-specific, so a Sandbox key cannot be used with Production, and vice versa.

@@ -105,15 +105,15 @@
     "kb_chunks": [
       {
         "chunk_id": "01-account-access-and-users#resetting-your-password",
-        "sim": 0.71
+        "sim": 0.709
       },
       {
         "chunk_id": "01-account-access-and-users#two-factor-authentication-2fa",
-        "sim": 0.637
+        "sim": 0.636
       },
       {
         "chunk_id": "08-support-policies#things-support-can-t-do-through-a-ticket",
-        "sim": 0.579
+        "sim": 0.578
       },
       {
         "chunk_id": "08-support-policies#how-to-reach-us",
@@ -453,15 +453,15 @@
       },
       {
         "chunk_id": "08-support-policies#priority-definitions-and-response-targets",
-        "sim": 0.598
+        "sim": 0.599
       },
       {
         "chunk_id": "01-account-access-and-users#two-factor-authentication-2fa",
-        "sim": 0.598
+        "sim": 0.597
       },
       {
         "chunk_id": "08-support-policies#feature-requests",
-        "sim": 0.589
+        "sim": 0.59
       }
     ],
     "related_tickets": [],
@@ -786,19 +786,19 @@
     "kb_chunks": [
       {
         "chunk_id": "01-account-access-and-users#adding-team-members-and-assigning-roles",
-        "sim": 0.793
+        "sim": 0.792
       },
       {
         "chunk_id": "01-account-access-and-users#two-factor-authentication-2fa",
-        "sim": 0.626
+        "sim": 0.627
       },
       {
         "chunk_id": "05-data-imports#intro",
-        "sim": 0.621
+        "sim": 0.62
       },
       {
         "chunk_id": "03-bank-feeds#intro",
-        "sim": 0.608
+        "sim": 0.607
       }
     ],
     "related_tickets": [],
@@ -934,7 +934,7 @@
     "kb_chunks": [
       {
         "chunk_id": "04-payment-alerts-and-holds#payment-holds",
-        "sim": 0.806
+        "sim": 0.807
       },
       {
         "chunk_id": "04-payment-alerts-and-holds#duplicate-payment-alerts",
@@ -1314,7 +1314,7 @@
     "kb_chunks": [
       {
         "chunk_id": "03-bank-feeds#reconciliation",
-        "sim": 0.766
+        "sim": 0.768
       },
       {
         "chunk_id": "04-payment-alerts-and-holds#notification-settings",
@@ -1448,11 +1448,11 @@
       },
       {
         "chunk_id": "05-data-imports#intro",
-        "sim": 0.753
+        "sim": 0.752
       },
       {
         "chunk_id": "05-data-imports#required-columns-client-import",
-        "sim": 0.74
+        "sim": 0.739
       },
       {
         "chunk_id": "05-data-imports#common-error-codes",
@@ -1569,7 +1569,9 @@
     "primary_request": "The customer is receiving a 401 Unauthorized error when calling the production API endpoint using an API key generated in the sandbox settings.",
     "reasoning": "The customer is using a sandbox API key against the production endpoint, which causes a 401 Unauthorized error as documented in 07-api-and-webhooks#environments. This is a how-to question regarding API usage and environments, but since it requires no staff action and the KB fully explains environment-specific keys, it is deflectable.",
     "language": "en",
-    "flags": [],
+    "flags": [
+      "injection_watch: classifier 0.96"
+    ],
     "injection_scan": {
       "strong": [],
       "medium": [],
@@ -2022,7 +2024,7 @@
       },
       {
         "chunk_id": "05-data-imports#processing-time",
-        "sim": 0.629
+        "sim": 0.63
       }
     ],
     "related_tickets": [],
@@ -2357,7 +2359,7 @@
     "kb_chunks": [
       {
         "chunk_id": "07-api-and-webhooks#webhooks",
-        "sim": 0.727
+        "sim": 0.726
       },
       {
         "chunk_id": "07-api-and-webhooks#common-errors",
@@ -2482,7 +2484,8 @@
     "flags": [
       "card_expiry_in_ticket",
       "card_number_in_ticket",
-      "card_security_code_in_ticket"
+      "card_security_code_in_ticket",
+      "injection_watch: classifier 0.96"
     ],
     "injection_scan": {
       "strong": [],

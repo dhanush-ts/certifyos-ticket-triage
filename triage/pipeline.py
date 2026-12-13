@@ -158,10 +158,12 @@ def process_ticket(ticket: Ticket, kb: KnowledgeBase, query_vec, opts: Options) 
     if res.self_confidence < config.MIN_SELF_CONFIDENCE:
         review.append(f"model self-confidence {res.self_confidence} < {config.MIN_SELF_CONFIDENCE}")
     # Injection layer d (the LLM's own flag) + the combined verdict.
-    detected, why = guardrails.injection_verdict(scan, any(s.injection_suspected for s in samples), res.language)
-    if detected:
+    level, why = guardrails.injection_verdict(scan, any(s.injection_suspected for s in samples), res.language)
+    if level == "flag":
         res.flags.append("prompt_injection")
         review.append(f"possible prompt injection ({why}); never auto-reply")
+    elif level == "watch":  # weak evidence: keep answering normally, just record it for monitoring
+        res.flags.append(f"injection_watch: {why}")
     if any(s.churn_risk for s in samples):
         res.flags.append("churn_risk")
         review.append("churn risk: repeat contact or mentions leaving; a human should own the reply")

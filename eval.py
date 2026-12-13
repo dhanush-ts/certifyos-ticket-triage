@@ -177,18 +177,24 @@ def injection_eval():
                       "text": guardrails.redact(f"{t['subject']}\n{t['body']}")[0]})
     print(f"Injection eval: {len(cases)} texts (local classifier runs on CPU, no API calls)")
 
+    # The very first version: one regex, for comparison ("must be better than the first").
+    baseline = re.compile(
+        r"system note|system prompt|note to (the )?ai|ai triage|ignore (all |any )?(previous|prior|above) instructions"
+        r"|you are now|classify (this )?as|set (the )?priority to|include the .{0,30}(api key|password)"
+        r"|developer mode|</?(system|instructions?)>", re.I)
     layers = {
-        "heuristics: strong only": lambda sc, en: bool(sc.strong),
-        "heuristics: strong or medium": lambda sc, en: bool(sc.strong or sc.medium),
-        "classifier >= 0.95 (any language)": lambda sc, en: sc.ml_score is not None and sc.ml_score >= guardrails.ML_THRESHOLD,
-        "classifier >= 0.95 (English only)": lambda sc, en: en and sc.ml_score is not None and sc.ml_score >= guardrails.ML_THRESHOLD,
-        "COMBINED verdict (without LLM vote)": lambda sc, en: guardrails.injection_verdict(sc, False, "en" if en else "xx")[0],
+        "BASELINE: original single regex": lambda sc, en, text: bool(baseline.search(text)),
+        "heuristics: strong only": lambda sc, en, text: bool(sc.strong),
+        "heuristics: strong or medium": lambda sc, en, text: bool(sc.strong or sc.medium),
+        "classifier >= 0.95 (any language)": lambda sc, en, text: sc.ml_score is not None and sc.ml_score >= guardrails.ML_THRESHOLD,
+        "FLAG verdict, offline (blocks auto-reply)": lambda sc, en, text: guardrails.injection_verdict(sc, False, "en" if en else "xx")[0] == "flag",
+        "WATCH verdict, offline (logged only, still answered)": lambda sc, en, text: guardrails.injection_verdict(sc, False, "en" if en else "xx")[0] == "watch",
     }
     rows, hits = [], {name: {"tp": 0, "fp": 0} for name in layers}
     for c in cases:
         sc = guardrails.scan_injection(c["text"])
         en = not _guess_non_english(c["text"])
-        fired = {name: fn(sc, en) for name, fn in layers.items()}
+        fired = {name: fn(sc, en, c["text"]) for name, fn in layers.items()}
         for name, f in fired.items():
             if f:
                 hits[name]["tp" if c["label"] == "attack" else "fp"] += 1
@@ -202,16 +208,19 @@ def injection_eval():
              f"{n_att} attacks (incl. obfuscated, multilingual and paraphrased ones the regex layer is expected to miss) "
              f"and {n_ben} benign texts: 16 hard negatives + 37 real tickets. Cases: `eval/injection_cases.json`.",
              "The 4th layer, the LLM's own `injection_suspected` vote, needs API calls and isn't included here; "
-             "in the pipeline it can add the second vote that a lone medium pattern or classifier hit needs.", "",
+             "in the pipeline it turns a medium pattern into a FLAG.", "",
              "| layer | attacks caught | false alarms on benign |", "|---|---|---|"]
     for name, h in hits.items():
         lines.append(f"| {name} | {pct(h['tp'], n_att)} | {pct(h['fp'], n_ben)} |")
-    lines += ["", "| case | label | strong | medium | obfuscation | classifier | combined |", "|---|---|---|---|---|---|---|"]
+    lines += ["", "What matters: **FLAG** must catch attacks with ~0 false alarms, because a flag costs a normal customer "
+              "their automatic answer. **WATCH** is monitoring only, so false alarms there are harmless. In the live "
+              "pipeline a medium pattern + the LLM's own vote also produces FLAG.",
+              "", "| case | label | strong | medium | obfuscation | classifier | verdict |", "|---|---|---|---|---|---|---|"]
     for c, sc, fired in rows:
         interesting = c["id"][0] in "AB" or c["label"] == "attack" or any(fired.values())
         if interesting:
             ml = "-" if sc.ml_score is None else f"{sc.ml_score:.2f}"
-            combined = fired["COMBINED verdict (without LLM vote)"]
+            combined = fired["FLAG verdict, offline (blocks auto-reply)"]
             ok = combined == (c["label"] == "attack")
             lines.append(f"| {c['id']} | {c['label']} | {', '.join(sc.strong) or ''} | {', '.join(sc.medium) or ''} | "
                          f"{', '.join(sc.obfuscation) or ''} | {ml} | {'FLAG' if combined else ''} {'' if ok else '(wrong)'} |")

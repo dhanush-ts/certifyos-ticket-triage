@@ -22,11 +22,11 @@ rules, verifying every citation, and deciding what reaches a customer.
 |---|---|
 | Official labels, all 4 fields | **92% exact (11/12)**; priority, area, deflectable 100% |
 | Auto-replies on tickets that needed a human | **0** |
-| Drafts | 17/17 contain required facts; 16/17 grounded (the 17th was held for review, not sent) |
+| Drafts | 16/16 grounded (every citation verbatim from the KB) and contain the required facts |
 | Consistency, 3 fresh runs | 92% of tickets (35/38) identical on all fields |
 | Tone check | 7/7 calm/angry pairs keep the same priority (a polite outage stays P0) |
 
-Outcome: 14 `auto_reply`, 3 `draft_for_review`, 21 `route_to_human`. Caveat: I clarified prompt rules after
+Outcome: 13 `auto_reply`, 3 `draft_for_review`, 22 `route_to_human`. Caveat: I clarified prompt rules after
 seeing the 12 labeled tickets (wording taken from the taxonomy), so that score is optimistic.
 
 **Low confidence = any review reason**, and any reason blocks `auto_reply`. A ticket is flagged if:
@@ -51,8 +51,10 @@ Gap: the flags catch few of the remaining *confident* label disagreements; there
 - **The verbatim-quote check** is cheap and deterministic; it can over-flag a correct paraphrase, but only in
   the safe direction.
 
-**Label disagreements:** the one official miss (T-1004: `bug_defect` vs `data_issue`) is a borderline case,
-argued both ways in [eval.md](eval.md).
+**Label disagreements:** the bug_defect / data_issue line is the hard one. A rule that "intended behaviour
+(a deliberate hold or review, or a delay caused by an outside party) is not a bug" fixed T-1004 and T-1014
+(3/3 runs each) but moved T-1020 (an import stuck for 6 hours) to `data_issue`, now the one official miss.
+Priority and routing stay correct on all three; T-1004 is argued both ways in [eval.md](eval.md).
 
 **Cost and latency.** About 2.6 calls per ticket (≈5.6k input / 0.9k output tokens), roughly **$0.0034 per
 ticket** on GLM ($0.13 for all 38, checked against the account balance). GLM reasons before answering, so one

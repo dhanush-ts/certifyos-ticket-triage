@@ -31,47 +31,49 @@ Results file: `results.json` (38 tickets)
 
 | ticket | field | predicted | gold | flagged |
 |---|---|---|---|---|
-| T-1004 | category | bug_defect | data_issue | no |
+| T-1020 | category | data_issue | bug_defect | no |
 
 ### Against eval/author_labels.csv (my own labels for all 38 - not ground truth) (38 tickets)
 
 | field | accuracy |
 |---|---|
 | category | 95% (36/38) |
-| priority | 97% (37/38) |
+| priority | 95% (36/38) |
 | product_area | 100% (38/38) |
-| deflectable | 95% (36/38) |
-| **all four fields** | 87% (33/38) |
+| deflectable | 92% (35/38) |
+| **all four fields** | 82% (31/38) |
 
 **Deflection safety**
 
 - False deflections (said yes, should be human): 0 
 - Auto-replies sent on tickets that needed a human: **0** 
-- Missed deflections (said no, KB could answer): 2 ['T-1007', 'T-1031']
-- Deflectable tickets fully auto-resolved: 74% (14/19)
+- Missed deflections (said no, KB could answer): 3 ['T-1007', 'T-1027', 'T-1031']
+- Deflectable tickets fully auto-resolved: 68% (13/19)
 
 **Low-confidence flags vs. errors**
 
-- Tickets with any wrong label: 5; of those flagged for review: 0% (0/5)
-- Flagged tickets overall: 16% (6/38)
-- Accuracy (all 4 fields) on unflagged tickets: 84% (27/32)
+- Tickets with any wrong label: 7; of those flagged for review: 14% (1/7)
+- Flagged tickets overall: 13% (5/38)
+- Accuracy (all 4 fields) on unflagged tickets: 82% (27/33)
 
 **Mismatches**
 
 | ticket | field | predicted | gold | flagged |
 |---|---|---|---|---|
-| T-1004 | category | bug_defect | data_issue | no |
 | T-1006 | category | data_issue | bug_defect | no |
 | T-1007 | deflectable | no | yes | no |
 | T-1009 | priority | P2 | P1 | no |
+| T-1020 | category | data_issue | bug_defect | no |
+| T-1027 | deflectable | no | yes | no |
+| T-1030 | priority | P3 | P2 | yes |
 | T-1031 | deflectable | no | yes | no |
 
 ## Routing outcome
 
-- route_to_human: 21
-- auto_reply: 14
+- route_to_human: 22
+- auto_reply: 13
 - draft_for_review: 3
-- Flagged for human review: 6
+- Flagged for human review: 5
 
 ## Draft quality
 
@@ -86,21 +88,22 @@ chunk + output filters pass; (b) key facts a correct answer must contain (eval/d
 | T-1008 | auto_reply | yes | ok |  |
 | T-1012 | auto_reply | yes | ok |  |
 | T-1013 | auto_reply | yes | ok |  |
-| T-1016 | draft_for_review | no | ok | quote_not_in_kb:06-reports-and-exports#downloading-a-report |
+| T-1016 | draft_for_review | yes | ok |  |
 | T-1017 | draft_for_review | yes | ok |  |
 | T-1018 | draft_for_review | yes | ok |  |
 | T-1021 | auto_reply | yes | ok |  |
 | T-1023 | auto_reply | yes | ok |  |
 | T-1025 | auto_reply | yes | ok |  |
 | T-1026 | auto_reply | yes | ok |  |
-| T-1027 | auto_reply | yes | ok |  |
 | T-1033 | auto_reply | yes | ok |  |
 | T-1037 | auto_reply | yes | ok |  |
 | T-1038 | auto_reply | yes | ok |  |
 
-- Drafts produced: 17; grounded & clean: 94% (16/17); contain all required facts: 100% (17/17)
+- Drafts produced: 16; grounded & clean: 100% (16/16); contain all required facts: 100% (16/16)
 
 ## Consistency
+
+_Measured before the last rule-2 sentence was added (same model, same other prompts)._
 
 Each ticket classified 3 times from scratch (no cache, samples=1, temperature>0 when samples>1). A ticket is stable on a field if every run gave the same value.
 

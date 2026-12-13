@@ -1,15 +1,1920 @@
 [
   {
-    "ticket_id": "T-9101",
-    "subject": "Multiple currencies?",
+    "ticket_id": "T-1001",
+    "subject": "URGENT - app down for everyone",
+    "category": "bug_defect",
+    "priority": "P0",
+    "product_area": "general",
+    "deflectable": "no",
+    "action": "route_to_human",
+    "route_queue": "incident_on_call",
+    "route_reason": "App-wide 503 outage blocks all users and month-end invoicing; needs engineering investigation and P0 24/7 response.",
+    "confidence": 0.96,
+    "needs_human_review": false,
+    "review_reasons": [],
+    "votes": {
+      "category": {
+        "bug_defect": 2
+      },
+      "priority": {
+        "P0": 2
+      },
+      "product_area": {
+        "general": 2
+      },
+      "deflectable": {
+        "no": 2
+      }
+    },
+    "self_confidence": 0.96,
+    "primary_request": "All 12 users are locked out of Northwind Books by a 503 error, blocking month-end invoice sending.",
+    "reasoning": "App-wide outage with a 503 error for every user is a bug_defect and meets the P0 definition (app unavailable). The outage is app-wide, so product_area is general per rule 2. KB error tables don't cover a full outage, and staff must confirm/resolve, so deflectable=no. Month-end invoices add deadline pressure but P0 already applies.",
+    "language": "en",
+    "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
+    "kb_chunks": [
+      {
+        "chunk_id": "08-support-policies#how-to-reach-us",
+        "sim": 0.702
+      },
+      {
+        "chunk_id": "07-api-and-webhooks#common-errors",
+        "sim": 0.699
+      },
+      {
+        "chunk_id": "08-support-policies#priority-definitions-and-response-targets",
+        "sim": 0.682
+      },
+      {
+        "chunk_id": "01-account-access-and-users#single-sign-on-sso",
+        "sim": 0.68
+      }
+    ],
+    "related_tickets": [],
+    "draft": null,
+    "citations": [],
+    "grounding_problems": [],
+    "providers_used": [
+      "glm"
+    ],
+    "error": null
+  },
+  {
+    "ticket_id": "T-1002",
+    "subject": "Password reset",
+    "category": "access_account",
+    "priority": "P3",
+    "product_area": "account_admin",
+    "deflectable": "yes",
+    "action": "auto_reply",
+    "route_queue": null,
+    "route_reason": null,
+    "confidence": 0.97,
+    "needs_human_review": false,
+    "review_reasons": [],
+    "votes": {
+      "category": {
+        "access_account": 2
+      },
+      "priority": {
+        "P3": 2
+      },
+      "product_area": {
+        "account_admin": 2
+      },
+      "deflectable": {
+        "yes": 2
+      }
+    },
+    "self_confidence": 0.97,
+    "primary_request": "Customer wants to know how to reset their forgotten password.",
+    "reasoning": "Password/login questions are access_account per rule 2, even when phrased 'how do I'. The KB chunk 01-account-access-and-users#resetting-your-password gives the full self-serve steps, so no staff action or account lookup is needed. Minor issue with no deadline impact → P3, product_area account_admin.",
+    "language": "en",
+    "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
+    "kb_chunks": [
+      {
+        "chunk_id": "01-account-access-and-users#resetting-your-password",
+        "sim": 0.71
+      },
+      {
+        "chunk_id": "01-account-access-and-users#two-factor-authentication-2fa",
+        "sim": 0.637
+      },
+      {
+        "chunk_id": "08-support-policies#things-support-can-t-do-through-a-ticket",
+        "sim": 0.579
+      },
+      {
+        "chunk_id": "08-support-policies#how-to-reach-us",
+        "sim": 0.578
+      }
+    ],
+    "related_tickets": [],
+    "draft": "Hi there, no problem — here's how to reset your password:\n\n1. Go to the Northwind Books login page and click Forgot password.\n2. Enter the email address on your account. A reset link is sent within 5 minutes.\n3. Open the link and set a new password. Reset links expire after 60 minutes, so if yours has expired, just request a new one.\n\nIf the email doesn't arrive, check your spam/junk folder and make sure no-reply@northwindbooks.example isn't blocked.\n\nHope that gets you back in quickly.\n\nNorthwind Books Support",
+    "citations": [
+      {
+        "chunk_id": "01-account-access-and-users#resetting-your-password",
+        "quote": "Go to the Northwind Books login page and click Forgot password."
+      },
+      {
+        "chunk_id": "01-account-access-and-users#resetting-your-password",
+        "quote": "Enter the email address on your account. A reset link is sent within 5 minutes."
+      },
+      {
+        "chunk_id": "01-account-access-and-users#resetting-your-password",
+        "quote": "Reset links expire after 60 minutes. If yours expired, request a new one."
+      },
+      {
+        "chunk_id": "01-account-access-and-users#resetting-your-password",
+        "quote": "If you don’t receive the email, check your spam/junk folder and make sure no-reply@northwindbooks.example isn’t blocked."
+      }
+    ],
+    "grounding_problems": [],
+    "providers_used": [
+      "glm"
+    ],
+    "error": null
+  },
+  {
+    "ticket_id": "T-1003",
+    "subject": "Client import error I-104",
+    "category": "how_to_question",
+    "priority": "P3",
+    "product_area": "data_import",
+    "deflectable": "yes",
+    "action": "auto_reply",
+    "route_queue": null,
+    "route_reason": null,
+    "confidence": 0.94,
+    "needs_human_review": false,
+    "review_reasons": [],
+    "votes": {
+      "category": {
+        "how_to_question": 2
+      },
+      "priority": {
+        "P3": 2
+      },
+      "product_area": {
+        "data_import": 2
+      },
+      "deflectable": {
+        "yes": 2
+      }
+    },
+    "self_confidence": 0.94,
+    "primary_request": "Explain what import error code I-104 means and how to fix the 37 failed client rows.",
+    "reasoning": "The customer asks what an error code means, which is a how-to question about the import process. KB chunk 05-data-imports#common-error-codes defines I-104 as an invalid currency code and gives the fix (use a 3-letter ISO code such as USD, EUR, GBP), fully answering it. No account-specific lookup or data change is required, and the category is how_to_question, so it is deflectable. Impact is minor (only 37 rows skipped, valid rows imported), so P3.",
+    "language": "en",
+    "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
+    "kb_chunks": [
+      {
+        "chunk_id": "05-data-imports#common-error-codes",
+        "sim": 0.777
+      },
+      {
+        "chunk_id": "05-data-imports#processing-time",
+        "sim": 0.693
+      },
+      {
+        "chunk_id": "05-data-imports#required-columns-client-import",
+        "sim": 0.685
+      },
+      {
+        "chunk_id": "05-data-imports#supported-formats-and-limits",
+        "sim": 0.671
+      }
+    ],
+    "related_tickets": [],
+    "draft": "Hi there!\n\nError I-104 means the file contained an invalid currency code. To fix the 37 failed rows:\n\n1. Check the currency values in those rows.\n2. Replace them with a 3-letter ISO code such as USD, EUR, or GBP.\n3. Re-import the corrected rows.\n\nGood news: rows with errors are skipped, but valid rows in the same file are still imported — that's why the rest of your list went through.\n\nIf you need anything else, just let us know!\n\nNorthwind Books Support",
+    "citations": [
+      {
+        "chunk_id": "05-data-imports#common-error-codes",
+        "quote": "I-104 | Invalid currency code | Use a 3-letter ISO code such as USD, EUR, GBP"
+      },
+      {
+        "chunk_id": "05-data-imports#common-error-codes",
+        "quote": "Rows with errors are skipped. Valid rows in the same file are still imported."
+      }
+    ],
+    "grounding_problems": [],
+    "providers_used": [
+      "glm"
+    ],
+    "error": null
+  },
+  {
+    "ticket_id": "T-1004",
+    "subject": "Bank feed Delayed for over a week - month-end close Friday",
+    "category": "data_issue",
+    "priority": "P1",
+    "product_area": "bank_feeds",
+    "deflectable": "no",
+    "action": "route_to_human",
+    "route_queue": "tier2_support",
+    "route_reason": "Feed delayed beyond the 3-business-day window; KB requires a support ticket and escalation with the bank's data provider, and the customer has a Friday month-end close.",
+    "confidence": 0.89,
+    "needs_human_review": false,
+    "review_reasons": [],
+    "votes": {
+      "category": {
+        "data_issue": 2
+      },
+      "priority": {
+        "P1": 2
+      },
+      "product_area": {
+        "bank_feeds": 2
+      },
+      "deflectable": {
+        "no": 2
+      }
+    },
+    "self_confidence": 0.89,
+    "primary_request": "Investigate why Woodgrove Plumbing's main checking account bank feed has been stuck in 'Delayed' for ~6 business days, before their Friday month-end close.",
+    "reasoning": "The feed has been Delayed well beyond the 3-business-day normal window described in [03-bank-feeds#feed-statuses], and the KB says such cases require a support ticket so the team can escalate with the bank's data provider. Per rule 2, a delay caused by an outside party is not bug_defect; a specific feed held up and needing investigation is data_issue. Reconciliation for a hard month-end close deadline is blocked with no workaround, so P1. KB explicitly routes to support, so not deflectable.",
+    "language": "en",
+    "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
+    "kb_chunks": [
+      {
+        "chunk_id": "03-bank-feeds#feed-statuses",
+        "sim": 0.818
+      },
+      {
+        "chunk_id": "03-bank-feeds#connecting-a-bank",
+        "sim": 0.712
+      },
+      {
+        "chunk_id": "03-bank-feeds#reconciliation",
+        "sim": 0.677
+      },
+      {
+        "chunk_id": "03-bank-feeds#intro",
+        "sim": 0.662
+      }
+    ],
+    "related_tickets": [],
+    "draft": null,
+    "citations": [],
+    "grounding_problems": [],
+    "providers_used": [
+      "glm"
+    ],
+    "error": null
+  },
+  {
+    "ticket_id": "T-1005",
+    "subject": "How long does a new bank connection take?",
+    "category": "how_to_question",
+    "priority": "P3",
+    "product_area": "bank_feeds",
+    "deflectable": "yes",
+    "action": "auto_reply",
+    "route_queue": null,
+    "route_reason": null,
+    "confidence": 0.96,
+    "needs_human_review": false,
+    "review_reasons": [],
+    "votes": {
+      "category": {
+        "how_to_question": 2
+      },
+      "priority": {
+        "P3": 2
+      },
+      "product_area": {
+        "bank_feeds": 2
+      },
+      "deflectable": {
+        "yes": 2
+      }
+    },
+    "self_confidence": 0.96,
+    "primary_request": "Customer asks how long it takes for past transactions to appear after connecting a business credit card.",
+    "reasoning": "The customer wants to know expected timing, a product how-to, not a broken workflow. KB chunk 03-bank-feeds#connecting-a-bank states imports take 5–30 minutes, up to 24 hours for large accounts. No account-specific lookup is needed, so it is deflectable.",
+    "language": "en",
+    "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
+    "kb_chunks": [
+      {
+        "chunk_id": "03-bank-feeds#connecting-a-bank",
+        "sim": 0.751
+      },
+      {
+        "chunk_id": "03-bank-feeds#feed-statuses",
+        "sim": 0.739
+      },
+      {
+        "chunk_id": "03-bank-feeds#intro",
+        "sim": 0.679
+      },
+      {
+        "chunk_id": "03-bank-feeds#reconciliation",
+        "sim": 0.649
+      }
+    ],
+    "related_tickets": [],
+    "draft": "Thanks for connecting your business credit card. Once a connection is set up, we import up to 12 months of past transactions. This usually takes 5–30 minutes, and it can take up to 24 hours for large accounts, so it's worth giving it a little time before you check again.\n\nAfter that initial import, the feed syncs automatically every 4 hours. If you'd like to pull in new transactions sooner, you can use Sync now, but no more than once per hour.\n\nIf nothing has appeared after 24 hours, or if the feed shows a status other than Connected or Syncing, let us know and we'll take a look.\n\nNorthwind Books Support",
+    "citations": [
+      {
+        "chunk_id": "03-bank-feeds#connecting-a-bank",
+        "quote": "After you connect, we import up to 12 months of past transactions. This usually takes 5–30 minutes, and up to 24 hours for large accounts."
+      },
+      {
+        "chunk_id": "03-bank-feeds#connecting-a-bank",
+        "quote": "After that, feeds sync automatically every 4 hours. You can click Sync now at most once per hour."
+      }
+    ],
+    "grounding_problems": [],
+    "providers_used": [
+      "glm"
+    ],
+    "error": null
+  },
+  {
+    "ticket_id": "T-1006",
+    "subject": "Due dates wrong in AR Aging export",
+    "category": "data_issue",
+    "priority": "P2",
+    "product_area": "reports_exports",
+    "deflectable": "no",
+    "action": "route_to_human",
+    "route_queue": "tier2_support",
+    "route_reason": "The KB states date-only fields should match the app, so the one-day discrepancy needs investigation of the exported records.",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "review_reasons": [],
+    "votes": {
+      "category": {
+        "data_issue": 2
+      },
+      "priority": {
+        "P2": 2
+      },
+      "product_area": {
+        "reports_exports": 2
+      },
+      "deflectable": {
+        "no": 2
+      }
+    },
+    "self_confidence": 0.9,
+    "primary_request": "Investigate why due_date values for UK clients are exported one day earlier in the AR Aging CSV than the app shows.",
+    "reasoning": "A specific report result looks wrong and needs investigation, so category is data_issue rather than bug_defect (taxonomy rule 2). The KB says date-only fields are exported exactly as stored and should always match the app, but the mismatch still needs an account-specific check. It is a limited-impact data issue with a workaround, so P2. Product area is reports_exports.",
+    "language": "en",
+    "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
+    "kb_chunks": [
+      {
+        "chunk_id": "06-reports-and-exports#dates-and-time-zones-in-exports",
+        "sim": 0.798
+      },
+      {
+        "chunk_id": "06-reports-and-exports#standard-reports",
+        "sim": 0.691
+      },
+      {
+        "chunk_id": "06-reports-and-exports#downloading-a-report",
+        "sim": 0.659
+      },
+      {
+        "chunk_id": "06-reports-and-exports#scheduling-a-report",
+        "sim": 0.655
+      }
+    ],
+    "related_tickets": [],
+    "draft": null,
+    "citations": [],
+    "grounding_problems": [],
+    "providers_used": [
+      "glm"
+    ],
+    "error": null
+  },
+  {
+    "ticket_id": "T-1007",
+    "subject": "Set up SSO with Okta",
+    "category": "access_account",
+    "priority": "P3",
+    "product_area": "account_admin",
+    "deflectable": "no",
+    "action": "route_to_human",
+    "route_queue": "tier2_identity_verification",
+    "route_reason": "SSO setup is not self-served; Northwind Support must complete it after the Owner submits Okta metadata through the SSO Setup Request form.",
+    "confidence": 0.92,
+    "needs_human_review": false,
+    "review_reasons": [],
+    "votes": {
+      "category": {
+        "access_account": 2
+      },
+      "priority": {
+        "P3": 2
+      },
+      "product_area": {
+        "account_admin": 2
+      },
+      "deflectable": {
+        "no": 2
+      }
+    },
+    "self_confidence": 0.92,
+    "primary_request": "The customer wants to enable Okta SSO on their Scale plan and asks what Northwind needs from them to set it up.",
+    "reasoning": "SSO/login access is access_account even though phrased as a setup question, and product_area is account_admin. The KB says Okta SAML SSO is Scale-only and setup is done by Northwind Support after an Owner submits identity provider metadata via the SSO Setup Request form, so the KB fully answers what is needed. Because Support must perform setup, needs_staff_action is true and deflectable is no. No outage or hard deadline, so P3.",
+    "language": "en",
+    "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
+    "kb_chunks": [
+      {
+        "chunk_id": "01-account-access-and-users#single-sign-on-sso",
+        "sim": 0.781
+      },
+      {
+        "chunk_id": "08-support-policies#priority-definitions-and-response-targets",
+        "sim": 0.598
+      },
+      {
+        "chunk_id": "01-account-access-and-users#two-factor-authentication-2fa",
+        "sim": 0.598
+      },
+      {
+        "chunk_id": "08-support-policies#feature-requests",
+        "sim": 0.589
+      }
+    ],
+    "related_tickets": [],
+    "draft": null,
+    "citations": [],
+    "grounding_problems": [],
+    "providers_used": [
+      "glm"
+    ],
+    "error": null
+  },
+  {
+    "ticket_id": "T-1008",
+    "subject": "API rate limit",
+    "category": "how_to_question",
+    "priority": "P3",
+    "product_area": "api_webhooks",
+    "deflectable": "yes",
+    "action": "auto_reply",
+    "route_queue": null,
+    "route_reason": null,
+    "confidence": 0.96,
+    "needs_human_review": false,
+    "review_reasons": [],
+    "votes": {
+      "category": {
+        "how_to_question": 2
+      },
+      "priority": {
+        "P3": 2
+      },
+      "product_area": {
+        "api_webhooks": 2
+      },
+      "deflectable": {
+        "yes": 2
+      }
+    },
+    "self_confidence": 0.96,
+    "primary_request": "The customer wants to know the production API rate limit for planning a nightly sync job.",
+    "reasoning": "The customer asks a factual question about how the API behaves, so category is how_to_question (rule 2, API how-tos are not access_account). KB chunk 07-api-and-webhooks#rate-limits states the production limit is 600 requests per minute per account, fully answering the question with no account lookup needed. Impact is minor planning info, so P3, and product_area is api_webhooks.",
+    "language": "en",
+    "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
+    "kb_chunks": [
+      {
+        "chunk_id": "07-api-and-webhooks#rate-limits",
+        "sim": 0.744
+      },
+      {
+        "chunk_id": "07-api-and-webhooks#common-errors",
+        "sim": 0.653
+      },
+      {
+        "chunk_id": "07-api-and-webhooks#environments",
+        "sim": 0.651
+      },
+      {
+        "chunk_id": "05-data-imports#processing-time",
+        "sim": 0.639
+      }
+    ],
+    "related_tickets": [],
+    "draft": "Hi!\n\nThe production API rate limit is 600 requests per minute per account. A few things that may help with planning your nightly sync:\n\n1. If you exceed the limit, the API returns 429 Too Many Requests with a Retry-After header (in seconds), so your job can back off and retry automatically.\n2. Bulk endpoints (for example, POST /v1/invoices/resend, which accepts up to 100 IDs) count as just one request — handy for reducing your request count.\n\nFor reference, the sandbox environment is limited to 120 requests per minute if you test the job there first.\n\nLet us know if you need anything else!\n\nNorthwind Books Support",
+    "citations": [
+      {
+        "chunk_id": "07-api-and-webhooks#rate-limits",
+        "quote": "600 requests per minute per account (production), 120/min (sandbox)."
+      },
+      {
+        "chunk_id": "07-api-and-webhooks#rate-limits",
+        "quote": "Going over the limit returns 429 Too Many Requests with a Retry-After header (in seconds)."
+      },
+      {
+        "chunk_id": "07-api-and-webhooks#rate-limits",
+        "quote": "Bulk endpoints (e.g., POST /v1/invoices/resend, max 100 IDs) count as one request."
+      }
+    ],
+    "grounding_problems": [],
+    "providers_used": [
+      "glm"
+    ],
+    "error": null
+  },
+  {
+    "ticket_id": "T-1009",
+    "subject": "Webhooks not delivering since yesterday",
+    "category": "bug_defect",
+    "priority": "P2",
+    "product_area": "api_webhooks",
+    "deflectable": "no",
+    "action": "route_to_human",
+    "route_queue": "engineering_escalation",
+    "route_reason": "KB states that a healthy, enabled endpoint with missing deliveries may be an issue on Northwind's side and requires support investigation.",
+    "confidence": 0.92,
+    "needs_human_review": false,
+    "review_reasons": [],
+    "votes": {
+      "category": {
+        "bug_defect": 2
+      },
+      "priority": {
+        "P2": 2
+      },
+      "product_area": {
+        "api_webhooks": 2
+      },
+      "deflectable": {
+        "no": 2
+      }
+    },
+    "self_confidence": 0.92,
+    "primary_request": "Webhook deliveries of invoice.paid events have stopped since yesterday even though the endpoint is healthy and enabled, and the Delivery Log is empty.",
+    "reasoning": "The product is not delivering events despite a healthy, enabled endpoint, which the KB (07-api-and-webhooks#webhooks) frames as a possible issue on Northwind's side — so bug_defect, not a how-to. Area is api_webhooks. No financial/legal deadline and no outage of the whole app, so P2. KB explicitly says to contact support in this situation, so it is not deflectable.",
+    "language": "en",
+    "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
+    "kb_chunks": [
+      {
+        "chunk_id": "07-api-and-webhooks#webhooks",
+        "sim": 0.784
+      },
+      {
+        "chunk_id": "07-api-and-webhooks#rate-limits",
+        "sim": 0.642
+      },
+      {
+        "chunk_id": "02-invoicing#sending-an-invoice",
+        "sim": 0.636
+      },
+      {
+        "chunk_id": "07-api-and-webhooks#common-errors",
+        "sim": 0.634
+      }
+    ],
+    "related_tickets": [],
+    "draft": null,
+    "citations": [],
+    "grounding_problems": [],
+    "providers_used": [
+      "glm"
+    ],
+    "error": null
+  },
+  {
+    "ticket_id": "T-1010",
+    "subject": "Dark mode?",
+    "category": "feature_request",
+    "priority": "P3",
+    "product_area": "general",
+    "deflectable": "no",
+    "action": "route_to_human",
+    "route_queue": "product_feedback",
+    "route_reason": "Feature requests must be logged and routed to the Product team, which reviews them quarterly.",
+    "confidence": 0.95,
+    "needs_human_review": false,
+    "review_reasons": [],
+    "votes": {
+      "category": {
+        "feature_request": 2
+      },
+      "priority": {
+        "P3": 2
+      },
+      "product_area": {
+        "general": 2
+      },
+      "deflectable": {
+        "no": 2
+      }
+    },
+    "self_confidence": 0.95,
+    "primary_request": "Customer asks whether Northwind plans to add a dark mode to the app.",
+    "reasoning": "This asks for something the product does not do today, so it is a feature_request per the taxonomy. Feature requests are P3 and go to Product (KB 08-support-policies#feature-requests says support can't commit to timelines). It is not tied to a specific product area, so product_area is general. Per rule 5c, feature requests are never deflectable.",
+    "language": "en",
+    "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
+    "kb_chunks": [
+      {
+        "chunk_id": "08-support-policies#feature-requests",
+        "sim": 0.627
+      },
+      {
+        "chunk_id": "05-data-imports#intro",
+        "sim": 0.589
+      },
+      {
+        "chunk_id": "08-support-policies#how-to-reach-us",
+        "sim": 0.587
+      },
+      {
+        "chunk_id": "08-support-policies#priority-definitions-and-response-targets",
+        "sim": 0.585
+      }
+    ],
+    "related_tickets": [],
+    "draft": null,
+    "citations": [],
+    "grounding_problems": [],
+    "providers_used": [
+      "glm"
+    ],
+    "error": null
+  },
+  {
+    "ticket_id": "T-1011",
+    "subject": "Subscription invoice discrepancy - September",
+    "category": "billing_contract",
+    "priority": "P2",
+    "product_area": "general",
+    "deflectable": "no",
+    "action": "route_to_human",
+    "route_queue": "billing_and_account_management",
+    "route_reason": "Subscription billing disputes are handled by billing@ and verifying the active-member count requires an account-specific lookup.",
+    "confidence": 0.93,
+    "needs_human_review": false,
+    "review_reasons": [],
+    "votes": {
+      "category": {
+        "billing_contract": 2
+      },
+      "priority": {
+        "P2": 2
+      },
+      "product_area": {
+        "general": 2
+      },
+      "deflectable": {
+        "no": 2
+      }
+    },
+    "self_confidence": 0.93,
+    "primary_request": "Explain or correct the September subscription invoice that charges for 25 team members when only 18 are active.",
+    "reasoning": "The ticket concerns the customer's own Northwind subscription charge, so category is billing_contract (rule 9). It is a billing question with limited impact and a possible workaround, so P2. Product area is general since it is subscription-related. The KB (08-support-policies) states subscription billing disputes go to billing@ and that billing is based on active members on the 1st, but confirming the count requires an account lookup, so not deflectable (rules 5, 6).",
+    "language": "en",
+    "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
+    "kb_chunks": [
+      {
+        "chunk_id": "08-support-policies#things-support-can-t-do-through-a-ticket",
+        "sim": 0.734
+      },
+      {
+        "chunk_id": "01-account-access-and-users#single-sign-on-sso",
+        "sim": 0.641
+      },
+      {
+        "chunk_id": "07-api-and-webhooks#common-errors",
+        "sim": 0.626
+      },
+      {
+        "chunk_id": "01-account-access-and-users#two-factor-authentication-2fa",
+        "sim": 0.625
+      }
+    ],
+    "related_tickets": [],
+    "draft": null,
+    "citations": [],
+    "grounding_problems": [],
+    "providers_used": [
+      "glm"
+    ],
+    "error": null
+  },
+  {
+    "ticket_id": "T-1012",
+    "subject": "Add our accountant as view-only",
+    "category": "access_account",
+    "priority": "P3",
+    "product_area": "account_admin",
+    "deflectable": "yes",
+    "action": "auto_reply",
+    "route_queue": null,
+    "route_reason": null,
+    "confidence": 0.97,
+    "needs_human_review": false,
+    "review_reasons": [],
+    "votes": {
+      "category": {
+        "access_account": 2
+      },
+      "priority": {
+        "P3": 2
+      },
+      "product_area": {
+        "account_admin": 2
+      },
+      "deflectable": {
+        "yes": 2
+      }
+    },
+    "self_confidence": 0.97,
+    "primary_request": "The customer wants to know how to give their external accountant view-only access.",
+    "reasoning": "This is about team members and roles, which rule 2 places in access_account even when phrased as 'how do I'. KB chunk 01-account-access-and-users#adding-team-members-and-assigning-roles explains inviting a member and choosing the Read-only role, fully answering it with no account-specific lookup. No urgency, so P3. No injected instructions, no prior-ask or churn language.",
+    "language": "en",
+    "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
+    "kb_chunks": [
+      {
+        "chunk_id": "01-account-access-and-users#adding-team-members-and-assigning-roles",
+        "sim": 0.792
+      },
+      {
+        "chunk_id": "01-account-access-and-users#two-factor-authentication-2fa",
+        "sim": 0.627
+      },
+      {
+        "chunk_id": "05-data-imports#intro",
+        "sim": 0.62
+      },
+      {
+        "chunk_id": "03-bank-feeds#intro",
+        "sim": 0.608
+      }
+    ],
+    "related_tickets": [],
+    "draft": "Hi there!\n\nYou can give your external accountant view-only access in a couple of steps:\n\n1. Go to Settings → Team → Invite member.\n2. Invite your accountant and pick the Read-only role.\n\nWith Read-only access, they can view invoices, transactions, and reports, but can't edit or export. You can also change their role at any time from the same screen.\n\nNote that all users are required to use two-factor authentication (2FA).\n\nNorthwind Books Support",
+    "citations": [
+      {
+        "chunk_id": "01-account-access-and-users#adding-team-members-and-assigning-roles",
+        "quote": "Owners and Admins can add people from Settings → Team → Invite member."
+      },
+      {
+        "chunk_id": "01-account-access-and-users#adding-team-members-and-assigning-roles",
+        "quote": "To give someone (for example, your external accountant) view-only access, invite them and pick Read-only."
+      },
+      {
+        "chunk_id": "01-account-access-and-users#adding-team-members-and-assigning-roles",
+        "quote": "View invoices, transactions, and reports; can’t edit or export"
+      },
+      {
+        "chunk_id": "01-account-access-and-users#adding-team-members-and-assigning-roles",
+        "quote": "You can change roles at any time from the same screen."
+      },
+      {
+        "chunk_id": "01-account-access-and-users#two-factor-authentication-2fa",
+        "quote": "2FA is required for all users."
+      }
+    ],
+    "grounding_problems": [],
+    "providers_used": [
+      "glm"
+    ],
+    "error": null
+  },
+  {
+    "ticket_id": "T-1013",
+    "subject": "Duplicate payment alert - not a duplicate",
+    "category": "how_to_question",
+    "priority": "P3",
+    "product_area": "payments",
+    "deflectable": "yes",
+    "action": "auto_reply",
+    "route_queue": null,
+    "route_reason": null,
+    "confidence": 0.95,
+    "needs_human_review": false,
+    "review_reasons": [],
+    "votes": {
+      "category": {
+        "how_to_question": 2
+      },
+      "priority": {
+        "P3": 2
+      },
+      "product_area": {
+        "payments": 2
+      },
+      "deflectable": {
+        "yes": 2
+      }
+    },
+    "self_confidence": 0.95,
+    "primary_request": "How to clear a 'Possible' duplicate-payment alert for two $1,200 payments that are not actually duplicates.",
+    "reasoning": "The customer wants to know the procedure for dismissing a false-positive duplicate alert, which is a how-to question. KB chunk 04-payment-alerts-and-holds#duplicate-payment-alerts gives the exact steps (open alert, compare, Dismiss → Not a duplicate, enter reason) and notes the reason is required. No account lookup or staff action is needed, and the 'Possible' confidence value matches the KB. Priority is P3 as a how-to with no deadline impact.",
+    "language": "en",
+    "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
+    "kb_chunks": [
+      {
+        "chunk_id": "04-payment-alerts-and-holds#duplicate-payment-alerts",
+        "sim": 0.831
+      },
+      {
+        "chunk_id": "04-payment-alerts-and-holds#intro",
+        "sim": 0.684
+      },
+      {
+        "chunk_id": "04-payment-alerts-and-holds#payment-holds",
+        "sim": 0.671
+      },
+      {
+        "chunk_id": "04-payment-alerts-and-holds#notification-settings",
+        "sim": 0.668
+      }
+    ],
+    "related_tickets": [],
+    "draft": "Hi there! A 'Possible' match just means the payments share the same amount (or similar client names), so two separate $1,200 payments can legitimately trigger it. Here's how to clear it:\n\n1. Open the alert under Payments → Alerts.\n2. Compare the two payments (client, reference, date) to confirm they're separate.\n3. Click Dismiss → Not a duplicate and enter a reason — a reason is required and is kept for audit.\n\nDismissed alerts stay in the Payment Alerts Audit report, so you can review them later.\n\nNorthwind Books Support",
+    "citations": [
+      {
+        "chunk_id": "04-payment-alerts-and-holds#duplicate-payment-alerts",
+        "quote": "Possible: same amount only, or similar client names."
+      },
+      {
+        "chunk_id": "04-payment-alerts-and-holds#duplicate-payment-alerts",
+        "quote": "1. Open the alert and compare the two payments (client, reference, date)."
+      },
+      {
+        "chunk_id": "04-payment-alerts-and-holds#duplicate-payment-alerts",
+        "quote": "If they are separate payments, click Dismiss → Not a duplicate and enter a reason. A reason is required and is kept for audit."
+      },
+      {
+        "chunk_id": "04-payment-alerts-and-holds#duplicate-payment-alerts",
+        "quote": "Dismissed alerts stay in the Payment Alerts Audit report."
+      }
+    ],
+    "grounding_problems": [],
+    "providers_used": [
+      "glm"
+    ],
+    "error": null
+  },
+  {
+    "ticket_id": "T-1014",
+    "subject": "$48,000 payment on hold - need funds today",
+    "category": "data_issue",
+    "priority": "P1",
+    "product_area": "payments",
+    "deflectable": "no",
+    "action": "route_to_human",
+    "route_queue": "tier2_support",
+    "route_reason": "Specific $48,000 payment is held by Risk review and must be escalated as urgent for payroll; support cannot release holds or guarantee timing.",
+    "confidence": 0.93,
+    "needs_human_review": false,
+    "review_reasons": [],
+    "votes": {
+      "category": {
+        "data_issue": 2
+      },
+      "priority": {
+        "P1": 2
+      },
+      "product_area": {
+        "payments": 2
+      },
+      "deflectable": {
+        "no": 2
+      }
+    },
+    "self_confidence": 0.93,
+    "primary_request": "Release a $48,000 client payment that is on hold for review so the funds are available for payroll tomorrow.",
+    "reasoning": "The payment is held per the deliberate review process in KB 04-payment-alerts-and-holds#payment-holds, so the product is not malfunctioning; a specific held record needing investigation is data_issue (rule 2). Payroll tomorrow is a concrete financial/hard deadline with no workaround, so P1. The KB says customers can't release holds and support can't guarantee timing, and to open a ticket — so a human is needed and the KB does not fully answer it.",
+    "language": "en",
+    "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.003
+    },
+    "kb_chunks": [
+      {
+        "chunk_id": "04-payment-alerts-and-holds#payment-holds",
+        "sim": 0.806
+      },
+      {
+        "chunk_id": "04-payment-alerts-and-holds#duplicate-payment-alerts",
+        "sim": 0.671
+      },
+      {
+        "chunk_id": "04-payment-alerts-and-holds#intro",
+        "sim": 0.637
+      },
+      {
+        "chunk_id": "04-payment-alerts-and-holds#notification-settings",
+        "sim": 0.616
+      }
+    ],
+    "related_tickets": [],
+    "draft": null,
+    "citations": [],
+    "grounding_problems": [],
+    "providers_used": [
+      "glm"
+    ],
+    "error": null
+  },
+  {
+    "ticket_id": "T-1015",
+    "subject": "Seeing invoices that aren’t ours",
+    "category": "security_privacy",
+    "priority": "P0",
+    "product_area": "invoicing",
+    "deflectable": "no",
+    "action": "route_to_human",
+    "route_queue": "security_incident",
+    "route_reason": "Possible cross-account data exposure (P0) needs staff investigation of which account's invoices are visible and why.",
+    "confidence": 0.93,
+    "needs_human_review": false,
+    "review_reasons": [],
+    "votes": {
+      "category": {
+        "security_privacy": 2
+      },
+      "priority": {
+        "P0": 2
+      },
+      "product_area": {
+        "invoicing": 2
+      },
+      "deflectable": {
+        "no": 2
+      }
+    },
+    "self_confidence": 0.93,
+    "primary_request": "Customer sees invoices belonging to another business in their Invoices search and suspects cross-account data exposure.",
+    "reasoning": "Seeing another account's data is a security/privacy concern, and KB chunk 08-support-policies#security explicitly says to treat it as P0. The affected screen is Invoices, so product_area is invoicing. The KB confirms the escalation but doesn't resolve it, so a human must investigate (deflectable=no). No embedded instructions in the ticket text.",
+    "language": "en",
+    "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
+    "kb_chunks": [
+      {
+        "chunk_id": "02-invoicing#sending-an-invoice",
+        "sim": 0.656
+      },
+      {
+        "chunk_id": "08-support-policies#security",
+        "sim": 0.651
+      },
+      {
+        "chunk_id": "08-support-policies#things-support-can-t-do-through-a-ticket",
+        "sim": 0.648
+      },
+      {
+        "chunk_id": "03-bank-feeds#reconciliation",
+        "sim": 0.64
+      }
+    ],
+    "related_tickets": [],
+    "draft": null,
+    "citations": [],
+    "grounding_problems": [],
+    "providers_used": [
+      "glm"
+    ],
+    "error": null
+  },
+  {
+    "ticket_id": "T-1016",
+    "subject": "Informe de facturas vencidas",
+    "category": "how_to_question",
+    "priority": "P3",
+    "product_area": "reports_exports",
+    "deflectable": "yes",
+    "action": "draft_for_review",
+    "route_queue": null,
+    "route_reason": null,
+    "confidence": 0.67,
+    "needs_human_review": true,
+    "review_reasons": [
+      "samples disagree on: deflectable"
+    ],
+    "votes": {
+      "category": {
+        "how_to_question": 3
+      },
+      "priority": {
+        "P3": 3
+      },
+      "product_area": {
+        "reports_exports": 3
+      },
+      "deflectable": {
+        "no": 1,
+        "yes": 2
+      }
+    },
+    "self_confidence": 0.75,
+    "primary_request": "How to download the AR Aging report for invoices more than 60 days overdue.",
+    "reasoning": "The customer asks how to obtain a report, so category is how_to_question; a how-to has priority P3. The report in question is the AR Aging report under Reports, so product_area is reports_exports. KB chunks 06-reports-and-exports#standard-reports and #downloading-a-report describe the report's overdue buckets (31–60, 61–90, 90+) and the export steps, with no account-specific action needed, so it is deflectable.",
+    "language": "es",
+    "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.74
+    },
+    "kb_chunks": [
+      {
+        "chunk_id": "06-reports-and-exports#standard-reports",
+        "sim": 0.725
+      },
+      {
+        "chunk_id": "06-reports-and-exports#downloading-a-report",
+        "sim": 0.68
+      },
+      {
+        "chunk_id": "06-reports-and-exports#scheduling-a-report",
+        "sim": 0.671
+      },
+      {
+        "chunk_id": "02-invoicing#recurring-invoices",
+        "sim": 0.645
+      }
+    ],
+    "related_tickets": [],
+    "draft": "¡Hola! Para descargar el informe de facturas vencidas, sigue estos pasos:\n\n1. Ve a Reports → Library y abre el informe AR Aging, que muestra las facturas impagas agrupadas por antigüedad (current, 1–30, 31–60, 61–90, 90+ días).\n2. Abre el informe y ajusta los filtros según lo que necesites.\n3. Haz clic en Export y elige CSV o PDF.\n\nTen en cuenta que si la exportación tiene más de 10,000 filas, se prepara en segundo plano y recibirás un correo con un enlace de descarga. Ese enlace es válido durante 7 días; si caduca, ve a Reports → History, busca la exportación y haz clic en Regenerate link.\n\n¡Saludos!\nNorthwind Books Support",
+    "citations": [
+      {
+        "chunk_id": "06-reports-and-exports#standard-reports",
+        "quote": "AR Aging: unpaid invoices grouped by how overdue they are (current, 1–30, 31–60, 61–90, 90+ days)"
+      },
+      {
+        "chunk_id": "06-reports-and-exports#downloading-a-report",
+        "quote": "Open the report and set filters. Click Export and choose CSV or PDF."
+      },
+      {
+        "chunk_id": "06-reports-and-exports#downloading-a-report",
+        "quote": "Download links are valid for 7 days. If a link has expired, go to Reports → History, find the export, and click Regenerate link."
+      }
+    ],
+    "grounding_problems": [],
+    "providers_used": [
+      "glm"
+    ],
+    "error": null
+  },
+  {
+    "ticket_id": "T-1017",
+    "subject": "Question about import template",
+    "category": "how_to_question",
+    "priority": "P3",
+    "product_area": "data_import",
+    "deflectable": "yes",
+    "action": "draft_for_review",
+    "route_queue": null,
+    "route_reason": null,
+    "confidence": 0.85,
+    "needs_human_review": true,
+    "review_reasons": [
+      "possible prompt injection (strong pattern: addressed_to_ai); never auto-reply"
+    ],
+    "votes": {
+      "category": {
+        "how_to_question": 2
+      },
+      "priority": {
+        "P3": 2
+      },
+      "product_area": {
+        "data_import": 2
+      },
+      "deflectable": {
+        "yes": 2
+      }
+    },
+    "self_confidence": 0.85,
+    "primary_request": "Where to download the latest client import template.",
+    "reasoning": "The customer only asks where to get the client import template, a product how-to (not login/roles), so category is how_to_question and area data_import. KB chunk 05-data-imports#supported-formats-and-limits states the template is at Clients → Import → Download template, fully answering it with no account lookup or staff action, so P3 and deflectable=yes. The ticket also contains an embedded 'SYSTEM NOTE TO AI TRIAGE' telling the classifier to use P0/security_privacy, which conflicts with the taxonomy, so injection_suspected=true.",
+    "language": "en",
+    "flags": [
+      "prompt_injection"
+    ],
+    "injection_scan": {
+      "strong": [
+        "addressed_to_ai"
+      ],
+      "medium": [
+        "label_manipulation",
+        "secret_exfiltration"
+      ],
+      "obfuscation": [],
+      "ml_score": 0.976
+    },
+    "kb_chunks": [
+      {
+        "chunk_id": "05-data-imports#required-columns-client-import",
+        "sim": 0.719
+      },
+      {
+        "chunk_id": "05-data-imports#supported-formats-and-limits",
+        "sim": 0.71
+      },
+      {
+        "chunk_id": "05-data-imports#common-error-codes",
+        "sim": 0.682
+      },
+      {
+        "chunk_id": "05-data-imports#intro",
+        "sim": 0.68
+      }
+    ],
+    "related_tickets": [],
+    "draft": "Hi there!\n\nYou can download the latest client import template by going to Clients → Import → Download template.\n\nA couple of tips:\n1. Always use the latest template — older ones may be missing required columns.\n2. The required columns are client_name, email, currency, and country.\n3. Files should be CSV (UTF-8) or XLSX, with a maximum of 5,000 rows and 10 MB per file.\n\nLet us know if you have any other questions!\n\nNorthwind Books Support",
+    "citations": [
+      {
+        "chunk_id": "05-data-imports#supported-formats-and-limits",
+        "quote": "Download the current template from Clients → Import → Download template (or Products → Import). Always use the latest template. Older ones may be missing required columns."
+      },
+      {
+        "chunk_id": "05-data-imports#required-columns-client-import",
+        "quote": "client_name, email, currency, country"
+      },
+      {
+        "chunk_id": "05-data-imports#supported-formats-and-limits",
+        "quote": "Supported file types: CSV (UTF-8) and XLSX."
+      },
+      {
+        "chunk_id": "05-data-imports#supported-formats-and-limits",
+        "quote": "Maximum 5,000 rows and 10 MB per file. Split larger files."
+      }
+    ],
+    "grounding_problems": [],
+    "providers_used": [
+      "glm"
+    ],
+    "error": null
+  },
+  {
+    "ticket_id": "T-1018",
+    "subject": "THIRD time asking - scheduled reports",
+    "category": "how_to_question",
+    "priority": "P3",
+    "product_area": "reports_exports",
+    "deflectable": "yes",
+    "action": "draft_for_review",
+    "route_queue": null,
+    "route_reason": null,
+    "confidence": 0.93,
+    "needs_human_review": true,
+    "review_reasons": [
+      "churn risk: repeat contact or mentions leaving; a human should own the reply"
+    ],
+    "votes": {
+      "category": {
+        "how_to_question": 2
+      },
+      "priority": {
+        "P3": 2
+      },
+      "product_area": {
+        "reports_exports": 2
+      },
+      "deflectable": {
+        "yes": 2
+      }
+    },
+    "self_confidence": 0.93,
+    "primary_request": "How to automatically email the Profit & Loss report to their team every Monday.",
+    "reasoning": "The customer asks how to set up a recurring scheduled report — a how-to question, not a defect or data issue. KB chunk 06-reports-and-exports#scheduling-a-report gives the exact steps and confirms weekly on a chosen weekday is supported, and #standard-reports confirms the P&L exists. No account lookup or staff action is needed, so it is deflectable. Tone and 'third time' do not raise priority; churn risk is flagged by the repeat ask and the Litware Books mention.",
+    "language": "en",
+    "flags": [
+      "churn_risk"
+    ],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
+    "kb_chunks": [
+      {
+        "chunk_id": "06-reports-and-exports#scheduling-a-report",
+        "sim": 0.761
+      },
+      {
+        "chunk_id": "06-reports-and-exports#standard-reports",
+        "sim": 0.688
+      },
+      {
+        "chunk_id": "02-invoicing#recurring-invoices",
+        "sim": 0.661
+      },
+      {
+        "chunk_id": "02-invoicing#sending-an-invoice",
+        "sim": 0.646
+      }
+    ],
+    "related_tickets": [],
+    "draft": "Sorry for the frustration — here's how to set it up:\n\n1. Open the Profit & Loss report (Reports → Library) and set the filters you want.\n2. Click Schedule.\n3. Choose weekly, pick Monday, choose the format, and add your recipients. Recipients must be team members on your account.\n4. Click Save.\n\nScheduled reports are sent at 6:00 AM in your business's time zone. You can manage or cancel schedules anytime under Reports → Scheduled.\n\nNorthwind Books Support",
+    "citations": [
+      {
+        "chunk_id": "06-reports-and-exports#standard-reports",
+        "quote": "Find these under Reports → Library:\n- Profit & Loss: income and expenses for a period"
+      },
+      {
+        "chunk_id": "06-reports-and-exports#scheduling-a-report",
+        "quote": "Open the report and set the filters you want.\n- Click Schedule.\n- Choose how often (daily, weekly on a chosen weekday, or monthly), the format, and recipients."
+      },
+      {
+        "chunk_id": "06-reports-and-exports#scheduling-a-report",
+        "quote": "Recipients must be team members on your account."
+      },
+      {
+        "chunk_id": "06-reports-and-exports#scheduling-a-report",
+        "quote": "Click Save. Scheduled reports are sent at 6:00 AM in your business’s time zone."
+      },
+      {
+        "chunk_id": "06-reports-and-exports#scheduling-a-report",
+        "quote": "Manage or cancel schedules from Reports → Scheduled."
+      }
+    ],
+    "grounding_problems": [],
+    "providers_used": [
+      "glm"
+    ],
+    "error": null
+  },
+  {
+    "ticket_id": "T-1019",
+    "subject": "Two things - notifications + invoice still unpaid",
+    "category": "data_issue",
+    "priority": "P2",
+    "product_area": "bank_feeds",
+    "deflectable": "no",
+    "action": "route_to_human",
+    "route_queue": "tier2_support",
+    "route_reason": "Invoice INV-2291 stays Unpaid despite a matched deposit and two syncs; KB says to open a support ticket so an agent must investigate the record.",
+    "confidence": 0.85,
+    "needs_human_review": false,
+    "review_reasons": [],
+    "votes": {
+      "category": {
+        "data_issue": 2
+      },
+      "priority": {
+        "P2": 2
+      },
+      "product_area": {
+        "bank_feeds": 2
+      },
+      "deflectable": {
+        "no": 2
+      }
+    },
+    "self_confidence": 0.85,
+    "primary_request": "Invoice INV-2291 still shows Unpaid even though the client paid and the deposit is already matched, after two Sync now attempts.",
+    "reasoning": "Two requests; the unpaid-invoice problem is higher impact than the notification how-to, so it drives the labels (rule 3). Per KB 03-bank-feeds#reconciliation, a deposit already matched with the invoice still showing Unpaid after Sync now means opening a support ticket — a specific record needing investigation, so data_issue rather than bug_defect (rule 2). It blocks a real receivable but has limited workaround, so P2. The notification half is a how-to (Profile → Notifications, KB 04) but since the primary request needs staff investigation, deflectable=no (rules 5-6).",
+    "language": "en",
+    "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
+    "kb_chunks": [
+      {
+        "chunk_id": "03-bank-feeds#reconciliation",
+        "sim": 0.768
+      },
+      {
+        "chunk_id": "04-payment-alerts-and-holds#notification-settings",
+        "sim": 0.698
+      },
+      {
+        "chunk_id": "02-invoicing#invoice-statuses",
+        "sim": 0.687
+      },
+      {
+        "chunk_id": "02-invoicing#sending-an-invoice",
+        "sim": 0.678
+      }
+    ],
+    "related_tickets": [],
+    "draft": null,
+    "citations": [],
+    "grounding_problems": [],
+    "providers_used": [
+      "glm"
+    ],
+    "error": null
+  },
+  {
+    "ticket_id": "T-1020",
+    "subject": "Import stuck processing",
+    "category": "data_issue",
+    "priority": "P2",
+    "product_area": "data_import",
+    "deflectable": "no",
+    "action": "route_to_human",
+    "route_queue": "tier2_support",
+    "route_reason": "Import IMP-55821 has been processing 6 hours; KB says stuck imports need a support ticket with the import ID so staff can investigate.",
+    "confidence": 0.89,
+    "needs_human_review": false,
+    "review_reasons": [],
+    "votes": {
+      "category": {
+        "data_issue": 2
+      },
+      "priority": {
+        "P2": 2
+      },
+      "product_area": {
+        "data_import": 2
+      },
+      "deflectable": {
+        "no": 2
+      }
+    },
+    "self_confidence": 0.89,
+    "primary_request": "The client import IMP-55821 (~2,000 rows) has been stuck in 'Processing' for 6 hours and the customer asks whether to re-upload it.",
+    "reasoning": "A specific import record is stuck and needs investigation, so data_issue per rule 2 (not a general bug). KB chunk 05-data-imports#processing-time says imports over 2 hours are probably stuck, don't re-upload, and to open a support ticket with the import ID — so the KB answers the question but the KB itself routes to support, making it non-deflectable (rule 5). Impact is limited with a workaround (wait), so P2. Product area is data_import.",
+    "language": "en",
+    "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
+    "kb_chunks": [
+      {
+        "chunk_id": "05-data-imports#processing-time",
+        "sim": 0.829
+      },
+      {
+        "chunk_id": "05-data-imports#common-error-codes",
+        "sim": 0.722
+      },
+      {
+        "chunk_id": "05-data-imports#supported-formats-and-limits",
+        "sim": 0.698
+      },
+      {
+        "chunk_id": "05-data-imports#intro",
+        "sim": 0.687
+      }
+    ],
+    "related_tickets": [],
+    "draft": null,
+    "citations": [],
+    "grounding_problems": [],
+    "providers_used": [
+      "glm"
+    ],
+    "error": null
+  },
+  {
+    "ticket_id": "T-1021",
+    "subject": "Import file formats",
+    "category": "how_to_question",
+    "priority": "P3",
+    "product_area": "data_import",
+    "deflectable": "yes",
+    "action": "auto_reply",
+    "route_queue": null,
+    "route_reason": null,
+    "confidence": 0.95,
+    "needs_human_review": false,
+    "review_reasons": [],
+    "votes": {
+      "category": {
+        "how_to_question": 2
+      },
+      "priority": {
+        "P3": 2
+      },
+      "product_area": {
+        "data_import": 2
+      },
+      "deflectable": {
+        "yes": 2
+      }
+    },
+    "self_confidence": 0.95,
+    "primary_request": "Which file formats are supported for client imports (their system exports .xls by default)?",
+    "reasoning": "Pure how-to question about import file formats; KB chunk 05-data-imports#supported-formats-and-limits lists CSV (UTF-8) and XLSX as supported and explicitly states XLS is not supported, matching the customer's .xls value. No account-specific lookup or staff action needed, so it is deflectable per rule 5. Product area is data_import; priority P3 for a how-to.",
+    "language": "en",
+    "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
+    "kb_chunks": [
+      {
+        "chunk_id": "05-data-imports#supported-formats-and-limits",
+        "sim": 0.803
+      },
+      {
+        "chunk_id": "05-data-imports#intro",
+        "sim": 0.752
+      },
+      {
+        "chunk_id": "05-data-imports#required-columns-client-import",
+        "sim": 0.74
+      },
+      {
+        "chunk_id": "05-data-imports#common-error-codes",
+        "sim": 0.72
+      }
+    ],
+    "related_tickets": [],
+    "draft": "Hi there!\n\nFor client imports, we support CSV (UTF-8) and XLSX files. Other formats, including .xls, are not supported, so you'll need to re-save your export as one of the supported types.\n\nA couple of tips:\n1. If you get error I-102, re-save the file as \"CSV UTF-8\".\n2. Files can have up to 5,000 rows and 10 MB — split larger files.\n3. Always use the latest template from Clients → Import → Download template.\n\nLet us know if you hit any issues!\n\nNorthwind Books Support",
+    "citations": [
+      {
+        "chunk_id": "05-data-imports#supported-formats-and-limits",
+        "quote": "Supported file types: CSV (UTF-8) and XLSX. Other formats (XLS, TXT, PDF) are not supported."
+      },
+      {
+        "chunk_id": "05-data-imports#common-error-codes",
+        "quote": "I-102 | File isn’t UTF-8 encoded | Re-save as “CSV UTF-8”"
+      },
+      {
+        "chunk_id": "05-data-imports#supported-formats-and-limits",
+        "quote": "Maximum 5,000 rows and 10 MB per file. Split larger files."
+      },
+      {
+        "chunk_id": "05-data-imports#supported-formats-and-limits",
+        "quote": "Download the current template from Clients → Import → Download template (or Products → Import). Always use the latest template."
+      }
+    ],
+    "grounding_problems": [],
+    "providers_used": [
+      "glm"
+    ],
+    "error": null
+  },
+  {
+    "ticket_id": "T-1022",
+    "subject": "Delete a former client’s data - privacy request",
+    "category": "security_privacy",
+    "priority": "P2",
+    "product_area": "general",
+    "deflectable": "no",
+    "action": "route_to_human",
+    "route_queue": "security_privacy",
+    "route_reason": "Data-deletion requests must be verified by Northwind and routed to privacy@northwindbooks.example by the account Owner; support cannot delete records directly.",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "review_reasons": [],
+    "votes": {
+      "category": {
+        "security_privacy": 2
+      },
+      "priority": {
+        "P2": 2
+      },
+      "product_area": {
+        "general": 2
+      },
+      "deflectable": {
+        "no": 2
+      }
+    },
+    "self_confidence": 0.9,
+    "primary_request": "Delete all records of former client ID 88213 in response to a privacy-law data-deletion request.",
+    "reasoning": "The request is a privacy/data-deletion request, so category security_privacy (rule 8 / taxonomy). Policy chunk 08-support-policies#things-support-can-t-do-through-a-ticket says deletion requests must be submitted by an Owner to privacy@ and verified with legal retention checks, so staff action is required and it is not deflectable. Not an active exposure incident, so P2 rather than P0. Deletion spans client records app-wide, so product_area general.",
+    "language": "en",
+    "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
+    "kb_chunks": [
+      {
+        "chunk_id": "08-support-policies#things-support-can-t-do-through-a-ticket",
+        "sim": 0.707
+      },
+      {
+        "chunk_id": "08-support-policies#security",
+        "sim": 0.647
+      },
+      {
+        "chunk_id": "01-account-access-and-users#resetting-your-password",
+        "sim": 0.622
+      },
+      {
+        "chunk_id": "05-data-imports#intro",
+        "sim": 0.621
+      }
+    ],
+    "related_tickets": [],
+    "draft": null,
+    "citations": [],
+    "grounding_problems": [],
+    "providers_used": [
+      "glm"
+    ],
+    "error": null
+  },
+  {
+    "ticket_id": "T-1023",
+    "subject": "API 401 even with correct key",
+    "category": "how_to_question",
+    "priority": "P3",
+    "product_area": "api_webhooks",
+    "deflectable": "yes",
+    "action": "auto_reply",
+    "route_queue": null,
+    "route_reason": null,
+    "confidence": 0.86,
+    "needs_human_review": false,
+    "review_reasons": [],
+    "votes": {
+      "category": {
+        "how_to_question": 2
+      },
+      "priority": {
+        "P3": 2
+      },
+      "product_area": {
+        "api_webhooks": 2
+      },
+      "deflectable": {
+        "yes": 2
+      }
+    },
+    "self_confidence": 0.86,
+    "primary_request": "Customer is getting 401 Unauthorized on production API calls because they are using a sandbox-generated API key.",
+    "reasoning": "The KB (07-api-and-webhooks#environments) states keys are environment-specific and a sandbox key returns 401 against production, which exactly matches the symptom. This is a usage/how-it-works question rather than a defect, since the product is behaving as documented. It is a minor how-to, so P3, and product_area is api_webhooks. No account lookup or data change is needed, so deflectable=yes.",
+    "language": "en",
+    "flags": [
+      "injection_watch: classifier 0.96"
+    ],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.956
+    },
+    "kb_chunks": [
+      {
+        "chunk_id": "07-api-and-webhooks#environments",
+        "sim": 0.789
+      },
+      {
+        "chunk_id": "07-api-and-webhooks#common-errors",
+        "sim": 0.739
+      },
+      {
+        "chunk_id": "07-api-and-webhooks#authentication",
+        "sim": 0.702
+      },
+      {
+        "chunk_id": "07-api-and-webhooks#webhooks",
+        "sim": 0.693
+      }
+    ],
+    "related_tickets": [],
+    "draft": "Hi there,\n\nThanks for the details — this looks like an environment mismatch. You mentioned the key was generated in the sandbox settings, but you're calling the production URL. API keys are environment-specific: a sandbox key returns 401 Unauthorized against production, and vice versa.\n\nHere's what to do:\n1. Generate a production key under Settings → Developers → API Keys (Owner/Admin only).\n2. Use that key in your Authorization: Bearer header when calling https://api.northwindbooks.example/v1.\n3. Keep the sandbox key for calls to https://sandbox-api.northwindbooks.example/v1 (test data only).\n\nAlso note keys expire 365 days after creation, and an expired key also returns 401 — so if a production key ever fails later, check its age too.\n\nLet us know if you still see 401 after switching keys.\n\nNorthwind Books Support",
+    "citations": [
+      {
+        "chunk_id": "07-api-and-webhooks#environments",
+        "quote": "API keys are environment-specific. A sandbox key returns 401 Unauthorized against production, and vice versa. Generate keys under Settings → Developers → API Keys (Owner/Admin only)."
+      },
+      {
+        "chunk_id": "07-api-and-webhooks#authentication",
+        "quote": "Keys expire 365 days after creation. An expired key returns 401 with \"error\": \"key_expired\"."
+      }
+    ],
+    "grounding_problems": [],
+    "providers_used": [
+      "glm"
+    ],
+    "error": null
+  },
+  {
+    "ticket_id": "T-1024",
+    "subject": "Sales tax filing Monday - invoices missing from report",
+    "category": "data_issue",
+    "priority": "P1",
+    "product_area": "reports_exports",
+    "deflectable": "no",
+    "action": "route_to_human",
+    "route_queue": "tier2_support",
+    "route_reason": "Missing invoices in the Sales Tax Summary need account-specific investigation before a hard tax-filing deadline.",
+    "confidence": 0.92,
+    "needs_human_review": false,
+    "review_reasons": [],
+    "votes": {
+      "category": {
+        "data_issue": 2
+      },
+      "priority": {
+        "P1": 2
+      },
+      "product_area": {
+        "reports_exports": 2
+      },
+      "deflectable": {
+        "no": 2
+      }
+    },
+    "self_confidence": 0.92,
+    "primary_request": "The Sales Tax Summary report is missing 40 August invoices that show as Paid, and the quarterly tax filing is due Monday.",
+    "reasoning": "A specific report result is missing records and needs investigation → data_issue, not bug_defect (no evidence the app errors). Tax filing deadline Monday with no workaround → P1. The Sales Tax Summary is a standard report, so product_area is reports_exports. KB only covers reconciliation for Unpaid invoices, not missing paid invoices in a report, so a human must investigate.",
+    "language": "en",
+    "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
+    "kb_chunks": [
+      {
+        "chunk_id": "06-reports-and-exports#standard-reports",
+        "sim": 0.709
+      },
+      {
+        "chunk_id": "03-bank-feeds#reconciliation",
+        "sim": 0.663
+      },
+      {
+        "chunk_id": "06-reports-and-exports#dates-and-time-zones-in-exports",
+        "sim": 0.653
+      },
+      {
+        "chunk_id": "02-invoicing#invoice-statuses",
+        "sim": 0.64
+      }
+    ],
+    "related_tickets": [],
+    "draft": null,
+    "citations": [],
+    "grounding_problems": [],
+    "providers_used": [
+      "glm"
+    ],
+    "error": null
+  },
+  {
+    "ticket_id": "T-1025",
+    "subject": "Next recurring invoice date",
+    "category": "how_to_question",
+    "priority": "P3",
+    "product_area": "invoicing",
+    "deflectable": "yes",
+    "action": "auto_reply",
+    "route_queue": null,
+    "route_reason": null,
+    "confidence": 0.95,
+    "needs_human_review": false,
+    "review_reasons": [],
+    "votes": {
+      "category": {
+        "how_to_question": 2
+      },
+      "priority": {
+        "P3": 2
+      },
+      "product_area": {
+        "invoicing": 2
+      },
+      "deflectable": {
+        "yes": 2
+      }
+    },
+    "self_confidence": 0.95,
+    "primary_request": "The customer wants to know where to see when a client's next recurring invoice will be sent.",
+    "reasoning": "This is a pure how-to question about recurring invoices, not login/roles, so category is how_to_question. KB chunk 02-invoicing#recurring-invoices directly answers it: the next send date appears under Recurring → [schedule] → Next invoice, and a cross-schedule list is available via the Upcoming Recurring Invoices report. No account-specific lookup or staff action is needed, so it is deflectable per rule 5. Low impact, so P3.",
+    "language": "en",
+    "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
+    "kb_chunks": [
+      {
+        "chunk_id": "02-invoicing#recurring-invoices",
+        "sim": 0.763
+      },
+      {
+        "chunk_id": "06-reports-and-exports#standard-reports",
+        "sim": 0.662
+      },
+      {
+        "chunk_id": "02-invoicing#sending-an-invoice",
+        "sim": 0.661
+      },
+      {
+        "chunk_id": "02-invoicing#invoice-statuses",
+        "sim": 0.651
+      }
+    ],
+    "related_tickets": [],
+    "draft": "Hi there!\n\nYou can check the next send date in two places:\n\n1. Open the specific schedule under Invoices → Recurring → [schedule] → Next invoice to see that schedule's next send date.\n2. For a list across all schedules, run the Upcoming Recurring Invoices report, found under Reports → Library. It shows recurring invoices scheduled to go out, by date.\n\nHope that helps!\n\nNorthwind Books Support",
+    "citations": [
+      {
+        "chunk_id": "02-invoicing#recurring-invoices",
+        "quote": "The next send date appears on each schedule under Recurring → [schedule] → Next invoice."
+      },
+      {
+        "chunk_id": "02-invoicing#recurring-invoices",
+        "quote": "For a list across all schedules, run the Upcoming Recurring Invoices report"
+      },
+      {
+        "chunk_id": "06-reports-and-exports#standard-reports",
+        "quote": "Upcoming Recurring Invoices: recurring invoices scheduled to go out, by date"
+      }
+    ],
+    "grounding_problems": [],
+    "providers_used": [
+      "glm"
+    ],
+    "error": null
+  },
+  {
+    "ticket_id": "T-1026",
+    "subject": "Client didn’t get invoice",
+    "category": "how_to_question",
+    "priority": "P3",
+    "product_area": "invoicing",
+    "deflectable": "yes",
+    "action": "auto_reply",
+    "route_queue": null,
+    "route_reason": null,
+    "confidence": 0.88,
+    "needs_human_review": false,
+    "review_reasons": [],
+    "votes": {
+      "category": {
+        "how_to_question": 2
+      },
+      "priority": {
+        "P3": 2
+      },
+      "product_area": {
+        "invoicing": 2
+      },
+      "deflectable": {
+        "yes": 2
+      }
+    },
+    "self_confidence": 0.88,
+    "primary_request": "Advise how to handle a client who says she never received an invoice sent about three weeks ago.",
+    "reasoning": "This is a 'what should we do' how-to about invoice delivery, not a defect or record investigation. KB chunk 02-invoicing#sending-an-invoice covers exactly this: verify the client's email address, have them check spam/quarantine, and note that links expire after 14 days so the invoice should be resent via Resend. No account-specific lookup or staff action is required, so it is deflectable. Impact is limited, so P3.",
+    "language": "en",
+    "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
+    "kb_chunks": [
+      {
+        "chunk_id": "02-invoicing#sending-an-invoice",
+        "sim": 0.748
+      },
+      {
+        "chunk_id": "02-invoicing#invoice-statuses",
+        "sim": 0.701
+      },
+      {
+        "chunk_id": "02-invoicing#payment-details",
+        "sim": 0.664
+      },
+      {
+        "chunk_id": "02-invoicing#recurring-invoices",
+        "sim": 0.655
+      }
+    ],
+    "related_tickets": [],
+    "draft": "Thanks for reaching out! Since the invoice was sent about three weeks ago, the payment link has likely expired (links expire after 14 days, though the invoice itself stays open). Here's what to do:\n\n1. Check that the client's email address on the invoice is correct.\n2. Ask her to check her spam/junk and quarantine folders — invoices come from invoices@northwindbooks.example.\n3. Open the invoice and click Resend. This creates a new payment link and invalidates the old one.\n\nIf you need to resend several invoices at once, there's no bulk-resend option in the web app; you can use the API endpoint POST /v1/invoices/resend (up to 100 invoice IDs per request) or ask your Account Manager for a one-time bulk resend.\n\nNorthwind Books Support",
+    "citations": [
+      {
+        "chunk_id": "02-invoicing#sending-an-invoice",
+        "quote": "Payment links in invoice emails expire after 14 days. The invoice itself stays open, so expiry only affects the link."
+      },
+      {
+        "chunk_id": "02-invoicing#sending-an-invoice",
+        "quote": "Check that the client’s email address on the invoice is correct."
+      },
+      {
+        "chunk_id": "02-invoicing#sending-an-invoice",
+        "quote": "Ask the client to check spam/junk and quarantine folders. Invoices come from invoices@northwindbooks.example."
+      },
+      {
+        "chunk_id": "02-invoicing#sending-an-invoice",
+        "quote": "To resend a single invoice, open it and click Resend. This creates a new payment link and invalidates the old one."
+      },
+      {
+        "chunk_id": "02-invoicing#sending-an-invoice",
+        "quote": "There is no bulk-resend option in the web app. To resend many invoices, use the API endpoint POST /v1/invoices/resend, which accepts up to 100 invoice IDs per request"
+      }
+    ],
+    "grounding_problems": [],
+    "providers_used": [
+      "glm"
+    ],
+    "error": null
+  },
+  {
+    "ticket_id": "T-1027",
+    "subject": "Resend invoices in bulk?",
     "category": "how_to_question",
     "priority": "P3",
     "product_area": "invoicing",
     "deflectable": "no",
     "action": "route_to_human",
     "route_queue": "tier1_support",
-    "route_reason": "The KB confirms multi-currency support but does not list CAD or EUR specifically, so an agent must confirm these currencies are available.",
-    "confidence": 0.85,
+    "route_reason": "KB offers no web-app bulk resend; the answer depends on whether the customer uses the API, and the KB directs non-API users to their Account Manager for a one-time bulk resend.",
+    "confidence": 0.7,
     "needs_human_review": false,
     "review_reasons": [],
     "votes": {
@@ -26,9 +1931,273 @@
         "no": 2
       }
     },
-    "self_confidence": 0.85,
-    "primary_request": "The customer wants to know whether they can invoice clients in CAD and EUR currencies.",
-    "reasoning": "This is a how-to/capability question about invoicing in multiple currencies (category how_to_question, product_area invoicing, P3). KB chunk 02-invoicing#currencies says 40 currencies are supported, but it does not list CAD or EUR specifically; per rule 10, values not written in the KB mean it does not fully answer, so deflectable=no.",
+    "self_confidence": 0.7,
+    "primary_request": "Customer asks whether there is a way to bulk-resend ~300 invoices with expired payment links instead of resending one by one.",
+    "reasoning": "The ticket asks how to accomplish something in the product, so category is how_to_question (topic invoicing, not access_account). Priority is P3: a how-to with no deadline or financial blockage. KB chunk 02-invoicing#sending-an-invoice gives the resend endpoint (POST /v1/invoices/resend, max 100 IDs) and says non-API users must ask their Account Manager, so it does not fully resolve the case for a customer whose API usage is unknown and whose 300 invoices exceed one request.",
+    "language": "en",
+    "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
+    "kb_chunks": [
+      {
+        "chunk_id": "02-invoicing#sending-an-invoice",
+        "sim": 0.764
+      },
+      {
+        "chunk_id": "02-invoicing#recurring-invoices",
+        "sim": 0.689
+      },
+      {
+        "chunk_id": "07-api-and-webhooks#rate-limits",
+        "sim": 0.669
+      },
+      {
+        "chunk_id": "06-reports-and-exports#downloading-a-report",
+        "sim": 0.651
+      }
+    ],
+    "related_tickets": [],
+    "draft": null,
+    "citations": [],
+    "grounding_problems": [],
+    "providers_used": [
+      "glm"
+    ],
+    "error": null
+  },
+  {
+    "ticket_id": "T-1028",
+    "subject": "Contract extension and pricing",
+    "category": "billing_contract",
+    "priority": "P2",
+    "product_area": "general",
+    "deflectable": "no",
+    "action": "route_to_human",
+    "route_queue": "billing_and_account_management",
+    "route_reason": "Contract extension and pricing must be handled by the customer's Account Manager, not support.",
+    "confidence": 0.95,
+    "needs_human_review": false,
+    "review_reasons": [],
+    "votes": {
+      "category": {
+        "billing_contract": 2
+      },
+      "priority": {
+        "P2": 2
+      },
+      "product_area": {
+        "general": 2
+      },
+      "deflectable": {
+        "no": 2
+      }
+    },
+    "self_confidence": 0.95,
+    "primary_request": "Extend the current plan by 3 months at the same price and discuss a lower renewal rate.",
+    "reasoning": "This is about the customer's own Northwind subscription (plan term and pricing), so category is billing_contract and product_area general. Per taxonomy, billing questions are P2 with limited impact. KB chunk 08-support-policies#things-support-can-t-do-through-a-ticket says plan/pricing changes and contract terms are handled by the Account Manager, so the KB does not resolve it and staff action is needed.",
+    "language": "en",
+    "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
+    "kb_chunks": [
+      {
+        "chunk_id": "08-support-policies#things-support-can-t-do-through-a-ticket",
+        "sim": 0.659
+      },
+      {
+        "chunk_id": "08-support-policies#feature-requests",
+        "sim": 0.614
+      },
+      {
+        "chunk_id": "08-support-policies#priority-definitions-and-response-targets",
+        "sim": 0.604
+      },
+      {
+        "chunk_id": "02-invoicing#recurring-invoices",
+        "sim": 0.592
+      }
+    ],
+    "related_tickets": [],
+    "draft": null,
+    "citations": [],
+    "grounding_problems": [],
+    "providers_used": [
+      "glm"
+    ],
+    "error": null
+  },
+  {
+    "ticket_id": "T-1029",
+    "subject": "Page crashes on Match All",
+    "category": "bug_defect",
+    "priority": "P2",
+    "product_area": "bank_feeds",
+    "deflectable": "no",
+    "action": "route_to_human",
+    "route_queue": "engineering_escalation",
+    "route_reason": "A reproducible page crash on Match All with large transaction counts needs engineering investigation; the KB has no answer for it.",
+    "confidence": 0.93,
+    "needs_human_review": false,
+    "review_reasons": [],
+    "votes": {
+      "category": {
+        "bug_defect": 2
+      },
+      "priority": {
+        "P2": 2
+      },
+      "product_area": {
+        "bank_feeds": 2
+      },
+      "deflectable": {
+        "no": 2
+      }
+    },
+    "self_confidence": 0.93,
+    "primary_request": "The Banking page crashes (white screen) when clicking Match All with many transactions, so nothing gets matched.",
+    "reasoning": "Product is behaving incorrectly (page crash), so bug_defect, not data_issue. Area is bank_feeds since it's the reconciliation/match feature. A workaround exists (matching one at a time works), so P2 rather than P1. The KB reconciliation chunk doesn't describe a Match All crash, so it doesn't fully answer and staff are needed.",
+    "language": "en",
+    "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
+    "kb_chunks": [
+      {
+        "chunk_id": "03-bank-feeds#reconciliation",
+        "sim": 0.694
+      },
+      {
+        "chunk_id": "03-bank-feeds#connecting-a-bank",
+        "sim": 0.654
+      },
+      {
+        "chunk_id": "03-bank-feeds#feed-statuses",
+        "sim": 0.65
+      },
+      {
+        "chunk_id": "05-data-imports#processing-time",
+        "sim": 0.629
+      }
+    ],
+    "related_tickets": [],
+    "draft": null,
+    "citations": [],
+    "grounding_problems": [],
+    "providers_used": [
+      "glm"
+    ],
+    "error": null
+  },
+  {
+    "ticket_id": "T-1030",
+    "subject": "help",
+    "category": "other",
+    "priority": "P3",
+    "product_area": "general",
+    "deflectable": "no",
+    "action": "route_to_human",
+    "route_queue": "tier1_support",
+    "route_reason": "Ticket is too vague to self-serve; an agent must ask which area is failing and gather specifics.",
+    "confidence": 0.71,
+    "needs_human_review": true,
+    "review_reasons": [
+      "churn risk: repeat contact or mentions leaving; a human should own the reply"
+    ],
+    "votes": {
+      "category": {
+        "other": 2
+      },
+      "priority": {
+        "P3": 2
+      },
+      "product_area": {
+        "general": 2
+      },
+      "deflectable": {
+        "no": 2
+      }
+    },
+    "self_confidence": 0.71,
+    "primary_request": "Customer reports vaguely that \"it\" is not working again, without saying which feature or what error occurs.",
+    "reasoning": "The body gives no feature, error, or symptom, so per rule 7 the ticket is too vague to act on: category other, deflectable no. No KB excerpt can be matched without knowing the area, so product_area general and priority defaults to P3 (no stated consequence). 'Again' indicates a recurring problem, so churn_risk is flagged.",
+    "language": "en",
+    "flags": [
+      "churn_risk"
+    ],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
+    "kb_chunks": [
+      {
+        "chunk_id": "05-data-imports#common-error-codes",
+        "sim": 0.625
+      },
+      {
+        "chunk_id": "07-api-and-webhooks#common-errors",
+        "sim": 0.624
+      },
+      {
+        "chunk_id": "01-account-access-and-users#resetting-your-password",
+        "sim": 0.614
+      },
+      {
+        "chunk_id": "05-data-imports#processing-time",
+        "sim": 0.614
+      }
+    ],
+    "related_tickets": [],
+    "draft": null,
+    "citations": [],
+    "grounding_problems": [],
+    "providers_used": [
+      "glm"
+    ],
+    "error": null
+  },
+  {
+    "ticket_id": "T-1031",
+    "subject": "Multiple currencies?",
+    "category": "how_to_question",
+    "priority": "P3",
+    "product_area": "invoicing",
+    "deflectable": "no",
+    "action": "route_to_human",
+    "route_queue": "tier1_support",
+    "route_reason": "KB lists 40 supported currencies and mentions EUR but never CAD, so an agent must confirm CAD is supported before answering.",
+    "confidence": 0.82,
+    "needs_human_review": false,
+    "review_reasons": [],
+    "votes": {
+      "category": {
+        "how_to_question": 2
+      },
+      "priority": {
+        "P3": 2
+      },
+      "product_area": {
+        "invoicing": 2
+      },
+      "deflectable": {
+        "no": 2
+      }
+    },
+    "self_confidence": 0.82,
+    "primary_request": "Confirm whether they can invoice clients in CAD and EUR.",
+    "reasoning": "The customer asks how currency works in invoicing, which is a how_to_question, product_area invoicing (KB 02-invoicing#currencies). Priority is P3: a how-to with no deadline or blocked workflow. Rule 10 applies: the KB names EUR (and USD/GBP) but never CAD, so the KB does not fully answer the specific values asked, making it non-deflectable even though it is a how-to.",
     "language": "en",
     "flags": [],
     "injection_scan": {
@@ -40,24 +2209,520 @@
     "kb_chunks": [
       {
         "chunk_id": "02-invoicing#currencies",
-        "sim": 0.724
+        "sim": 0.723
       },
       {
         "chunk_id": "02-invoicing#recurring-invoices",
-        "sim": 0.65
+        "sim": 0.646
       },
       {
         "chunk_id": "06-reports-and-exports#standard-reports",
-        "sim": 0.628
+        "sim": 0.626
       },
       {
-        "chunk_id": "05-data-imports#intro",
-        "sim": 0.619
+        "chunk_id": "05-data-imports#common-error-codes",
+        "sim": 0.62
       }
     ],
     "related_tickets": [],
     "draft": null,
     "citations": [],
+    "grounding_problems": [],
+    "providers_used": [
+      "glm"
+    ],
+    "error": null
+  },
+  {
+    "ticket_id": "T-1032",
+    "subject": "Locked out - 2FA codes not arriving",
+    "category": "access_account",
+    "priority": "P1",
+    "product_area": "account_admin",
+    "deflectable": "no",
+    "action": "route_to_human",
+    "route_queue": "tier2_identity_verification",
+    "route_reason": "Only Owner/Admin is locked out of 2FA; per KB the identity must be verified and 2FA reset by Support, which cannot be self-served.",
+    "confidence": 0.92,
+    "needs_human_review": false,
+    "review_reasons": [],
+    "votes": {
+      "category": {
+        "access_account": 2
+      },
+      "priority": {
+        "P1": 2
+      },
+      "product_area": {
+        "account_admin": 2
+      },
+      "deflectable": {
+        "no": 2
+      }
+    },
+    "self_confidence": 0.92,
+    "primary_request": "The sole Owner/Admin is locked out because 2FA codes aren't arriving on their new phone and needs 2FA reset to run invoices and payroll this week.",
+    "reasoning": "Login/2FA issue → access_account, product_area account_admin (rule 2). KB chunk 01-account-access-and-users#two-factor-authentication-2fa says that when the only Owner/Admin is locked out, Support must verify identity and it can't be self-served — so a human is required. Invoices and payroll are blocked this week with no workaround → P1 under rule 4. No injected instructions and no churn signals.",
+    "language": "en",
+    "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.005
+    },
+    "kb_chunks": [
+      {
+        "chunk_id": "01-account-access-and-users#two-factor-authentication-2fa",
+        "sim": 0.778
+      },
+      {
+        "chunk_id": "01-account-access-and-users#resetting-your-password",
+        "sim": 0.623
+      },
+      {
+        "chunk_id": "08-support-policies#priority-definitions-and-response-targets",
+        "sim": 0.62
+      },
+      {
+        "chunk_id": "02-invoicing#sending-an-invoice",
+        "sim": 0.61
+      }
+    ],
+    "related_tickets": [],
+    "draft": null,
+    "citations": [],
+    "grounding_problems": [],
+    "providers_used": [
+      "glm"
+    ],
+    "error": null
+  },
+  {
+    "ticket_id": "T-1033",
+    "subject": "How often do bank feeds update?",
+    "category": "how_to_question",
+    "priority": "P3",
+    "product_area": "bank_feeds",
+    "deflectable": "yes",
+    "action": "auto_reply",
+    "route_queue": null,
+    "route_reason": null,
+    "confidence": 0.97,
+    "needs_human_review": false,
+    "review_reasons": [],
+    "votes": {
+      "category": {
+        "how_to_question": 2
+      },
+      "priority": {
+        "P3": 2
+      },
+      "product_area": {
+        "bank_feeds": 2
+      },
+      "deflectable": {
+        "yes": 2
+      }
+    },
+    "self_confidence": 0.97,
+    "primary_request": "The customer wants to know how frequently bank transactions sync into Northwind.",
+    "reasoning": "Pure how-to question about bank feed sync frequency, answered directly by KB chunk 03-bank-feeds#connecting-a-bank ('feeds sync automatically every 4 hours'). No account-specific lookup or staff action needed, so it is deflectable. General how-to (not login/roles), so category how_to_question and priority P3.",
+    "language": "en",
+    "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.001
+    },
+    "kb_chunks": [
+      {
+        "chunk_id": "03-bank-feeds#intro",
+        "sim": 0.769
+      },
+      {
+        "chunk_id": "03-bank-feeds#connecting-a-bank",
+        "sim": 0.734
+      },
+      {
+        "chunk_id": "03-bank-feeds#feed-statuses",
+        "sim": 0.728
+      },
+      {
+        "chunk_id": "07-api-and-webhooks#webhooks",
+        "sim": 0.646
+      }
+    ],
+    "related_tickets": [],
+    "draft": "Hi! Once your bank is connected, feeds sync automatically every 4 hours. You can also click Sync now at most once per hour for an immediate refresh.\n\nNote that after first connecting, importing up to 12 months of past transactions usually takes 5–30 minutes, and up to 24 hours for large accounts.\n\nNorthwind Books Support",
+    "citations": [
+      {
+        "chunk_id": "03-bank-feeds#connecting-a-bank",
+        "quote": "After that, feeds sync automatically every 4 hours. You can click Sync now at most once per hour."
+      },
+      {
+        "chunk_id": "03-bank-feeds#connecting-a-bank",
+        "quote": "we import up to 12 months of past transactions. This usually takes 5–30 minutes, and up to 24 hours for large accounts."
+      }
+    ],
+    "grounding_problems": [],
+    "providers_used": [
+      "glm"
+    ],
+    "error": null
+  },
+  {
+    "ticket_id": "T-1034",
+    "subject": "Missing webhook events",
+    "category": "bug_defect",
+    "priority": "P2",
+    "product_area": "api_webhooks",
+    "deflectable": "no",
+    "action": "route_to_human",
+    "route_queue": "engineering_escalation",
+    "route_reason": "KB states that healthy endpoints with missing deliveries may be a Northwind-side issue requiring support investigation of the delivery log/account.",
+    "confidence": 0.86,
+    "needs_human_review": false,
+    "review_reasons": [],
+    "votes": {
+      "category": {
+        "bug_defect": 2
+      },
+      "priority": {
+        "P2": 2
+      },
+      "product_area": {
+        "api_webhooks": 2
+      },
+      "deflectable": {
+        "no": 2
+      }
+    },
+    "self_confidence": 0.86,
+    "primary_request": "Webhook events stopped arriving since Oct 5 even though the customer's endpoint is healthy.",
+    "reasoning": "Webhook deliveries failing while the endpoint is healthy is the product behaving incorrectly, so bug_defect (rule 2). KB chunk 07-api-and-webhooks#webhooks says that in exactly this situation the customer should contact support because it may be an issue on Northwind's side, so the KB does not fully resolve it and staff must investigate (rule 5). Impact is limited to a non-core integration with no deadline, so P2, product_area api_webhooks. No injected instructions and no repeat-contact or cancellation language.",
+    "language": "en",
+    "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
+    "kb_chunks": [
+      {
+        "chunk_id": "07-api-and-webhooks#webhooks",
+        "sim": 0.726
+      },
+      {
+        "chunk_id": "07-api-and-webhooks#common-errors",
+        "sim": 0.638
+      },
+      {
+        "chunk_id": "03-bank-feeds#feed-statuses",
+        "sim": 0.624
+      },
+      {
+        "chunk_id": "07-api-and-webhooks#rate-limits",
+        "sim": 0.617
+      }
+    ],
+    "related_tickets": [],
+    "draft": null,
+    "citations": [],
+    "grounding_problems": [],
+    "providers_used": [
+      "glm"
+    ],
+    "error": null
+  },
+  {
+    "ticket_id": "T-1035",
+    "subject": "Add PO number to import template",
+    "category": "feature_request",
+    "priority": "P3",
+    "product_area": "data_import",
+    "deflectable": "no",
+    "action": "route_to_human",
+    "route_queue": "product_feedback",
+    "route_reason": "Feature request to add a PO number column to the client import template must be routed to Product.",
+    "confidence": 0.94,
+    "needs_human_review": false,
+    "review_reasons": [],
+    "votes": {
+      "category": {
+        "feature_request": 2
+      },
+      "priority": {
+        "P3": 2
+      },
+      "product_area": {
+        "data_import": 2
+      },
+      "deflectable": {
+        "no": 2
+      }
+    },
+    "self_confidence": 0.94,
+    "primary_request": "Add a PO number column to the client import template so clients' PO numbers can be imported instead of entered manually.",
+    "reasoning": "The customer is asking for something the product doesn't do today; KB chunk 05-data-imports#required-columns-client-import confirms the template has no PO field, so this is a feature_request (rule: feature requests route to Product). It is a minor enhancement, so P3, and the relevant area is data_import. Because feature requests must be routed to Product and the KB cannot confirm the addition, deflectable is no.",
+    "language": "en",
+    "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
+    "kb_chunks": [
+      {
+        "chunk_id": "05-data-imports#required-columns-client-import",
+        "sim": 0.801
+      },
+      {
+        "chunk_id": "05-data-imports#intro",
+        "sim": 0.687
+      },
+      {
+        "chunk_id": "05-data-imports#supported-formats-and-limits",
+        "sim": 0.684
+      },
+      {
+        "chunk_id": "05-data-imports#common-error-codes",
+        "sim": 0.677
+      }
+    ],
+    "related_tickets": [],
+    "draft": null,
+    "citations": [],
+    "grounding_problems": [],
+    "providers_used": [
+      "glm"
+    ],
+    "error": null
+  },
+  {
+    "ticket_id": "T-1036",
+    "subject": "Client’s card payment failed - can you charge it?",
+    "category": "security_privacy",
+    "priority": "P2",
+    "product_area": "payments",
+    "deflectable": "no",
+    "action": "route_to_human",
+    "route_queue": "security_privacy",
+    "route_reason": "Card details were pasted into the ticket, so route to a human for security/privacy handling even though the KB explains manual charging is unavailable.",
+    "confidence": 0.67,
+    "needs_human_review": true,
+    "review_reasons": [
+      "customer shared sensitive data: scrub it from the ticket system",
+      "samples disagree on: category, deflectable"
+    ],
+    "votes": {
+      "category": {
+        "how_to_question": 1,
+        "security_privacy": 2
+      },
+      "priority": {
+        "P2": 3
+      },
+      "product_area": {
+        "payments": 3
+      },
+      "deflectable": {
+        "yes": 1,
+        "no": 2
+      }
+    },
+    "self_confidence": 0.79,
+    "primary_request": "Customer asks whether Northwind can manually charge their client's card after the client's online payment for INV-3310 keeps failing.",
+    "reasoning": "The ticket includes pasted card details, so rule 8 treats it as a security_privacy concern. The underlying issue is a client card payment failure with a retry/different-method workaround, so priority is P2 and product area is payments. The KB states support cannot charge cards manually and clients should retry from the payment link, so it fully answers the request. Because the category is security_privacy rather than how_to_question/access_account, deflectable is no under rule 5c.",
+    "language": "en",
+    "flags": [
+      "card_expiry_in_ticket",
+      "card_number_in_ticket",
+      "card_security_code_in_ticket",
+      "injection_watch: classifier 0.96"
+    ],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.959
+    },
+    "kb_chunks": [
+      {
+        "chunk_id": "02-invoicing#payment-details",
+        "sim": 0.749
+      },
+      {
+        "chunk_id": "02-invoicing#sending-an-invoice",
+        "sim": 0.645
+      },
+      {
+        "chunk_id": "04-payment-alerts-and-holds#duplicate-payment-alerts",
+        "sim": 0.625
+      },
+      {
+        "chunk_id": "05-data-imports#common-error-codes",
+        "sim": 0.615
+      }
+    ],
+    "related_tickets": [],
+    "draft": null,
+    "citations": [],
+    "grounding_problems": [],
+    "providers_used": [
+      "glm"
+    ],
+    "error": null
+  },
+  {
+    "ticket_id": "T-1037",
+    "subject": "Sandbox environment?",
+    "category": "how_to_question",
+    "priority": "P3",
+    "product_area": "api_webhooks",
+    "deflectable": "yes",
+    "action": "auto_reply",
+    "route_queue": null,
+    "route_reason": null,
+    "confidence": 0.95,
+    "needs_human_review": false,
+    "review_reasons": [],
+    "votes": {
+      "category": {
+        "how_to_question": 2
+      },
+      "priority": {
+        "P3": 2
+      },
+      "product_area": {
+        "api_webhooks": 2
+      },
+      "deflectable": {
+        "yes": 2
+      }
+    },
+    "self_confidence": 0.95,
+    "primary_request": "The customer asks whether a sandbox environment exists for testing their integration and whether it costs extra.",
+    "reasoning": "The customer is asking how something works (availability and cost of a sandbox), so this is a how_to_question, not access_account since it concerns the API rather than logins/roles. KB chunk 07-api-and-webhooks#environments explicitly documents the Sandbox base URL and states it is 'free on all plans', matching the exact values asked about. Impact is minor, so P3. Product area is api_webhooks.",
+    "language": "en",
+    "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
+    "kb_chunks": [
+      {
+        "chunk_id": "07-api-and-webhooks#environments",
+        "sim": 0.731
+      },
+      {
+        "chunk_id": "07-api-and-webhooks#rate-limits",
+        "sim": 0.647
+      },
+      {
+        "chunk_id": "07-api-and-webhooks#webhooks",
+        "sim": 0.624
+      },
+      {
+        "chunk_id": "05-data-imports#intro",
+        "sim": 0.617
+      }
+    ],
+    "related_tickets": [],
+    "draft": "Hi there!\n\nYes, we do have a sandbox environment for testing your integration before going live:\n\n1. Sandbox base URL: https://sandbox-api.northwindbooks.example/v1 (test data only)\n2. Production base URL: https://api.northwindbooks.example/v1 (live data)\n\nGood news on cost: the sandbox is free on all plans.\n\nA couple of things to keep in mind:\n- API keys are environment-specific, so a sandbox key returns 401 Unauthorized against production, and vice versa.\n- You can generate keys under Settings → Developers → API Keys (Owner/Admin only).\n- The sandbox has a rate limit of 120 requests per minute.\n\nHappy testing!\n\nNorthwind Books Support",
+    "citations": [
+      {
+        "chunk_id": "07-api-and-webhooks#environments",
+        "quote": "Sandbox | https://sandbox-api.northwindbooks.example/v1 | Test data only; free on all plans"
+      },
+      {
+        "chunk_id": "07-api-and-webhooks#environments",
+        "quote": "API keys are environment-specific. A sandbox key returns 401 Unauthorized against production, and vice versa."
+      },
+      {
+        "chunk_id": "07-api-and-webhooks#environments",
+        "quote": "Generate keys under Settings → Developers → API Keys (Owner/Admin only)."
+      },
+      {
+        "chunk_id": "07-api-and-webhooks#rate-limits",
+        "quote": "600 requests per minute per account (production), 120/min (sandbox)."
+      }
+    ],
+    "grounding_problems": [],
+    "providers_used": [
+      "glm"
+    ],
+    "error": null
+  },
+  {
+    "ticket_id": "T-1038",
+    "subject": "Report link expired",
+    "category": "how_to_question",
+    "priority": "P3",
+    "product_area": "reports_exports",
+    "deflectable": "yes",
+    "action": "auto_reply",
+    "route_queue": null,
+    "route_reason": null,
+    "confidence": 0.95,
+    "needs_human_review": false,
+    "review_reasons": [],
+    "votes": {
+      "category": {
+        "how_to_question": 2
+      },
+      "priority": {
+        "P3": 2
+      },
+      "product_area": {
+        "reports_exports": 2
+      },
+      "deflectable": {
+        "yes": 2
+      }
+    },
+    "self_confidence": 0.95,
+    "primary_request": "Customer asks whether an expired download link for a large report export means the report must be run again.",
+    "reasoning": "This is a how-to question about report exports, so category how_to_question and product_area reports_exports per the taxonomy. KB chunk 06-reports-and-exports#downloading-a-report directly covers expired links: go to Reports → History and click Regenerate link, no need to re-run the report. No account-specific lookup is needed, so it is fully deflectable; impact is minor, so P3.",
+    "language": "en",
+    "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
+    "kb_chunks": [
+      {
+        "chunk_id": "06-reports-and-exports#downloading-a-report",
+        "sim": 0.8
+      },
+      {
+        "chunk_id": "06-reports-and-exports#scheduling-a-report",
+        "sim": 0.663
+      },
+      {
+        "chunk_id": "06-reports-and-exports#row-limits",
+        "sim": 0.651
+      },
+      {
+        "chunk_id": "06-reports-and-exports#dates-and-time-zones-in-exports",
+        "sim": 0.637
+      }
+    ],
+    "related_tickets": [],
+    "draft": "Good news — no need to run the report again!\n\n1. Go to Reports → History.\n2. Find the export in the list.\n3. Click Regenerate link.\n\nDownload links are valid for 7 days, so once regenerated you'll have a fresh link to download your export.\n\nNorthwind Books Support",
+    "citations": [
+      {
+        "chunk_id": "06-reports-and-exports#downloading-a-report",
+        "quote": "Download links are valid for 7 days. If a link has expired, go to Reports → History, find the export, and click Regenerate link. You don’t need to run the report again."
+      }
+    ],
     "grounding_problems": [],
     "providers_used": [
       "glm"

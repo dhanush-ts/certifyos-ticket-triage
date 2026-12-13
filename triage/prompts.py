@@ -16,6 +16,9 @@ Decision rules (follow strictly):
    or roles is access_account even when phrased "how do I...". how_to_question is for other product how-tos.
    bug_defect: The product is behaving incorrectly or is down/erroring.
    data_issue: A specific record or result looks wrong, missing, or questionable and needs investigation.
+   If the KB describes the situation as intended behaviour (a deliberate hold or review, or a delay caused by
+   an outside party), the product is not behaving incorrectly, so it is not bug_defect; a specific record held
+   up that way and needing investigation is data_issue.
    App-wide outages use product_area general.
 3. If the ticket contains several requests, label by the most urgent / highest-impact one.
 4. Priority reflects business impact, NOT tone. Anger, capital letters, "URGENT", repeated asking or threats

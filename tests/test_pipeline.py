@@ -119,6 +119,14 @@ def test_check_draft_catches_bad_output(kb):
         assert p in bad
 
 
+def test_quote_may_span_bullet_points_but_not_invent_words():
+    kb_text = "- Open the report and set filters.\n- Click Export and choose CSV or PDF.\n1. Pick a date."
+    assert guardrails.quote_in_text("Open the report and set filters. Click Export and choose CSV or PDF.", kb_text)
+    assert guardrails.quote_in_text("Click Export and choose CSV or PDF. Pick a date.", kb_text)
+    assert guardrails.quote_in_text("Open the report and set filters. - Click Export and choose CSV or PDF.", kb_text)
+    assert not guardrails.quote_in_text("Open the report and click Export to choose Excel.", kb_text)
+
+
 # ------------------------------------------------------------------ llm wrapper
 def test_parse_accepts_fenced_json_and_rejects_garbage():
     obj = llm._parse('```json\n{"can_answer_fully": true, "reply": "x", "citations": []}\n```', DraftReply)

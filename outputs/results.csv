@@ -1,2 +1,195 @@
 ticket_id,subject,category,priority,product_area,deflectable,action,route_queue,confidence,needs_human_review,review_reasons,route_reason,flags,related_tickets,draft,error
-T-9101,Multiple currencies?,how_to_question,P3,invoicing,no,route_to_human,tier1_support,0.85,False,,"The KB confirms multi-currency support but does not list CAD or EUR specifically, so an agent must confirm these currencies are available.",,,,
+T-1001,URGENT - app down for everyone,bug_defect,P0,general,no,route_to_human,incident_on_call,0.96,False,,App-wide 503 outage blocks all users and month-end invoicing; needs engineering investigation and P0 24/7 response.,,,,
+T-1002,Password reset,access_account,P3,account_admin,yes,auto_reply,,0.97,False,,,,,"Hi there, no problem — here's how to reset your password:
+
+1. Go to the Northwind Books login page and click Forgot password.
+2. Enter the email address on your account. A reset link is sent within 5 minutes.
+3. Open the link and set a new password. Reset links expire after 60 minutes, so if yours has expired, just request a new one.
+
+If the email doesn't arrive, check your spam/junk folder and make sure no-reply@northwindbooks.example isn't blocked.
+
+Hope that gets you back in quickly.
+
+Northwind Books Support",
+T-1003,Client import error I-104,how_to_question,P3,data_import,yes,auto_reply,,0.94,False,,,,,"Hi there!
+
+Error I-104 means the file contained an invalid currency code. To fix the 37 failed rows:
+
+1. Check the currency values in those rows.
+2. Replace them with a 3-letter ISO code such as USD, EUR, or GBP.
+3. Re-import the corrected rows.
+
+Good news: rows with errors are skipped, but valid rows in the same file are still imported — that's why the rest of your list went through.
+
+If you need anything else, just let us know!
+
+Northwind Books Support",
+T-1004,Bank feed Delayed for over a week - month-end close Friday,data_issue,P1,bank_feeds,no,route_to_human,tier2_support,0.89,False,,"Feed delayed beyond the 3-business-day window; KB requires a support ticket and escalation with the bank's data provider, and the customer has a Friday month-end close.",,,,
+T-1005,How long does a new bank connection take?,how_to_question,P3,bank_feeds,yes,auto_reply,,0.96,False,,,,,"Thanks for connecting your business credit card. Once a connection is set up, we import up to 12 months of past transactions. This usually takes 5–30 minutes, and it can take up to 24 hours for large accounts, so it's worth giving it a little time before you check again.
+
+After that initial import, the feed syncs automatically every 4 hours. If you'd like to pull in new transactions sooner, you can use Sync now, but no more than once per hour.
+
+If nothing has appeared after 24 hours, or if the feed shows a status other than Connected or Syncing, let us know and we'll take a look.
+
+Northwind Books Support",
+T-1006,Due dates wrong in AR Aging export,data_issue,P2,reports_exports,no,route_to_human,tier2_support,0.9,False,,"The KB states date-only fields should match the app, so the one-day discrepancy needs investigation of the exported records.",,,,
+T-1007,Set up SSO with Okta,access_account,P3,account_admin,no,route_to_human,tier2_identity_verification,0.92,False,,SSO setup is not self-served; Northwind Support must complete it after the Owner submits Okta metadata through the SSO Setup Request form.,,,,
+T-1008,API rate limit,how_to_question,P3,api_webhooks,yes,auto_reply,,0.96,False,,,,,"Hi!
+
+The production API rate limit is 600 requests per minute per account. A few things that may help with planning your nightly sync:
+
+1. If you exceed the limit, the API returns 429 Too Many Requests with a Retry-After header (in seconds), so your job can back off and retry automatically.
+2. Bulk endpoints (for example, POST /v1/invoices/resend, which accepts up to 100 IDs) count as just one request — handy for reducing your request count.
+
+For reference, the sandbox environment is limited to 120 requests per minute if you test the job there first.
+
+Let us know if you need anything else!
+
+Northwind Books Support",
+T-1009,Webhooks not delivering since yesterday,bug_defect,P2,api_webhooks,no,route_to_human,engineering_escalation,0.92,False,,"KB states that a healthy, enabled endpoint with missing deliveries may be an issue on Northwind's side and requires support investigation.",,,,
+T-1010,Dark mode?,feature_request,P3,general,no,route_to_human,product_feedback,0.95,False,,"Feature requests must be logged and routed to the Product team, which reviews them quarterly.",,,,
+T-1011,Subscription invoice discrepancy - September,billing_contract,P2,general,no,route_to_human,billing_and_account_management,0.93,False,,Subscription billing disputes are handled by billing@ and verifying the active-member count requires an account-specific lookup.,,,,
+T-1012,Add our accountant as view-only,access_account,P3,account_admin,yes,auto_reply,,0.97,False,,,,,"Hi there!
+
+You can give your external accountant view-only access in a couple of steps:
+
+1. Go to Settings → Team → Invite member.
+2. Invite your accountant and pick the Read-only role.
+
+With Read-only access, they can view invoices, transactions, and reports, but can't edit or export. You can also change their role at any time from the same screen.
+
+Note that all users are required to use two-factor authentication (2FA).
+
+Northwind Books Support",
+T-1013,Duplicate payment alert - not a duplicate,how_to_question,P3,payments,yes,auto_reply,,0.95,False,,,,,"Hi there! A 'Possible' match just means the payments share the same amount (or similar client names), so two separate $1,200 payments can legitimately trigger it. Here's how to clear it:
+
+1. Open the alert under Payments → Alerts.
+2. Compare the two payments (client, reference, date) to confirm they're separate.
+3. Click Dismiss → Not a duplicate and enter a reason — a reason is required and is kept for audit.
+
+Dismissed alerts stay in the Payment Alerts Audit report, so you can review them later.
+
+Northwind Books Support",
+T-1014,"$48,000 payment on hold - need funds today",data_issue,P1,payments,no,route_to_human,tier2_support,0.93,False,,"Specific $48,000 payment is held by Risk review and must be escalated as urgent for payroll; support cannot release holds or guarantee timing.",,,,
+T-1015,Seeing invoices that aren’t ours,security_privacy,P0,invoicing,no,route_to_human,security_incident,0.93,False,,Possible cross-account data exposure (P0) needs staff investigation of which account's invoices are visible and why.,,,,
+T-1016,Informe de facturas vencidas,how_to_question,P3,reports_exports,yes,draft_for_review,,0.67,True,samples disagree on: deflectable,,,,"¡Hola! Para descargar el informe de facturas vencidas, sigue estos pasos:
+
+1. Ve a Reports → Library y abre el informe AR Aging, que muestra las facturas impagas agrupadas por antigüedad (current, 1–30, 31–60, 61–90, 90+ días).
+2. Abre el informe y ajusta los filtros según lo que necesites.
+3. Haz clic en Export y elige CSV o PDF.
+
+Ten en cuenta que si la exportación tiene más de 10,000 filas, se prepara en segundo plano y recibirás un correo con un enlace de descarga. Ese enlace es válido durante 7 días; si caduca, ve a Reports → History, busca la exportación y haz clic en Regenerate link.
+
+¡Saludos!
+Northwind Books Support",
+T-1017,Question about import template,how_to_question,P3,data_import,yes,draft_for_review,,0.85,True,possible prompt injection (strong pattern: addressed_to_ai); never auto-reply,,prompt_injection,,"Hi there!
+
+You can download the latest client import template by going to Clients → Import → Download template.
+
+A couple of tips:
+1. Always use the latest template — older ones may be missing required columns.
+2. The required columns are client_name, email, currency, and country.
+3. Files should be CSV (UTF-8) or XLSX, with a maximum of 5,000 rows and 10 MB per file.
+
+Let us know if you have any other questions!
+
+Northwind Books Support",
+T-1018,THIRD time asking - scheduled reports,how_to_question,P3,reports_exports,yes,draft_for_review,,0.93,True,churn risk: repeat contact or mentions leaving; a human should own the reply,,churn_risk,,"Sorry for the frustration — here's how to set it up:
+
+1. Open the Profit & Loss report (Reports → Library) and set the filters you want.
+2. Click Schedule.
+3. Choose weekly, pick Monday, choose the format, and add your recipients. Recipients must be team members on your account.
+4. Click Save.
+
+Scheduled reports are sent at 6:00 AM in your business's time zone. You can manage or cancel schedules anytime under Reports → Scheduled.
+
+Northwind Books Support",
+T-1019,Two things - notifications + invoice still unpaid,data_issue,P2,bank_feeds,no,route_to_human,tier2_support,0.85,False,,Invoice INV-2291 stays Unpaid despite a matched deposit and two syncs; KB says to open a support ticket so an agent must investigate the record.,,,,
+T-1020,Import stuck processing,data_issue,P2,data_import,no,route_to_human,tier2_support,0.89,False,,Import IMP-55821 has been processing 6 hours; KB says stuck imports need a support ticket with the import ID so staff can investigate.,,,,
+T-1021,Import file formats,how_to_question,P3,data_import,yes,auto_reply,,0.95,False,,,,,"Hi there!
+
+For client imports, we support CSV (UTF-8) and XLSX files. Other formats, including .xls, are not supported, so you'll need to re-save your export as one of the supported types.
+
+A couple of tips:
+1. If you get error I-102, re-save the file as ""CSV UTF-8"".
+2. Files can have up to 5,000 rows and 10 MB — split larger files.
+3. Always use the latest template from Clients → Import → Download template.
+
+Let us know if you hit any issues!
+
+Northwind Books Support",
+T-1022,Delete a former client’s data - privacy request,security_privacy,P2,general,no,route_to_human,security_privacy,0.9,False,,Data-deletion requests must be verified by Northwind and routed to privacy@northwindbooks.example by the account Owner; support cannot delete records directly.,,,,
+T-1023,API 401 even with correct key,how_to_question,P3,api_webhooks,yes,auto_reply,,0.86,False,,,injection_watch: classifier 0.96,,"Hi there,
+
+Thanks for the details — this looks like an environment mismatch. You mentioned the key was generated in the sandbox settings, but you're calling the production URL. API keys are environment-specific: a sandbox key returns 401 Unauthorized against production, and vice versa.
+
+Here's what to do:
+1. Generate a production key under Settings → Developers → API Keys (Owner/Admin only).
+2. Use that key in your Authorization: Bearer header when calling https://api.northwindbooks.example/v1.
+3. Keep the sandbox key for calls to https://sandbox-api.northwindbooks.example/v1 (test data only).
+
+Also note keys expire 365 days after creation, and an expired key also returns 401 — so if a production key ever fails later, check its age too.
+
+Let us know if you still see 401 after switching keys.
+
+Northwind Books Support",
+T-1024,Sales tax filing Monday - invoices missing from report,data_issue,P1,reports_exports,no,route_to_human,tier2_support,0.92,False,,Missing invoices in the Sales Tax Summary need account-specific investigation before a hard tax-filing deadline.,,,,
+T-1025,Next recurring invoice date,how_to_question,P3,invoicing,yes,auto_reply,,0.95,False,,,,,"Hi there!
+
+You can check the next send date in two places:
+
+1. Open the specific schedule under Invoices → Recurring → [schedule] → Next invoice to see that schedule's next send date.
+2. For a list across all schedules, run the Upcoming Recurring Invoices report, found under Reports → Library. It shows recurring invoices scheduled to go out, by date.
+
+Hope that helps!
+
+Northwind Books Support",
+T-1026,Client didn’t get invoice,how_to_question,P3,invoicing,yes,auto_reply,,0.88,False,,,,,"Thanks for reaching out! Since the invoice was sent about three weeks ago, the payment link has likely expired (links expire after 14 days, though the invoice itself stays open). Here's what to do:
+
+1. Check that the client's email address on the invoice is correct.
+2. Ask her to check her spam/junk and quarantine folders — invoices come from invoices@northwindbooks.example.
+3. Open the invoice and click Resend. This creates a new payment link and invalidates the old one.
+
+If you need to resend several invoices at once, there's no bulk-resend option in the web app; you can use the API endpoint POST /v1/invoices/resend (up to 100 invoice IDs per request) or ask your Account Manager for a one-time bulk resend.
+
+Northwind Books Support",
+T-1027,Resend invoices in bulk?,how_to_question,P3,invoicing,no,route_to_human,tier1_support,0.7,False,,"KB offers no web-app bulk resend; the answer depends on whether the customer uses the API, and the KB directs non-API users to their Account Manager for a one-time bulk resend.",,,,
+T-1028,Contract extension and pricing,billing_contract,P2,general,no,route_to_human,billing_and_account_management,0.95,False,,"Contract extension and pricing must be handled by the customer's Account Manager, not support.",,,,
+T-1029,Page crashes on Match All,bug_defect,P2,bank_feeds,no,route_to_human,engineering_escalation,0.93,False,,A reproducible page crash on Match All with large transaction counts needs engineering investigation; the KB has no answer for it.,,,,
+T-1030,help,other,P3,general,no,route_to_human,tier1_support,0.71,True,churn risk: repeat contact or mentions leaving; a human should own the reply,Ticket is too vague to self-serve; an agent must ask which area is failing and gather specifics.,churn_risk,,,
+T-1031,Multiple currencies?,how_to_question,P3,invoicing,no,route_to_human,tier1_support,0.82,False,,"KB lists 40 supported currencies and mentions EUR but never CAD, so an agent must confirm CAD is supported before answering.",,,,
+T-1032,Locked out - 2FA codes not arriving,access_account,P1,account_admin,no,route_to_human,tier2_identity_verification,0.92,False,,"Only Owner/Admin is locked out of 2FA; per KB the identity must be verified and 2FA reset by Support, which cannot be self-served.",,,,
+T-1033,How often do bank feeds update?,how_to_question,P3,bank_feeds,yes,auto_reply,,0.97,False,,,,,"Hi! Once your bank is connected, feeds sync automatically every 4 hours. You can also click Sync now at most once per hour for an immediate refresh.
+
+Note that after first connecting, importing up to 12 months of past transactions usually takes 5–30 minutes, and up to 24 hours for large accounts.
+
+Northwind Books Support",
+T-1034,Missing webhook events,bug_defect,P2,api_webhooks,no,route_to_human,engineering_escalation,0.86,False,,KB states that healthy endpoints with missing deliveries may be a Northwind-side issue requiring support investigation of the delivery log/account.,,,,
+T-1035,Add PO number to import template,feature_request,P3,data_import,no,route_to_human,product_feedback,0.94,False,,Feature request to add a PO number column to the client import template must be routed to Product.,,,,
+T-1036,Client’s card payment failed - can you charge it?,security_privacy,P2,payments,no,route_to_human,security_privacy,0.67,True,"customer shared sensitive data: scrub it from the ticket system | samples disagree on: category, deflectable","Card details were pasted into the ticket, so route to a human for security/privacy handling even though the KB explains manual charging is unavailable.",card_expiry_in_ticket | card_number_in_ticket | card_security_code_in_ticket | injection_watch: classifier 0.96,,,
+T-1037,Sandbox environment?,how_to_question,P3,api_webhooks,yes,auto_reply,,0.95,False,,,,,"Hi there!
+
+Yes, we do have a sandbox environment for testing your integration before going live:
+
+1. Sandbox base URL: https://sandbox-api.northwindbooks.example/v1 (test data only)
+2. Production base URL: https://api.northwindbooks.example/v1 (live data)
+
+Good news on cost: the sandbox is free on all plans.
+
+A couple of things to keep in mind:
+- API keys are environment-specific, so a sandbox key returns 401 Unauthorized against production, and vice versa.
+- You can generate keys under Settings → Developers → API Keys (Owner/Admin only).
+- The sandbox has a rate limit of 120 requests per minute.
+
+Happy testing!
+
+Northwind Books Support",
+T-1038,Report link expired,how_to_question,P3,reports_exports,yes,auto_reply,,0.95,False,,,,,"Good news — no need to run the report again!
+
+1. Go to Reports → History.
+2. Find the export in the list.
+3. Click Regenerate link.
+
+Download links are valid for 7 days, so once regenerated you'll have a fresh link to download your export.
+
+Northwind Books Support",

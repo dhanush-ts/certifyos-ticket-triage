@@ -267,6 +267,9 @@ _PROMISES = re.compile(
 
 
 def _norm(s):
+    # Bullet / numbered-list markers at line starts are layout, not words: a quote may span two bullets.
+    s = re.sub(r"(?m)^\s*(?:[-*•]|\d+[.)])\s+", "", s)
+    s = re.sub(r"([.!?:;])\s+[-*•]\s+", r"\1 ", s)  # same marker kept inline in a quote: "filters. - Click"
     s = s.lower().replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
     s = s.replace("→", "->").replace("–", "-").replace("—", "-").replace("**", "").replace("`", "")
     return re.sub(r"\s+", " ", s).strip(" .")

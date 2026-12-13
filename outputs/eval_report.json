@@ -17,24 +17,25 @@
     "n": 38,
     "accuracy": {
       "category": 0.9473684210526315,
-      "priority": 0.9736842105263158,
+      "priority": 0.9473684210526315,
       "product_area": 1.0,
-      "deflectable": 0.9473684210526315
+      "deflectable": 0.9210526315789473
     },
-    "exact_match": 0.868421052631579,
+    "exact_match": 0.8157894736842105,
     "false_deflections": [],
     "unsafe_auto_replies": [],
     "missed_deflections": [
       "T-1007",
+      "T-1027",
       "T-1031"
     ],
-    "errors_flagged": "0/5"
+    "errors_flagged": "1/7"
   },
   "drafts": {
-    "drafts": 17,
+    "drafts": 16,
     "grounded": 16,
-    "facts_ok": 17,
-    "facts_checked": 17
+    "facts_ok": 16,
+    "facts_checked": 16
   },
   "consistency": {
     "runs": 3,

@@ -181,7 +181,6 @@ def ml_injection_score(text):
     with _ml_lock:
         try:
             if _ml_pipe is None:
-                print("    (loading the local prompt-injection classifier, first ticket only, ~10-30s ...)", flush=True)
                 os.environ.setdefault("USE_TF", "0")  # use PyTorch even if TensorFlow is installed
                 os.environ.setdefault("HF_HUB_DISABLE_PROGRESS_BARS", "1")
                 from transformers import pipeline

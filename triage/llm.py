@@ -63,18 +63,10 @@ class RateLimiter:
             now = time.monotonic()
             slot = max(now, self.next_slot)
             self.next_slot = slot + self.interval
-        if slot - now > 2 and config.PROGRESS:
-            print(f"    (rate limit: waiting {slot - now:.0f}s for a free Gemini slot, max {config.GEMINI_RPM}/min)", flush=True)
         time.sleep(max(0.0, slot - now))
 
 
 _gemini_limiter = RateLimiter(config.GEMINI_RPM)
-_last = threading.local()  # per-thread: did the last ask_json() come from the disk cache? (progress output)
-
-
-def last_was_cached():
-    return getattr(_last, "cached", False)
-
 _gemini_client = None
 # Circuit breaker: once Gemini says its DAILY quota is gone, stop asking it for the rest of the run.
 _gemini_out_for_the_day = False
@@ -218,8 +210,7 @@ def ask_json(system: str, user: str, schema: type[BaseModel], temperature: float
     """
     key = hashlib.sha256(json.dumps([provider, system, user, schema.__name__, temperature, sample]).encode()).hexdigest()
     path = config.CACHE_DIR / "llm" / f"{key}.json"
-    _last.cached = use_cache and path.exists()
-    if _last.cached:
+    if use_cache and path.exists():
         cached = json.loads(path.read_text(encoding="utf-8"))
         _count(cache_hits=1)
         return schema.model_validate(cached["data"]), cached["provider"]

@@ -30,7 +30,8 @@ seeing the 12 labeled tickets (wording taken from the taxonomy), so that score i
 - the votes disagree (the main signal, because it is measured, not self-reported);
 - self-confidence is below 0.7, or a policy rule overrode the model;
 - prompt injection (T-1017), pasted card data (T-1036) or churn risk (T-1018) is detected;
-- the best KB match is weak (cosine below 0.62), or the draft fails a check.
+- the best KB match is weak (cosine below 0.68, the midpoint of a measured gap: every deflectable ticket
+  scores ≥ 0.709, tickets the KB has no article for score ≤ 0.659), or the draft fails a check.
 
 Gap: the flags catch few of the remaining *confident* label disagreements; there, policy rules and
 "when in doubt, route" are the safety net.

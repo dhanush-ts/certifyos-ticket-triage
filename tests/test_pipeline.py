@@ -254,3 +254,13 @@ def test_daily_quota_trips_circuit_breaker(monkeypatch, tmp_path):
     monkeypatch.setattr(llm, "_call_luna", lambda *a: GOOD_DRAFT.model_dump_json())
     _, provider = llm.ask_json("s", "u1", DraftReply)
     assert provider == "luna" and not llm.gemini_available()  # breaker open: Gemini skipped from now on
+
+
+def test_weak_retrieval_threshold_uses_cosine_only(monkeypatch, kb):
+    import numpy as np
+    fake_llm(monkeypatch, [make_cls()])
+    if kb.vectors is None:
+        pytest.skip("no cached KB vectors")
+    weak = np.zeros(kb.vectors.shape[1])  # cosine 0 with every chunk -> clearly off-topic
+    r = pipeline.process_ticket(TICKET, kb, weak, pipeline.Options(samples=1))
+    assert r.action == "draft_for_review" and any("weak KB match" in x for x in r.review_reasons)

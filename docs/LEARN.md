@@ -133,7 +133,19 @@ Just constants. `load_dotenv` reads `.env` so keys never live in code.
 - `GEMINI_RPM = 14`: stays under the free tier's 15/min.
 - `SAMPLES = 3`, `SAMPLE_TEMPERATURE = 0.7`: the self-consistency votes.
 - `TOP_K = 4`: KB chunks shown to the model.
-- `MIN_RETRIEVAL_SIM = 0.62`: picked by looking at real scores. Relevant matches were ≈0.68–0.75, and the vague "its not working again" got 0.607.
+- `MIN_RETRIEVAL_SIM = 0.68`: **measured, not guessed.** `scripts/calibrate_retrieval.py` prints every
+  ticket's best KB similarity next to its label:
+  - all 19 deflectable tickets score **0.709–0.831**;
+  - the 4 tickets the KB has *no article for* score **0.625–0.659** (T-1030 vague "help", T-1010 dark mode,
+    T-1015 another company's data, T-1028 contract);
+  - the script puts the threshold in the middle of the **largest gap** below the lowest deflectable score
+    (0.659 → 0.694), which gives **0.68**. That gap separates "KB has no article" from "KB has related content".
+
+  Key insight: above ~0.69 deflectable and non-deflectable tickets overlap completely. T-1020 (stuck import,
+  needs a human) scores 0.829 because the KB *talks about* stuck imports. So similarity can only answer
+  "is this on a topic the KB covers?", never "can the KB resolve it?"; that decision is the classifier's
+  and the policy's. The threshold is a safety net for off-topic tickets. My first guess (0.62, from 3
+  test queries) sat below every ticket and would never have fired; the measurement fixed that.
 - `MIN_SELF_CONFIDENCE = 0.7`.
 **Live-change tip:** to change a threshold or model, edit only this file (or set the env var).
 
@@ -332,7 +344,7 @@ After any change: `python -m pytest -q` (seconds, free), then rerun the affected
   - injection was detected;
   - sensitive data was found;
   - churn risk;
-  - weak retrieval;
+  - weak retrieval (below 0.68);
   - the draft failed a check;
   - some votes failed.
 

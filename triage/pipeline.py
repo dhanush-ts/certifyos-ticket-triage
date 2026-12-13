@@ -175,7 +175,9 @@ def process_ticket(ticket: Ticket, kb: KnowledgeBase, query_vec, opts: Options) 
             res.route_reason = f"{res.category} tickets need a human ({res.route_queue})."
     else:
         res.route_queue = None
-        if not kb.degraded and chunks[0]["sim"] < config.MIN_RETRIEVAL_SIM:
+        # The threshold is a cosine value, so it only applies when retrieval used embeddings
+        # (keyword-fallback scores are on a different scale).
+        if query_vec is not None and chunks[0]["sim"] < config.MIN_RETRIEVAL_SIM:
             review.append(f"weak KB match (best similarity {chunks[0]['sim']})")
         if not opts.draft:
             res.action, res.review_reasons, res.needs_human_review = "draft_for_review", review, bool(review)

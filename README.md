@@ -97,7 +97,8 @@ provider fails, the ticket goes to a human marked `system_error`. One bad ticket
 - prompt injection was detected
 - the customer pasted sensitive data
 - the ticket shows churn risk
-- the best KB match is weak (cosine below 0.62)
+- the best KB match is weak (cosine below 0.68, calibrated with `scripts/calibrate_retrieval.py`: every
+  deflectable ticket scores ≥ 0.709 and tickets the KB has no article for score ≤ 0.659)
 - the draft fails any grounding check
 
 Vote agreement is the main signal because it is measured, unlike self-reported confidence.

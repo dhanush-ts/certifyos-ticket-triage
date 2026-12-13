@@ -26,7 +26,13 @@ SAMPLES = int(os.getenv("NW_SAMPLES", "3"))  # classification votes per ticket (
 SAMPLE_TEMPERATURE = 0.7                      # >0 so the votes can actually disagree
 DRAFT_TEMPERATURE = 0.2
 TOP_K = 4                                     # KB chunks shown to the model
-MIN_RETRIEVAL_SIM = 0.62                      # best KB match below this = weak evidence
+# Best KB match below this = "the KB doesn't cover this topic" (applies to deflectable tickets only).
+# Calibrated on the 38 tickets with scripts/calibrate_retrieval.py: all 19 deflectable tickets score
+# 0.709-0.831; tickets the KB has no article for (vague, dark mode, data leak, contract) score 0.625-0.659.
+# 0.68 is the midpoint of that gap. Above ~0.69 the two groups overlap, so similarity can say "on topic",
+# never "answerable"; that decision belongs to the classifier + policy. Re-calibrate if the KB or
+# embedding model changes (cosine values are model-specific).
+MIN_RETRIEVAL_SIM = 0.68
 MIN_SELF_CONFIDENCE = 0.7                     # model's own confidence below this = review
 CONCURRENCY = 4                               # tickets processed in parallel
 

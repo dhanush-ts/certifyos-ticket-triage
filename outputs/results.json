@@ -233,11 +233,11 @@
       },
       {
         "chunk_id": "03-bank-feeds#reconciliation",
-        "sim": 0.677
+        "sim": 0.678
       },
       {
         "chunk_id": "03-bank-feeds#intro",
-        "sim": 0.662
+        "sim": 0.663
       }
     ],
     "related_tickets": [],
@@ -284,19 +284,19 @@
     "kb_chunks": [
       {
         "chunk_id": "03-bank-feeds#connecting-a-bank",
-        "sim": 0.751
+        "sim": 0.752
       },
       {
         "chunk_id": "03-bank-feeds#feed-statuses",
-        "sim": 0.739
+        "sim": 0.74
       },
       {
         "chunk_id": "03-bank-feeds#intro",
-        "sim": 0.678
+        "sim": 0.679
       },
       {
         "chunk_id": "03-bank-feeds#reconciliation",
-        "sim": 0.65
+        "sim": 0.651
       }
     ],
     "related_tickets": [],
@@ -352,15 +352,15 @@
       },
       {
         "chunk_id": "06-reports-and-exports#standard-reports",
-        "sim": 0.69
+        "sim": 0.691
       },
       {
         "chunk_id": "06-reports-and-exports#downloading-a-report",
-        "sim": 0.657
+        "sim": 0.658
       },
       {
         "chunk_id": "06-reports-and-exports#scheduling-a-report",
-        "sim": 0.654
+        "sim": 0.655
       }
     ],
     "related_tickets": [],
@@ -474,7 +474,7 @@
       },
       {
         "chunk_id": "07-api-and-webhooks#environments",
-        "sim": 0.65
+        "sim": 0.651
       },
       {
         "chunk_id": "05-data-imports#processing-time",
@@ -597,15 +597,15 @@
       },
       {
         "chunk_id": "05-data-imports#intro",
-        "sim": 0.589
+        "sim": 0.59
       },
       {
         "chunk_id": "08-support-policies#how-to-reach-us",
-        "sim": 0.587
+        "sim": 0.588
       },
       {
         "chunk_id": "08-support-policies#priority-definitions-and-response-targets",
-        "sim": 0.585
+        "sim": 0.586
       }
     ],
     "related_tickets": [],
@@ -850,7 +850,7 @@
     "kb_chunks": [
       {
         "chunk_id": "04-payment-alerts-and-holds#payment-holds",
-        "sim": 0.807
+        "sim": 0.806
       },
       {
         "chunk_id": "04-payment-alerts-and-holds#duplicate-payment-alerts",
@@ -913,7 +913,7 @@
       },
       {
         "chunk_id": "08-support-policies#security",
-        "sim": 0.652
+        "sim": 0.651
       },
       {
         "chunk_id": "08-support-policies#things-support-can-t-do-through-a-ticket",
@@ -921,7 +921,7 @@
       },
       {
         "chunk_id": "03-bank-feeds#reconciliation",
-        "sim": 0.64
+        "sim": 0.641
       }
     ],
     "related_tickets": [],
@@ -1048,7 +1048,7 @@
     "kb_chunks": [
       {
         "chunk_id": "05-data-imports#required-columns-client-import",
-        "sim": 0.717
+        "sim": 0.718
       },
       {
         "chunk_id": "05-data-imports#supported-formats-and-limits",
@@ -1120,7 +1120,7 @@
       },
       {
         "chunk_id": "06-reports-and-exports#standard-reports",
-        "sim": 0.687
+        "sim": 0.688
       },
       {
         "chunk_id": "02-invoicing#recurring-invoices",
@@ -1128,7 +1128,7 @@
       },
       {
         "chunk_id": "02-invoicing#sending-an-invoice",
-        "sim": 0.646
+        "sim": 0.647
       }
     ],
     "related_tickets": [],
@@ -1266,7 +1266,7 @@
       },
       {
         "chunk_id": "05-data-imports#intro",
-        "sim": 0.687
+        "sim": 0.686
       }
     ],
     "related_tickets": [],
@@ -1317,11 +1317,11 @@
       },
       {
         "chunk_id": "05-data-imports#intro",
-        "sim": 0.753
+        "sim": 0.752
       },
       {
         "chunk_id": "05-data-imports#required-columns-client-import",
-        "sim": 0.74
+        "sim": 0.739
       },
       {
         "chunk_id": "05-data-imports#common-error-codes",
@@ -1385,7 +1385,7 @@
       },
       {
         "chunk_id": "01-account-access-and-users#resetting-your-password",
-        "sim": 0.622
+        "sim": 0.623
       },
       {
         "chunk_id": "05-data-imports#intro",
@@ -2037,7 +2037,7 @@
       },
       {
         "chunk_id": "02-invoicing#sending-an-invoice",
-        "sim": 0.609
+        "sim": 0.61
       }
     ],
     "related_tickets": [],
@@ -2276,11 +2276,11 @@
       },
       {
         "chunk_id": "02-invoicing#sending-an-invoice",
-        "sim": 0.645
+        "sim": 0.644
       },
       {
         "chunk_id": "04-payment-alerts-and-holds#duplicate-payment-alerts",
-        "sim": 0.625
+        "sim": 0.624
       },
       {
         "chunk_id": "05-data-imports#common-error-codes",

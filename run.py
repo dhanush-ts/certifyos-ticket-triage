@@ -67,10 +67,9 @@ def print_summary(results, seconds):
               f"{str(r.deflectable):4} {r.action:17} {r.confidence:4.2f}  {'yes' if r.needs_human_review else ''}")
     actions = {a: sum(r.action == a for r in results) for a in ("auto_reply", "draft_for_review", "route_to_human")}
     u = llm.usage
-    cost = (u["input_tokens"] * config.PRICE_PER_M["input"] + u["output_tokens"] * config.PRICE_PER_M["output"]) / 1e6
     print(f"\n{len(results)} tickets in {seconds:.0f}s | {actions}")
-    print(f"LLM calls: gemini={u['gemini_calls']} luna={u['luna_calls']} "
-          f"retries={u['retries']} | tokens in={u['input_tokens']:,} out={u['output_tokens']:,} | est. cost ${cost:.4f}")
+    print(f"LLM calls: glm={u['glm_calls']} gemini={u['gemini_calls']} luna={u['luna_calls']} "
+          f"retries={u['retries']} | tokens in={u['input_tokens']:,} out={u['output_tokens']:,} | est. cost ${u['cost_usd']:.4f}")
 
 
 def main():
@@ -78,8 +77,8 @@ def main():
     p.add_argument("--input", required=True, type=Path)
     p.add_argument("--output", type=Path, default=Path("outputs/results.json"))
     p.add_argument("--samples", type=int, default=config.SAMPLES, help="classification votes per ticket")
-    p.add_argument("--provider", choices=["auto", "gemini", "luna"], default="auto",
-                   help="auto = Gemini with Luna fallback")
+    p.add_argument("--provider", choices=["auto", "glm", "gemini", "luna"], default="auto",
+                   help="auto = GLM, then Gemini, then Luna on failure")
     p.add_argument("--no-injection-model", action="store_true",
                    help="skip the local prompt-injection classifier (heuristics + LLM vote still run)")
     p.add_argument("--ids", help="comma-separated ticket ids to run (debugging)")
@@ -98,6 +97,7 @@ def main():
     if a.push_jira and not jira.configured():
         sys.exit("--push-jira needs JIRA_BASE_URL, JIRA_EMAIL, JIRA_API_TOKEN, JIRA_PROJECT_KEY in .env")
 
+    config.PROGRESS = True
     print(f"Triaging {len(tickets)} tickets (samples={a.samples}, provider={a.provider})")
     start = time.time()
     done = []

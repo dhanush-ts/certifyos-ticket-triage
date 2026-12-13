@@ -23,8 +23,9 @@ cp .env.example .env                            # then add your key(s)
 
 | env var | required | what |
 |---|---|---|
-| `GEMINI_API_KEY` | yes (or Luna) | Google Gemini, the primary model (`gemini-2.5-flash`) + embeddings |
-| `LUNA_API_URL`, `LUNA_API_KEY`, `LUNA_MODEL` | optional | "Luna", a GPT model on Azure OpenAI (Responses API), used as the **fallback** |
+| `GLM_API_KEY` | yes (or a fallback) | GLM 5.3 via RouterHub, the **primary** model (`glm-5.3-abliterated`) |
+| `GEMINI_API_KEY` | yes | Google Gemini: KB embeddings, and the **first fallback** model |
+| `LUNA_API_URL`, `LUNA_API_KEY`, `LUNA_MODEL` | optional | "Luna", a GPT model on Azure OpenAI (Responses API), the **second fallback** |
 | `NW_SAMPLES` | no (3) | classification votes per ticket |
 | `NW_RPM` | no (14) | Gemini requests/minute (free tier allows 15). Raise it on a paid key |
 
@@ -35,7 +36,7 @@ Keys are read only from the environment or `.env`, which is git-ignored.
 ```bash
 python run.py --input data/tickets.json                  # full run (3 votes per ticket)
 python run.py --input new.csv --samples 1                # faster: 1 vote, no self-consistency
-python run.py --input new.json --provider luna           # force the fallback provider
+python run.py --input new.json --provider gemini         # force one provider (glm / gemini / luna)
 python run.py --input data/tickets.json --ids T-1017,T-1036              # debug specific tickets
 
 python eval.py                                           # accuracy, safety, flags, draft checks
@@ -111,10 +112,11 @@ on 23 attacks and 63 legitimate texts (including 26 normal queries that *sound* 
 | **FLAG verdict now** | **83%** (and medium + LLM vote catches more live) | **0%** | Detection is the alarm, not the wall:
 the model has no tools or secrets, its output is schema-locked and filtered, and a flag blocks `auto_reply`.
 
-**LLM reliability** (`triage/llm.py`): there is one function, `ask_json()`. It rate-limits Gemini client-side
-and retries 429/5xx/timeouts with backoff, honoring the server's `retry in Ns`. Malformed or off-schema
-JSON counts as a failed attempt and is retried. After 3 failed attempts it falls back to Luna. If every
-provider fails, the ticket goes to a human marked `system_error`. One bad ticket never stops the batch.
+**LLM reliability** (`triage/llm.py`): there is one function, `ask_json()`. It tries GLM 5.3 first, then
+Gemini, then Luna. Each provider retries 429/5xx/timeouts with backoff (Gemini is also rate-limited
+client-side and honors the server's `retry in Ns`). Malformed or off-schema JSON counts as a failed
+attempt and is retried. After 3 failed attempts it moves to the next provider. If every provider fails,
+the ticket goes to a human marked `system_error`. One bad ticket never stops the batch.
 
 **When is a ticket "low confidence"?** It is flagged (`needs_human_review`, with reasons) if any of these hold:
 - the N votes disagree on any field

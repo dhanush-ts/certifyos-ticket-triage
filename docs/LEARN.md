@@ -41,7 +41,7 @@ eval.py                ← Measures quality (accuracy, safety, consistency, tone
 triage/
   config.py            ← every setting in one place (models, keys, thresholds)
   schemas.py           ← data shapes (pydantic): Ticket, Classification, DraftReply, TicketResult
-  llm.py               ← talks to Gemini / Luna: retries, fallback, JSON validation (no answer cache)
+  llm.py               ← talks to GLM / Gemini / Luna: retries, fallback, JSON validation (no answer cache)
   kb.py                ← loads kb/*.md, splits into sections, searches them (embeddings)
   guardrails.py        ← safety checks: redaction, layered injection detection, draft checks
   prompts.py           ← the exact text we send the LLM
@@ -82,7 +82,7 @@ run.py / eval.py ─► pipeline.py ─► llm.py, kb.py, guardrails.py, prompts
 | **Luhn check** | The checksum every real card number satisfies. We use it so `INV-1234 5678…` isn't mistaken for a card. | `guardrails.py:_luhn_ok` |
 | **Rate limit / 429** | The free Gemini tier allows 15 requests per minute. More than that returns HTTP 429. We space our calls to stay under it. | `llm.py:RateLimiter` |
 | **Backoff** | After a temporary error (429/503), wait and retry, waiting longer each time (1s, 2s, 4s…). | `llm.py:_with_retries` |
-| **Fallback** | If Gemini keeps failing, ask Luna instead. If both fail, send the ticket to a human with `system_error`. | `llm.py:ask_json` |
+| **Fallback** | If GLM keeps failing, ask Gemini; if Gemini fails too, ask Luna. If all fail, send the ticket to a human with `system_error`. | `llm.py:ask_json` |
 | **Cache** | Each LLM answer is saved on disk, keyed by a hash of the exact request. The same request again is free and gives the same answer. | `llm.py:ask_json` |
 | **Deflection** | Solving a ticket without a human, by sending a KB-based answer. | taxonomy |
 
@@ -340,7 +340,7 @@ calm outage stays P0, input loading, and the Jira payload.
 | Decision | Why | What we give up |
 |---|---|---|
 | Plain Python, no LangChain | 6 fixed steps, 2 call types; everything visible and easy to change live | Ready-made integrations (we don't need them) |
-| Gemini Flash primary, Luna fallback | Cheap/fast; one provider's outage or rate limit doesn't stop us (we saw many 503s) | Two prompt dialects to keep in sync (same schema, though) |
+| GLM 5.3 primary, Gemini then Luna fallback | GLM followed the "KB must name the exact value" rule (T-1031 routed to a human in 3/3 full runs) where Gemini 3.5 Flash-Lite did not; one provider's outage or rate limit doesn't stop us | Three providers to keep working with the same schema; GLM goes through a third-party router (fine for this fictional data, not for real customer data) |
 | Retrieve **before** classifying | The classifier must know whether the KB actually answers the ticket to judge `deflectable` | One embedding per ticket (batched, cheap) |
 | Embeddings instead of keywords | Handles the Spanish ticket and synonyms; keyword search is the fallback | A dependency on the embedding API (cached) |
 | 3 votes at temperature 0.7 | Disagreement is a **measured** uncertainty signal. Self-reported confidence is poorly calibrated | ~2.5× classification cost (early stop helps) |

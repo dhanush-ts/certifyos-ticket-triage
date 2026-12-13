@@ -1,6 +1,6 @@
 """LLM access in one function: ask_json().
 
-- Gemini is the primary provider, Luna (GPT on Azure OpenAI) the fallback.
+- GLM 5.3 (RouterHub) is the primary provider; Gemini, then Luna (GPT on Azure OpenAI), are fallbacks.
 - Every answer must parse as JSON and validate against a pydantic schema; if not,
   that attempt counts as a failure (retried, then the other provider is tried).
 - Transient errors (429 rate limit, 5xx, timeouts) are retried with backoff.
@@ -38,7 +38,8 @@ class RetryableError(Exception):
 
 
 # ---------------------------------------------------------------- usage counters
-usage = {"gemini_calls": 0, "luna_calls": 0, "input_tokens": 0, "output_tokens": 0, "retries": 0}
+usage = {"glm_calls": 0, "gemini_calls": 0, "luna_calls": 0, "input_tokens": 0, "output_tokens": 0, "retries": 0,
+         "cost_usd": 0.0}
 _usage_lock = threading.Lock()
 
 
@@ -46,6 +47,13 @@ def _count(**kw):
     with _usage_lock:
         for k, v in kw.items():
             usage[k] += v
+
+
+def _count_call(provider, input_tokens, output_tokens):
+    """Count one successful call and its estimated cost at that provider's list price."""
+    p = config.PRICE_PER_M[provider]
+    _count(**{f"{provider}_calls": 1}, input_tokens=input_tokens, output_tokens=output_tokens,
+           cost_usd=(input_tokens * p["input"] + output_tokens * p["output"]) / 1e6)
 
 
 # ---------------------------------------------------------------- rate limiter
@@ -81,6 +89,10 @@ def _gemini():
     return _gemini_client
 
 
+def glm_available():
+    return bool(config.GLM_API_KEY)
+
+
 def gemini_available():
     return bool(config.GEMINI_API_KEY) and not _gemini_out_for_the_day
 
@@ -90,6 +102,35 @@ def luna_available():
 
 
 # ---------------------------------------------------------------- providers
+def _call_glm(system, user, schema, temperature):
+    """GLM 5.3 through RouterHub (OpenAI-compatible chat completions, JSON mode).
+    JSON mode does not enforce a schema, so the schema goes in the system prompt and _parse validates it."""
+    body = {
+        "model": config.GLM_MODEL,
+        "temperature": temperature,
+        "max_tokens": 8000,
+        "messages": [
+            {"role": "system", "content": system + "\n\nReturn ONLY a JSON object matching this JSON schema:\n"
+                                          + json.dumps(schema.model_json_schema())},
+            {"role": "user", "content": user},
+        ],
+        "response_format": {"type": "json_object"},
+    }
+    try:
+        r = requests.post(config.GLM_API_URL, json=body, timeout=config.GLM_TIMEOUT_S,
+                          headers={"Authorization": f"Bearer {config.GLM_API_KEY}"})
+    except requests.RequestException as e:
+        raise RetryableError(f"glm: {type(e).__name__}")
+    if r.status_code == 429 or r.status_code >= 500:
+        raise RetryableError(f"glm: HTTP {r.status_code}", float(r.headers.get("retry-after", 0)) or None)
+    if r.status_code != 200:
+        raise LLMError(f"glm: HTTP {r.status_code} {r.text[:200]}")
+    data = r.json()
+    u = data.get("usage") or {}
+    _count_call("glm", u.get("prompt_tokens", 0), u.get("completion_tokens", 0))
+    return (data.get("choices") or [{}])[0].get("message", {}).get("content") or ""
+
+
 def _call_gemini(system, user, schema, temperature):
     _gemini_limiter.wait()
     try:
@@ -117,9 +158,9 @@ def _call_gemini(system, user, schema, temperature):
             raise RetryableError(f"gemini: {msg[:120]}", float(m.group(1)) if m else None)
         raise LLMError(f"gemini: {msg[:200]}")
     meta = resp.usage_metadata
-    _count(gemini_calls=1,
-           input_tokens=(meta.prompt_token_count or 0) if meta else 0,
-           output_tokens=((meta.candidates_token_count or 0) + (meta.thoughts_token_count or 0)) if meta else 0)
+    _count_call("gemini",
+                (meta.prompt_token_count or 0) if meta else 0,
+                ((meta.candidates_token_count or 0) + (meta.thoughts_token_count or 0)) if meta else 0)
     # Read the answer parts ourselves. resp.text warns when the reply also carries
     # thinking metadata ("thought_signature"), which we never need.
     parts = (resp.candidates[0].content.parts or []) if resp.candidates and resp.candidates[0].content else []
@@ -166,7 +207,7 @@ def _call_luna(system, user, schema, temperature):
         raise LLMError(f"luna: HTTP {r.status_code} {r.text[:200]}")
     data = r.json()
     u = data.get("usage") or {}
-    _count(luna_calls=1, input_tokens=u.get("input_tokens", 0), output_tokens=u.get("output_tokens", 0))
+    _count_call("luna", u.get("input_tokens", 0), u.get("output_tokens", 0))
     for item in data.get("output", []):
         for part in item.get("content") or []:
             if part.get("type") == "output_text":
@@ -204,20 +245,20 @@ def ask_json(system: str, user: str, schema: type[BaseModel], temperature: float
              sample: int = 0, provider: str = "auto"):
     """Ask the LLM for JSON matching `schema`. Returns (validated_object, provider_name).
 
-    provider: "auto" (Gemini, then Luna on failure), "gemini" or "luna".
+    provider: "auto" (GLM, then Gemini, then Luna on failure), or "glm" / "gemini" / "luna" alone.
     sample:   index of a repeated self-consistency call (kept for callers; not used here).
     """
-    order = {"auto": ["gemini", "luna"], "gemini": ["gemini"], "luna": ["luna"]}[provider]
-    configured = {"gemini": gemini_available(), "luna": luna_available()}
+    order = {"auto": ["glm", "gemini", "luna"], "glm": ["glm"], "gemini": ["gemini"], "luna": ["luna"]}[provider]
+    configured = {"glm": glm_available(), "gemini": gemini_available(), "luna": luna_available()}
     errors = []
     for name in order:
         if not configured[name]:
             errors.append(f"{name}: not configured")
             continue
-        fn = _call_gemini if name == "gemini" else _call_luna
+        fn = {"glm": _call_glm, "gemini": _call_gemini, "luna": _call_luna}[name]
         try:
             obj = _with_retries(lambda: fn(system, user, schema, temperature), schema,
-                                attempts=3 if name == "gemini" else 4)
+                                attempts=4 if name == "luna" else 3)
         except LLMError as e:
             errors.append(str(e))
             continue

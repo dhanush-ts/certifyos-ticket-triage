@@ -128,6 +128,7 @@ def test_parse_accepts_fenced_json_and_rejects_garbage():
 
 
 def test_falls_back_to_luna_when_gemini_fails(monkeypatch):
+    monkeypatch.setattr(llm, "glm_available", lambda: False)
     monkeypatch.setattr(llm, "gemini_available", lambda: True)
     monkeypatch.setattr(llm, "luna_available", lambda: True)
     monkeypatch.setattr(llm.time, "sleep", lambda s: None)
@@ -140,6 +141,27 @@ def test_falls_back_to_luna_when_gemini_fails(monkeypatch):
     obj, provider = llm.ask_json("sys", "user", DraftReply)
     assert provider == "luna" and obj.can_answer_fully
 
+
+
+def test_glm_is_tried_first_then_gemini(monkeypatch):
+    calls = []
+    monkeypatch.setattr(llm, "glm_available", lambda: True)
+    monkeypatch.setattr(llm, "gemini_available", lambda: True)
+    monkeypatch.setattr(llm, "luna_available", lambda: True)
+    monkeypatch.setattr(llm.time, "sleep", lambda s: None)
+
+    def glm_down(*a):
+        calls.append("glm")
+        raise llm.RetryableError("503")
+
+    def gemini_ok(*a):
+        calls.append("gemini")
+        return GOOD_DRAFT.model_dump_json()
+
+    monkeypatch.setattr(llm, "_call_glm", glm_down)
+    monkeypatch.setattr(llm, "_call_gemini", gemini_ok)
+    _, provider = llm.ask_json("s", "u", DraftReply)
+    assert provider == "gemini" and calls == ["glm", "glm", "glm", "gemini"]
 
 def test_luna_schema_is_strict():
     s = llm._strict_schema(Classification)
@@ -271,6 +293,7 @@ def test_partial_vote_failure_keeps_the_votes_we_have(monkeypatch, kb):
 
 def test_daily_quota_trips_circuit_breaker(monkeypatch):
     monkeypatch.setattr(llm.config, "GEMINI_API_KEY", "x")
+    monkeypatch.setattr(llm, "glm_available", lambda: False)
     monkeypatch.setattr(llm, "luna_available", lambda: True)
     monkeypatch.setattr(llm, "_gemini_out_for_the_day", False)
 

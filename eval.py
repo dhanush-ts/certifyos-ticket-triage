@@ -239,7 +239,7 @@ def main():
     p.add_argument("--consistency-samples", type=int, default=1)
     p.add_argument("--tone", action="store_true")
     p.add_argument("--injection", action="store_true", help="prompt-injection layers on eval/injection_cases.json (offline)")
-    p.add_argument("--provider", choices=["auto", "gemini", "luna"], default="auto")
+    p.add_argument("--provider", choices=["auto", "glm", "gemini", "luna"], default="auto")
     p.add_argument("--out", type=Path, default=ROOT / "outputs/eval_report.md")
     a = p.parse_args()
 
@@ -280,8 +280,8 @@ def main():
             return
 
     u = llm.usage
-    if u["gemini_calls"] or u["luna_calls"]:
-        report += [f"_Eval LLM calls: gemini={u['gemini_calls']} luna={u['luna_calls']}_"]
+    if u["glm_calls"] or u["gemini_calls"] or u["luna_calls"]:
+        report += [f"_Eval LLM calls: glm={u['glm_calls']} gemini={u['gemini_calls']} luna={u['luna_calls']}_"]
 
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text("\n".join(report) + "\n", encoding="utf-8")

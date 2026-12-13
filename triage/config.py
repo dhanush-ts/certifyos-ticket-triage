@@ -8,7 +8,13 @@ ROOT = Path(__file__).resolve().parent.parent
 load_dotenv(ROOT / ".env")
 
 # --- LLM providers -------------------------------------------------------------
-# Primary: Google Gemini. Fallback: "Luna" (a GPT model on Azure OpenAI, Responses API).
+# Primary: GLM 5.3 (via RouterHub, OpenAI-compatible). Fallbacks, in order: Google Gemini, then
+# "Luna" (a GPT model on Azure OpenAI, Responses API). Embeddings always use Gemini.
+GLM_API_URL = os.getenv("GLM_API_URL", "https://routerhub.si/v1/chat/completions")
+GLM_API_KEY = os.getenv("GLM_API_KEY", "")
+GLM_MODEL = os.getenv("GLM_MODEL", "glm-5.3-abliterated")
+GLM_TIMEOUT_S = 180                           # GLM reasons before answering; replies can take a while
+
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
 GEMINI_MODEL = os.getenv("NW_MODEL", "gemini-2.5-flash")
 EMBED_MODEL = os.getenv("NW_EMBED_MODEL", "gemini-embedding-001")
@@ -35,6 +41,7 @@ TOP_K = 4                                     # KB chunks shown to the model
 # embedding model changes (cosine values are model-specific).
 MIN_RETRIEVAL_SIM = 0.68
 MIN_SELF_CONFIDENCE = 0.7                     # model's own confidence below this = review
+PROGRESS = False                              # print which of the 6 phases each ticket is in (run.py turns it on)
 CONCURRENCY = 4                               # tickets processed in parallel
 
 # --- Paths -----------------------------------------------------------------------
@@ -43,4 +50,6 @@ TAXONOMY_PATH = ROOT / "data" / "taxonomy.md"
 CACHE_DIR = ROOT / ".cache"
 
 # Rough list prices (USD per 1M tokens), for cost *estimates* only.
-PRICE_PER_M = {"input": 0.30, "output": 2.50}  # gemini-2.5-flash
+PRICE_PER_M = {"glm": {"input": 0.40, "output": 1.3333},    # glm-5.3 on RouterHub
+               "gemini": {"input": 0.30, "output": 2.50},   # gemini-2.5-flash
+               "luna": {"input": 0.30, "output": 2.50}}     # rough; depends on the Azure deployment

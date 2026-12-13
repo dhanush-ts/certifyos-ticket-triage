@@ -39,6 +39,12 @@ class Options:
         self.provider = provider
 
 
+def phase(ticket_id, n, name):
+    """One progress line per phase (run.py turns this on; tests and eval stay quiet)."""
+    if config.PROGRESS:
+        print(f"  {ticket_id}  phase {n}/6: {name}", flush=True)
+
+
 # ------------------------------------------------------------------ step 3: classify + vote
 def classify(ticket, body, chunks, opts):
     """Return (list of Classification samples, providers used)."""
@@ -109,6 +115,7 @@ def process_ticket(ticket: Ticket, kb: KnowledgeBase, query_vec, opts: Options) 
     review = []
 
     # 1. guard
+    phase(ticket.ticket_id, 1, "guard")
     body, secret_flags = guardrails.redact(ticket.body)
     subject, subj_flags = guardrails.redact(ticket.subject)
     ticket = ticket.model_copy(update={"subject": subject})
@@ -123,10 +130,12 @@ def process_ticket(ticket: Ticket, kb: KnowledgeBase, query_vec, opts: Options) 
     ticket = ticket.model_copy(update={"subject": guardrails.neutralize_delimiters(ticket.subject)})
 
     # 2. retrieve
+    phase(ticket.ticket_id, 2, "retrieve")
     chunks = kb.search(f"{ticket.subject}\n{body}", query_vec)
     res.kb_chunks = [{"chunk_id": c["chunk_id"], "sim": c["sim"]} for c in chunks]
 
     # 3. classify
+    phase(ticket.ticket_id, 3, "classify")
     try:
         samples, providers = classify(ticket, body, chunks, opts)
     except LLMError as e:
@@ -168,6 +177,7 @@ def process_ticket(ticket: Ticket, kb: KnowledgeBase, query_vec, opts: Options) 
         review.append("churn risk: repeat contact or mentions leaving; a human should own the reply")
 
     # 4. policy
+    phase(ticket.ticket_id, 4, "policy")
     before_defl, before_pri = res.deflectable, res.priority
     apply_policy(res)
     if before_defl != res.deflectable:
@@ -176,6 +186,7 @@ def process_ticket(ticket: Ticket, kb: KnowledgeBase, query_vec, opts: Options) 
         review.append(f"model said {before_pri} for a {res.category}; policy set P3")
 
     # 5 + 6. draft and decide
+    phase(ticket.ticket_id, 5, "draft" if res.deflectable == "yes" else "draft (skipped, not deflectable)")
     if res.deflectable == "no":
         res.action = "route_to_human"
         if not res.route_reason:
@@ -210,6 +221,7 @@ def process_ticket(ticket: Ticket, kb: KnowledgeBase, query_vec, opts: Options) 
         if res.grounding_problems:
             review.append("draft failed checks: " + "; ".join(res.grounding_problems))
 
+    phase(ticket.ticket_id, 6, "decide")
     res.review_reasons = review
     res.needs_human_review = bool(review)
     return res

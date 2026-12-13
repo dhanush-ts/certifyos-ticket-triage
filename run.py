@@ -104,7 +104,9 @@ def main():
     start = time.time()
     done = []
     results = run(tickets, Options(a.samples, a.provider, not a.no_cache, injection_model=not a.no_injection_model),
-                  on_done=lambda r: (done.append(r), print(f"  [{len(done)}/{len(tickets)}] {r.ticket_id} -> {r.action}")))
+                  on_done=lambda r: (done.append(r), print(
+                      f"  [{len(done)}/{len(tickets)} done, {time.time() - start:.0f}s] {r.ticket_id} -> {r.action}"
+                      + (f"  (review: {'; '.join(r.review_reasons)})" if r.review_reasons else ""), flush=True)))
     write_outputs(results, a.output)
     print_summary(results, time.time() - start)
     print(f"\nWrote {a.output} and {a.output.with_suffix('.csv')}")

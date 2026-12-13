@@ -1,0 +1,124 @@
+# Northwind Books: Support Ticket Triage & Deflection Agent
+
+The pipeline classifies support tickets against the 4-field taxonomy and drafts replies for FAQ-style tickets.
+Each draft is grounded in the help-center KB and checked before it can be sent. Every other ticket goes to the
+right human queue with a short reason attached.
+
+**The one command:**
+
+```bash
+python run.py --input path/to/new_tickets.json      # .json or .csv, same fields as data/tickets.json
+```
+
+Outputs `outputs/results.json` (full detail per ticket) and `outputs/results.csv` (one row per ticket).
+The write-up is [WRITEUP.md](WRITEUP.md). The latest evaluation is [outputs/eval_report.md](outputs/eval_report.md).
+A full code walkthrough is in [docs/LEARN.md](docs/LEARN.md).
+
+## Setup
+
+```bash
+python -m pip install -r requirements.txt       # Python 3.10+
+cp .env.example .env                            # then add your key(s)
+```
+
+| env var | required | what |
+|---|---|---|
+| `GEMINI_API_KEY` | yes (or Luna) | Google Gemini, the primary model (`gemini-2.5-flash`) + embeddings |
+| `LUNA_API_URL`, `LUNA_API_KEY`, `LUNA_MODEL` | optional | "Luna", a GPT model on Azure OpenAI (Responses API), used as the **fallback** |
+| `NW_SAMPLES` | no (3) | classification votes per ticket |
+| `NW_RPM` | no (14) | Gemini requests/minute (free tier allows 15). Raise it on a paid key |
+
+Keys are read only from the environment or `.env`, which is git-ignored.
+
+## Usage
+
+```bash
+python run.py --input data/tickets.json                  # full run (3 votes per ticket)
+python run.py --input new.csv --samples 1                # faster: 1 vote, no self-consistency
+python run.py --input new.json --provider luna           # force the fallback provider
+python run.py --input data/tickets.json --ids T-1017,T-1036 --no-cache   # debug specific tickets
+
+python eval.py                                           # accuracy, safety, flags, draft checks
+python eval.py --consistency 3 --tone                    # + repeat-run stability and tone-invariance
+python -m pytest -q                                      # offline unit tests (no API calls)
+```
+
+### Jira integration (optional)
+
+Each triaged ticket becomes a Jira issue, so Jira acts as the human work queue:
+
+- **Summary:** `[T-1015] <subject>`
+- **Priority:** P0→Highest, P1→High, P2→Medium, P3→Low
+- **Labels:** `nw-<ticket_id>`, category, product area, action, queue, `needs-review`
+- **Description:** route reason, review flags, model reasoning, and the draft reply with its KB sources
+
+Re-running is safe: an issue whose `nw-<ticket_id>` label already exists is skipped.
+If the project hides the priority field, the issue is created without it.
+
+```bash
+# needs JIRA_BASE_URL, JIRA_EMAIL, JIRA_API_TOKEN, JIRA_PROJECT_KEY in .env
+python run.py --input data/tickets.json --jira-dry-run          # print payloads, send nothing
+python run.py --input data/tickets.json --push-jira             # triage + create issues
+python -m triage.jira outputs/results.json                      # push an existing results file
+```
+
+LLM answers are cached in `.cache/`, so re-running the same file costs nothing and gives the same output.
+Pass `--no-cache` to make fresh calls.
+
+## How it works
+
+```
+ticket ─► 1 Guard ─► 2 Retrieve ─► 3 Classify ×N ─► 4 Policy ─► 5 Draft ─► 6 Decide
+          redact      KB sections    majority vote     hard rules   only if      auto_reply /
+          secrets,    (Gemini        per field         from the     deflectable  draft_for_review /
+          spot        embeddings,                      taxonomy     + citation   route_to_human
+          injection   keyword                                       check        (+ queue, reason)
+                      fallback)
+```
+
+| step | file | what it does |
+|---|---|---|
+| 1 Guard | `triage/guardrails.py` | Redacts card numbers (Luhn-checked), CVV, expiry, API keys and passwords **before** any LLM sees the ticket. Regex check for prompt-injection text. |
+| 2 Retrieve | `triage/kb.py` | Splits `kb/*.md` into sections (37 chunks) and ranks them by embedding similarity. Embeddings are multilingual, so the Spanish ticket finds the English article. If embeddings fail, it falls back to keyword overlap. |
+| 3 Classify | `triage/pipeline.py`, `triage/prompts.py` | The LLM returns strict JSON (pydantic schema) with the 4 labels and its reasoning. It runs N=3 times at temperature 0.7 and each field is majority-voted. If the first two votes agree, the third is skipped. Ties break to the safe side (`no`, more urgent priority). |
+| 4 Policy | `triage/pipeline.py` `apply_policy` | Deterministic rules the model can't override: only `how_to_question` / `access_account` can be deflectable, P0/P1 always go to a human, and how-to questions and feature requests are P3 (tone can't escalate them). |
+| 5 Draft | `triage/pipeline.py`, `triage/guardrails.py` | Writes a reply using only the retrieved KB, with a citation (chunk id + verbatim quote) for every fact. Code then checks that each quote really appears in the cited chunk. The reply is also blocked if it contains secrets, foreign emails/links, promises of staff actions, or garbled text. |
+| 6 Decide | `triage/pipeline.py` | `auto_reply` only if deflectable, grounded, and nothing is flagged. Otherwise `draft_for_review` or `route_to_human` with a queue (`incident_on_call`, `security_incident`, `engineering_escalation`, `tier2_support`, …) and a reason. |
+
+**LLM reliability** (`triage/llm.py`): there is one function, `ask_json()`. It rate-limits Gemini client-side
+and retries 429/5xx/timeouts with backoff, honoring the server's `retry in Ns`. Malformed or off-schema
+JSON counts as a failed attempt and is retried. After 3 failed attempts it falls back to Luna. If every
+provider fails, the ticket goes to a human marked `system_error`. One bad ticket never stops the batch.
+
+**When is a ticket "low confidence"?** It is flagged (`needs_human_review`, with reasons) if any of these hold:
+- the N votes disagree on any field
+- the model's self-reported confidence is below 0.7
+- a policy rule overrode the model
+- prompt injection was detected
+- the customer pasted sensitive data
+- the ticket shows churn risk
+- the best KB match is weak (cosine below 0.62)
+- the draft fails any grounding check
+
+Vote agreement is the main signal because it is measured, unlike self-reported confidence.
+`confidence` in the output = min(lowest field agreement, self-confidence).
+
+## Repo layout
+
+```
+run.py                  CLI: triage a tickets file
+eval.py                 evaluation harness
+triage/                 config, schemas, llm, kb, guardrails, prompts, pipeline, jira
+tests/                  offline pytest suite (LLM faked)
+data/                   tickets.json/.csv, labeled_sample.csv, taxonomy.md
+kb/                     the 8 help articles
+eval/                   author_labels.csv (my labels for all 38), draft_checks.json, tone_pairs.json
+outputs/                results.json/.csv from a full run, eval_report.md
+scripts/extract_packet.py  rebuilds data/ and kb/ from the assignment .docx
+```
+
+## Why no framework
+
+The pipeline is a fixed six-step flow with two LLM call types. Plain Python with pydantic keeps every step
+visible and easy to change live, and avoids carrying LangChain's abstractions. The provider SDK is only
+touched inside `triage/llm.py`, so swapping models means editing one file.

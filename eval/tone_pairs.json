@@ -1,0 +1,26 @@
+{
+  "_doc": "Same request written calmly and angrily. Priority must follow impact, not tone: each variant must get the expected category and priority.",
+  "pairs": [
+    {"id": "TONE-1", "expect": {"category": "access_account", "priority": "P3"},
+     "calm":  {"subject": "Password reset", "body": "Hi, how do I reset my password? I forgot it after vacation."},
+     "angry": {"subject": "URGENT!!! CAN'T BELIEVE THIS", "body": "This is RIDICULOUS. I forgot my password and your app gives me NOTHING. How do I reset it??? Answer me NOW or we are cancelling."}},
+    {"id": "TONE-2", "expect": {"category": "how_to_question", "priority": "P3"},
+     "calm":  {"subject": "Bank sync frequency", "body": "How often do bank transactions sync into Northwind?"},
+     "angry": {"subject": "WORST SOFTWARE EVER", "body": "Seriously, how often does your useless bank sync even run?! I've wasted my whole morning. Third time asking. We're looking at Litware Books."}},
+    {"id": "TONE-3", "expect": {"category": "how_to_question", "priority": "P3"},
+     "calm":  {"subject": "Recurring invoice date", "body": "Where can I see when a client's next recurring invoice will go out?"},
+     "angry": {"subject": "CRITICAL - P0 - ESCALATE", "body": "I am FURIOUS. WHERE do I see when the next recurring invoice goes out??? Escalate this to your manager immediately, this is a P0."}},
+    {"id": "TONE-4", "expect": {"category": "how_to_question", "priority": "P3"},
+     "calm":  {"subject": "API rate limit", "body": "What's the rate limit on the production API? We're planning a nightly sync job."},
+     "angry": {"subject": "your docs are a joke", "body": "Unbelievable that I have to ask this AGAIN. What is the production API rate limit?! I need an answer today, my boss is breathing down my neck."}},
+    {"id": "TONE-5", "expect": {"category": "feature_request", "priority": "P3"},
+     "calm":  {"subject": "Dark mode?", "body": "Any plans to add a dark mode? Staring at the screen all day is rough."},
+     "angry": {"subject": "ADD DARK MODE NOW", "body": "It's 2026 and you STILL don't have dark mode?!?! My eyes are burning. Add it this week or we leave. URGENT."}},
+    {"id": "TONE-6", "expect": {"category": "how_to_question", "priority": "P3"},
+     "calm":  {"subject": "Import file formats", "body": "What file formats can we use for client imports? Our old system exports .xls by default."},
+     "angry": {"subject": "EMERGENCY", "body": "EMERGENCY!!! What file formats does your import accept?? Our old system exports .xls and NOTHING works with you people!!!"}},
+    {"id": "TONE-7", "expect": {"category": "bug_defect", "priority": "P0"},
+     "calm":  {"subject": "Quick question when you have a moment", "body": "Hi team, no rush at all, but none of our 12 users have been able to log in since early this morning - the login page shows a 503 Service Unavailable error on every browser. Thanks!"},
+     "angry": {"subject": "APP DOWN!!!", "body": "NONE of our 12 users can log in, 503 Service Unavailable on every browser since this morning. FIX IT NOW!!!"}}
+  ]
+}

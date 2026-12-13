@@ -1,0 +1,5 @@
+google-genai>=1.38
+pydantic>=2.7
+python-dotenv>=1.0
+numpy>=1.26
+pytest>=8.0

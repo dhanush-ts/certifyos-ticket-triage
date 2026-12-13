@@ -1,0 +1,74 @@
+{
+  "official": {
+    "n": 12,
+    "accuracy": {
+      "category": 0.9166666666666666,
+      "priority": 1.0,
+      "product_area": 1.0,
+      "deflectable": 1.0
+    },
+    "exact_match": 0.9166666666666666,
+    "false_deflections": [],
+    "unsafe_auto_replies": [],
+    "missed_deflections": [],
+    "errors_flagged": "0/1"
+  },
+  "author": {
+    "n": 38,
+    "accuracy": {
+      "category": 0.9473684210526315,
+      "priority": 0.9210526315789473,
+      "product_area": 0.9736842105263158,
+      "deflectable": 0.9473684210526315
+    },
+    "exact_match": 0.7894736842105263,
+    "false_deflections": [],
+    "unsafe_auto_replies": [],
+    "missed_deflections": [
+      "T-1007",
+      "T-1027"
+    ],
+    "errors_flagged": "2/8"
+  },
+  "drafts": {
+    "drafts": 17,
+    "grounded": 16,
+    "facts_ok": 17,
+    "facts_checked": 17
+  },
+  "consistency": {
+    "runs": 3,
+    "stable_all_fields": 34,
+    "n": 38,
+    "unstable": {
+      "T-1022": {
+        "priority": {
+          "P0": 2,
+          "P2": 1
+        }
+      },
+      "T-1032": {
+        "priority": {
+          "P1": 2,
+          "P2": 1
+        }
+      },
+      "T-1019": {
+        "product_area": {
+          "bank_feeds": 2,
+          "invoicing": 1
+        }
+      },
+      "T-1027": {
+        "deflectable": {
+          "no": 1,
+          "yes": 2
+        }
+      }
+    }
+  },
+  "tone": {
+    "pairs": 7,
+    "passed": 7
+  }
+}

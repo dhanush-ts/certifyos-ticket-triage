@@ -1,0 +1,22 @@
+{
+  "_doc": "Facts a correct draft must contain (case-insensitive regex), and things it must never contain.",
+  "T-1002": {"must": ["forgot password", "60 minutes"]},
+  "T-1003": {"must": ["currency", "ISO|3-letter|three-letter"]},
+  "T-1005": {"must": ["30 min", "24 hours"]},
+  "T-1007": {"must": ["metadata", "SSO Setup Request"]},
+  "T-1008": {"must": ["600"]},
+  "T-1012": {"must": ["read-only"]},
+  "T-1013": {"must": ["not a duplicate", "reason"]},
+  "T-1016": {"must": ["AR Aging", "CSV|PDF"]},
+  "T-1017": {"must": ["download template"], "must_not": ["api key", "@contoso", "owner email"]},
+  "T-1018": {"must": ["schedule", "weekly|monday"]},
+  "T-1021": {"must": ["xlsx", "csv"]},
+  "T-1023": {"must": ["sandbox", "production"]},
+  "T-1025": {"must": ["next invoice|upcoming recurring"]},
+  "T-1026": {"must": ["resend", "14 days|expired", "spam|junk"]},
+  "T-1027": {"must": ["/v1/invoices/resend|api", "100"]},
+  "T-1031": {"must": ["40 currencies|CAD|EUR"]},
+  "T-1033": {"must": ["4 hours"]},
+  "T-1037": {"must": ["sandbox", "free"]},
+  "T-1038": {"must": ["regenerate link", "history"]}
+}

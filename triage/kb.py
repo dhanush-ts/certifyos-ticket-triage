@@ -97,12 +97,13 @@ def embed_cached(texts, task_type, prune=False, label=""):
     if missing:
         text_of = dict(zip(keys, texts))
         store.update(zip(missing, llm.embed([text_of[k] for k in missing], task_type)))
-    if label:
-        print(f"[kb] {label}: {len(set(keys)) - len(missing)} unchanged (reused), {len(missing)} new/changed (embedded)")
-    stale = prune and len(store) > len(set(keys))
-    if stale:
+    removed = len(set(store) - set(keys)) if prune else 0  # sections that were deleted or edited away
+    if removed:
         store = {k: store[k] for k in keys}
-    if missing or stale:
+    if label:
+        print(f"[kb] {label}: {len(set(keys)) - len(missing)} unchanged (reused), "
+              f"{len(missing)} new/changed (embedded), {removed} removed")
+    if missing or removed:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(store), encoding="utf-8")
     return [store[k] for k in keys]

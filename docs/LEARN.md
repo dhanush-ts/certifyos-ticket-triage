@@ -192,7 +192,7 @@ Pydantic models = the contracts.
   `.cache/embeddings/<model>-<dims>-<task>.json`. Only texts not in the store are sent to the API: a new
   file embeds only its sections, an edited section re-embeds only itself, an unchanged KB makes **zero**
   calls. Deleted/edited sections are pruned from the store. Each run prints
-  `[kb] KB sections: 37 unchanged (reused), 0 new/changed (embedded)`. Ticket queries use the same cache.
+  `[kb] KB sections: 37 unchanged (reused), 0 new/changed (embedded), 0 removed`. Ticket queries use the same cache.
 - `search()`: `self.vectors @ query_vec` = cosine with every chunk (vectors are normalized) → top-k.
   Keyword fallback = share of query words that appear in the chunk.
 **Why section-level chunks?** The KB is tiny (8 articles). A section is one self-contained answer, so

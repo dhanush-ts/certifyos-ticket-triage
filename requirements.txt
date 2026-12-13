@@ -3,3 +3,6 @@ pydantic>=2.7
 python-dotenv>=1.0
 numpy>=1.26
 pytest>=8.0
+# Optional: local prompt-injection classifier (skipped automatically if missing; ~740 MB model download on first run)
+transformers>=4.40
+torch>=2.1

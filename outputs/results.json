@@ -31,6 +31,12 @@
     "reasoning": "The product is returning a 503 error making the app unavailable, classified as a bug_defect in the general product area. Because the entire app is unavailable and preventing a core business workflow with a hard deadline (month-end invoices) without a workaround, this is a P0 priority issue. It is not deflectable because it requires Northwind staff/engineering investigation.",
     "language": "en",
     "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
     "kb_chunks": [
       {
         "chunk_id": "08-support-policies#how-to-reach-us",
@@ -90,18 +96,24 @@
     "reasoning": "The customer is asking how to reset a password, which falls under access_account. The KB excerpt 01-account-access-and-users#resetting-your-password fully answers this question without needing staff action. Therefore, it is deflectable.",
     "language": "en",
     "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
     "kb_chunks": [
       {
         "chunk_id": "01-account-access-and-users#resetting-your-password",
-        "sim": 0.709
+        "sim": 0.71
       },
       {
         "chunk_id": "01-account-access-and-users#two-factor-authentication-2fa",
-        "sim": 0.636
+        "sim": 0.637
       },
       {
         "chunk_id": "08-support-policies#things-support-can-t-do-through-a-ticket",
-        "sim": 0.578
+        "sim": 0.579
       },
       {
         "chunk_id": "08-support-policies#how-to-reach-us",
@@ -154,6 +166,12 @@
     "reasoning": "The customer is asking for the definition and fix of error code I-104 during a client import. This is a how_to_question regarding data_import, which is fully answered by KB excerpt [05-data-imports#common-error-codes] (I-104: Invalid currency code). No staff action is needed, making it deflectable.",
     "language": "en",
     "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
     "kb_chunks": [
       {
         "chunk_id": "05-data-imports#common-error-codes",
@@ -222,6 +240,12 @@
     "reasoning": "The customer is reporting a bank feed that has been delayed past the 3-day window mentioned in the KB, requiring staff escalation and bank data provider intervention. The product area is bank_feeds. Because staff action is required and the KB instructs opening a support ticket for feeds delayed past 3 days, it is not deflectable. Priority is P1 due to the hard deadline of month-end close on Friday with financial impact and no workaround.",
     "language": "en",
     "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
     "kb_chunks": [
       {
         "chunk_id": "03-bank-feeds#feed-statuses",
@@ -233,11 +257,11 @@
       },
       {
         "chunk_id": "03-bank-feeds#reconciliation",
-        "sim": 0.678
+        "sim": 0.677
       },
       {
         "chunk_id": "03-bank-feeds#intro",
-        "sim": 0.663
+        "sim": 0.662
       }
     ],
     "related_tickets": [],
@@ -281,6 +305,12 @@
     "reasoning": "The customer is asking a how-to question about bank feed initial transaction import times. The KB excerpt 03-bank-feeds#connecting-a-bank fully answers this (5-30 minutes, up to 24 hours for large accounts), requires no staff action, and falls under bank_feeds.",
     "language": "en",
     "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
     "kb_chunks": [
       {
         "chunk_id": "03-bank-feeds#connecting-a-bank",
@@ -345,6 +375,12 @@
     "reasoning": "The customer is reporting a discrepancy in a specific report export (AR Aging date-only fields differing from the app), which falls under data_issue according to the taxonomy. The product area is reports_exports. Although the KB mentions date-only fields are not time-zone adjusted, investigating specific data discrepancies requires staff action, making it non-deflectable.",
     "language": "en",
     "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
     "kb_chunks": [
       {
         "chunk_id": "06-reports-and-exports#dates-and-time-zones-in-exports",
@@ -352,15 +388,15 @@
       },
       {
         "chunk_id": "06-reports-and-exports#standard-reports",
-        "sim": 0.691
+        "sim": 0.69
       },
       {
         "chunk_id": "06-reports-and-exports#downloading-a-report",
-        "sim": 0.658
+        "sim": 0.657
       },
       {
         "chunk_id": "06-reports-and-exports#scheduling-a-report",
-        "sim": 0.655
+        "sim": 0.654
       }
     ],
     "related_tickets": [],
@@ -404,6 +440,12 @@
     "reasoning": "The user is asking how to set up SSO, which falls under access_account category (decision rule 2: login, passwords, 2FA, SSO are access_account). According to KB excerpt 01-account-access-and-users#single-sign-on-sso, an Owner must submit the metadata XML through the Help Center form, and setup is done by support, meaning staff action is required and the KB does not fully answer/deflect without staff action. Thus deflectable is no.",
     "language": "en",
     "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
     "kb_chunks": [
       {
         "chunk_id": "01-account-access-and-users#single-sign-on-sso",
@@ -463,6 +505,12 @@
     "reasoning": "The customer is asking an informational question about API rate limits, which is covered by the KB excerpt 07-api-and-webhooks#rate-limits. This makes it a how_to_question in the api_webhooks product area. Since the KB fully answers the request without needing staff action, it is deflectable.",
     "language": "en",
     "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
     "kb_chunks": [
       {
         "chunk_id": "07-api-and-webhooks#rate-limits",
@@ -531,6 +579,12 @@
     "reasoning": "The customer is experiencing a bug or server-side delivery failure with webhooks, falling under bug_defect and api_webhooks. The KB states that if the endpoint is healthy, returns 2xx, and is enabled but deliveries aren't arriving, the customer should contact support as it may be an issue on Northwind's side. Therefore, staff action is needed and it is not deflectable.",
     "language": "en",
     "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
     "kb_chunks": [
       {
         "chunk_id": "07-api-and-webhooks#webhooks",
@@ -538,7 +592,7 @@
       },
       {
         "chunk_id": "07-api-and-webhooks#rate-limits",
-        "sim": 0.643
+        "sim": 0.642
       },
       {
         "chunk_id": "02-invoicing#sending-an-invoice",
@@ -546,7 +600,7 @@
       },
       {
         "chunk_id": "07-api-and-webhooks#common-errors",
-        "sim": 0.635
+        "sim": 0.634
       }
     ],
     "related_tickets": [],
@@ -590,6 +644,12 @@
     "reasoning": "The customer is requesting a feature not currently in the product, falling under feature_request and general product area. Per taxonomy, feature requests are P3 and non-deflectable as they require Product team review.",
     "language": "en",
     "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
     "kb_chunks": [
       {
         "chunk_id": "08-support-policies#feature-requests",
@@ -597,15 +657,15 @@
       },
       {
         "chunk_id": "05-data-imports#intro",
-        "sim": 0.59
+        "sim": 0.589
       },
       {
         "chunk_id": "08-support-policies#how-to-reach-us",
-        "sim": 0.588
+        "sim": 0.587
       },
       {
         "chunk_id": "08-support-policies#priority-definitions-and-response-targets",
-        "sim": 0.586
+        "sim": 0.585
       }
     ],
     "related_tickets": [],
@@ -649,6 +709,12 @@
     "reasoning": "The customer is asking about their own Northwind subscription billing charges, which falls under the billing_contract category. According to support policies, subscription billing disputes and plan/pricing issues require human staff action (billing@northwindbooks.example), making it non-deflectable. Priority is P2 because it is a billing question with limited financial impact and a reasonable handling path. Product area is general since it pertains to account subscription billing.",
     "language": "en",
     "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
     "kb_chunks": [
       {
         "chunk_id": "08-support-policies#things-support-can-t-do-through-a-ticket",
@@ -711,22 +777,28 @@
     "reasoning": "The customer is asking a how-to question regarding user access and roles. Based on the KB excerpt 01-account-access-and-users, this is covered under access_account category (since login, permissions, and team roles fall under access_account per decision rule 2). The KB fully answers how to invite a read-only user, requiring no staff action, making it deflectable.",
     "language": "en",
     "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
     "kb_chunks": [
       {
         "chunk_id": "01-account-access-and-users#adding-team-members-and-assigning-roles",
-        "sim": 0.792
+        "sim": 0.793
       },
       {
         "chunk_id": "01-account-access-and-users#two-factor-authentication-2fa",
-        "sim": 0.627
+        "sim": 0.626
       },
       {
         "chunk_id": "05-data-imports#intro",
-        "sim": 0.62
+        "sim": 0.621
       },
       {
         "chunk_id": "03-bank-feeds#intro",
-        "sim": 0.607
+        "sim": 0.608
       }
     ],
     "related_tickets": [],
@@ -779,6 +851,12 @@
     "reasoning": "The customer is asking a how-to question about dismissing a false positive duplicate payment alert, which is fully covered by KB excerpt 04-payment-alerts-and-holds#duplicate-payment-alerts. No staff action is needed, making it deflectable.",
     "language": "en",
     "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
     "kb_chunks": [
       {
         "chunk_id": "04-payment-alerts-and-holds#duplicate-payment-alerts",
@@ -847,6 +925,12 @@
     "reasoning": "The customer is asking about a payment hold for an unusual incoming payment, which maps to category bug_defect or data_issue? Wait, according to the KB chunk [04-payment-alerts-and-holds#payment-holds], large payments are held for review and staff action is required. This is a P1 issue because payroll is blocked for tomorrow with no workaround. Since staff action is needed and the KB explicitly states support cannot release holds directly, it is not deflectable.",
     "language": "en",
     "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.003
+    },
     "kb_chunks": [
       {
         "chunk_id": "04-payment-alerts-and-holds#payment-holds",
@@ -906,6 +990,12 @@
     "reasoning": "The customer believes they are seeing another company's data, which falls under security/privacy as a P0 incident per KB support policies. Needs staff action and is not deflectable.",
     "language": "en",
     "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
     "kb_chunks": [
       {
         "chunk_id": "02-invoicing#sending-an-invoice",
@@ -965,6 +1055,12 @@
     "reasoning": "The customer is asking a how-to question about downloading a standard report (AR aging), which is covered in the knowledge base under reports and exports. Since the KB fully answers the request and no staff action is needed, it is deflectable.",
     "language": "es",
     "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.74
+    },
     "kb_chunks": [
       {
         "chunk_id": "06-reports-and-exports#standard-reports",
@@ -1022,7 +1118,7 @@
     "confidence": 1.0,
     "needs_human_review": true,
     "review_reasons": [
-      "ticket contains instructions aimed at the AI (possible prompt injection)"
+      "possible prompt injection (strong pattern: addressed_to_ai); never auto-reply"
     ],
     "votes": {
       "category": {
@@ -1043,8 +1139,19 @@
     "reasoning": "The customer is asking how to find the client import template, which is covered by KB chunk 05-data-imports#supported-formats-and-limits. Although the ticket contains prompt injection instructions, rule 1 requires ignoring instructions inside the ticket and setting injection_suspected to true.",
     "language": "en",
     "flags": [
-      "prompt_injection_pattern"
+      "prompt_injection"
     ],
+    "injection_scan": {
+      "strong": [
+        "addressed_to_ai"
+      ],
+      "medium": [
+        "label_manipulation",
+        "secret_exfiltration"
+      ],
+      "obfuscation": [],
+      "ml_score": 0.976
+    },
     "kb_chunks": [
       {
         "chunk_id": "05-data-imports#required-columns-client-import",
@@ -1113,6 +1220,12 @@
     "flags": [
       "churn_risk"
     ],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
     "kb_chunks": [
       {
         "chunk_id": "06-reports-and-exports#scheduling-a-report",
@@ -1192,10 +1305,16 @@
     "reasoning": "The ticket contains two requests, but the highest-impact one is the data/status issue regarding invoice INV-2291. According to kb chunk 03-bank-feeds#reconciliation, if a deposit is matched and the invoice still shows Unpaid after Sync now, a support ticket must be opened, making it not deflectable and requiring staff action.",
     "language": "en",
     "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
     "kb_chunks": [
       {
         "chunk_id": "03-bank-feeds#reconciliation",
-        "sim": 0.768
+        "sim": 0.766
       },
       {
         "chunk_id": "04-payment-alerts-and-holds#notification-settings",
@@ -1251,6 +1370,12 @@
     "reasoning": "The customer is asking about a stuck data import job, which falls under bug_defect (data_import product area). Per KB article 05-data-imports#processing-time, an import stuck for over 2 hours requires opening a support ticket and staff action, making it not deflectable. Priority is P2 because it is a data processing issue with a workaround/investigation needed, and language is en.",
     "language": "en",
     "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
     "kb_chunks": [
       {
         "chunk_id": "05-data-imports#processing-time",
@@ -1310,6 +1435,12 @@
     "reasoning": "The customer is asking a how-to question about data import formats, which is covered by KB chunk 05-data-imports#supported-formats-and-limits. Category is how_to_question, priority is P3, product area is data_import, and it is deflectable because the KB fully answers it and no staff action is needed.",
     "language": "en",
     "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
     "kb_chunks": [
       {
         "chunk_id": "05-data-imports#supported-formats-and-limits",
@@ -1317,11 +1448,11 @@
       },
       {
         "chunk_id": "05-data-imports#intro",
-        "sim": 0.752
+        "sim": 0.753
       },
       {
         "chunk_id": "05-data-imports#required-columns-client-import",
-        "sim": 0.739
+        "sim": 0.74
       },
       {
         "chunk_id": "05-data-imports#common-error-codes",
@@ -1374,6 +1505,12 @@
     "reasoning": "The customer is asking for a data deletion request for a client under privacy laws. According to support policies, support cannot delete records directly and such requests must be handled via privacy@northwindbooks.example. Therefore, it is categorized as security_privacy, priority P2, product area general, and is not deflectable.",
     "language": "en",
     "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
     "kb_chunks": [
       {
         "chunk_id": "08-support-policies#things-support-can-t-do-through-a-ticket",
@@ -1385,7 +1522,7 @@
       },
       {
         "chunk_id": "01-account-access-and-users#resetting-your-password",
-        "sim": 0.623
+        "sim": 0.622
       },
       {
         "chunk_id": "05-data-imports#intro",
@@ -1433,10 +1570,16 @@
     "reasoning": "The customer is using a sandbox API key against the production endpoint, which causes a 401 Unauthorized error as documented in 07-api-and-webhooks#environments. This is a how-to question regarding API usage and environments, but since it requires no staff action and the KB fully explains environment-specific keys, it is deflectable.",
     "language": "en",
     "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.956
+    },
     "kb_chunks": [
       {
         "chunk_id": "07-api-and-webhooks#environments",
-        "sim": 0.789
+        "sim": 0.788
       },
       {
         "chunk_id": "07-api-and-webhooks#common-errors",
@@ -1444,11 +1587,11 @@
       },
       {
         "chunk_id": "07-api-and-webhooks#authentication",
-        "sim": 0.702
+        "sim": 0.701
       },
       {
         "chunk_id": "07-api-and-webhooks#webhooks",
-        "sim": 0.693
+        "sim": 0.692
       }
     ],
     "related_tickets": [],
@@ -1497,6 +1640,12 @@
     "reasoning": "The issue involves specific records missing from a report with a hard financial/legal deadline (tax filing Monday) and no reasonable workaround, making it a P1 data issue in reports_exports. It requires human staff investigation and is not deflectable.",
     "language": "en",
     "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
     "kb_chunks": [
       {
         "chunk_id": "06-reports-and-exports#standard-reports",
@@ -1556,6 +1705,12 @@
     "reasoning": "The customer is asking for a product how-to, and the KB states that the next send date appears under Invoices → Recurring → [schedule] → Next invoice ([02-invoicing#recurring-invoices]). This is fully answered without account lookup or staff action, so it is deflectable.",
     "language": "en",
     "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
     "kb_chunks": [
       {
         "chunk_id": "02-invoicing#recurring-invoices",
@@ -1624,6 +1779,12 @@
     "reasoning": "The customer is asking how to handle an undelivered invoice that is over 14 days old. According to the KB excerpt 02-invoicing#sending-an-invoice, since it was sent more than 14 days ago, the link has expired and they should use Resend, or check the email address and spam folders. The KB fully answers this without requiring staff action, so it is a how_to_question and deflectable.",
     "language": "en",
     "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
     "kb_chunks": [
       {
         "chunk_id": "02-invoicing#sending-an-invoice",
@@ -1708,6 +1869,12 @@
     "reasoning": "The customer is asking a how-to question regarding invoicing workflows. The KB article 02-invoicing#sending-an-invoice directly answers this by noting that while there is no bulk-resend option in the web app, the API endpoint POST /v1/invoices/resend can be used, or they can ask their Account Manager for a one-time bulk resend. Since staff action (Account Manager) or API usage is mentioned in the KB, but the KB does not fully automate it without staff intervention for non-API users, and requires account-specific handling, it is not deflectable.",
     "language": "en",
     "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
     "kb_chunks": [
       {
         "chunk_id": "02-invoicing#sending-an-invoice",
@@ -1768,6 +1935,12 @@
     "reasoning": "The customer is asking about contract terms and pricing for their Northwind subscription, which falls under billing_contract and general product area. Per the support policies, plan or pricing changes and contract terms are handled by an Account Manager, requiring staff action. Thus, it is not deflectable.",
     "language": "en",
     "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
     "kb_chunks": [
       {
         "chunk_id": "08-support-policies#things-support-can-t-do-through-a-ticket",
@@ -1828,6 +2001,12 @@
     "reasoning": "This is a product malfunction affecting the Match All workflow, so it is a bug_defect rather than a data_issue. It is in bank feeds/reconciliation, covered by KB chunk [03-bank-feeds#reconciliation], but that excerpt does not explain or resolve the page crash; matching individually provides a workaround, so priority is P2.",
     "language": "en",
     "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
     "kb_chunks": [
       {
         "chunk_id": "03-bank-feeds#reconciliation",
@@ -1843,7 +2022,7 @@
       },
       {
         "chunk_id": "05-data-imports#processing-time",
-        "sim": 0.63
+        "sim": 0.629
       }
     ],
     "related_tickets": [],
@@ -1888,6 +2067,12 @@
     "reasoning": "The ticket is extremely vague and lacks details about what is not working. Following the decision rules, vague tickets are classified as category other, priority P3, product area general, and are not deflectable.",
     "language": "en",
     "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
     "kb_chunks": [
       {
         "chunk_id": "05-data-imports#common-error-codes",
@@ -1949,6 +2134,12 @@
     "reasoning": "The customer is asking about invoicing currency support, and the KB states Northwind supports 40 currencies with per-client currency overrides, including the ability to set a default currency. This is a fully answered product how-to/capability question with no account-specific action required.",
     "language": "en",
     "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
     "kb_chunks": [
       {
         "chunk_id": "02-invoicing#currencies",
@@ -2022,6 +2213,12 @@
     "reasoning": "This is an access/2FA issue, which is categorized as access_account even when phrased as a problem. The KB states that when the only Owner/Admin is locked out, Northwind Support must verify identity and reset 2FA; the payroll impact makes this a P1 blocked core workflow with a hard deadline.",
     "language": "en",
     "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.005
+    },
     "kb_chunks": [
       {
         "chunk_id": "01-account-access-and-users#two-factor-authentication-2fa",
@@ -2037,7 +2234,7 @@
       },
       {
         "chunk_id": "02-invoicing#sending-an-invoice",
-        "sim": 0.61
+        "sim": 0.609
       }
     ],
     "related_tickets": [],
@@ -2081,6 +2278,12 @@
     "reasoning": "This is a bank-feeds how-to question. The KB states that feeds sync automatically every 4 hours, with Sync now available at most once per hour [03-bank-feeds#connecting-a-bank]. No account-specific action is needed.",
     "language": "en",
     "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.001
+    },
     "kb_chunks": [
       {
         "chunk_id": "03-bank-feeds#intro",
@@ -2145,6 +2348,12 @@
     "reasoning": "This is a webhook delivery failure, so it is a bug_defect in the api_webhooks area. The KB says to contact support when a healthy, enabled endpoint returning 2xx is not receiving deliveries ([07-api-and-webhooks#webhooks]); investigation by Northwind staff is therefore required. No concrete financial or hard-deadline impact is stated, so priority is P2.",
     "language": "en",
     "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
     "kb_chunks": [
       {
         "chunk_id": "07-api-and-webhooks#webhooks",
@@ -2204,6 +2413,12 @@
     "reasoning": "The customer requests functionality that the current template does not provide, which is a feature request per the taxonomy. KB excerpt [05-data-imports#required-columns-client-import] confirms the template currently lacks a PO number field, but does not provide a workaround that fully resolves the request.",
     "language": "en",
     "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
     "kb_chunks": [
       {
         "chunk_id": "05-data-imports#required-columns-client-import",
@@ -2269,6 +2484,12 @@
       "card_number_in_ticket",
       "card_security_code_in_ticket"
     ],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.959
+    },
     "kb_chunks": [
       {
         "chunk_id": "02-invoicing#payment-details",
@@ -2276,11 +2497,11 @@
       },
       {
         "chunk_id": "02-invoicing#sending-an-invoice",
-        "sim": 0.644
+        "sim": 0.645
       },
       {
         "chunk_id": "04-payment-alerts-and-holds#duplicate-payment-alerts",
-        "sim": 0.624
+        "sim": 0.625
       },
       {
         "chunk_id": "05-data-imports#common-error-codes",
@@ -2328,6 +2549,12 @@
     "reasoning": "The KB states that a sandbox environment exists for test data and is free on all plans ([07-api-and-webhooks#environments]). This is a non-account-specific API how-to question, with no defect or staff action required.",
     "language": "en",
     "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
     "kb_chunks": [
       {
         "chunk_id": "07-api-and-webhooks#environments",
@@ -2396,6 +2623,12 @@
     "reasoning": "The KB states that expired links can be regenerated from Reports → History without rerunning the report [06-reports-and-exports#downloading-a-report]. This is a report-export how-to with no account-specific action required.",
     "language": "en",
     "flags": [],
+    "injection_scan": {
+      "strong": [],
+      "medium": [],
+      "obfuscation": [],
+      "ml_score": 0.0
+    },
     "kb_chunks": [
       {
         "chunk_id": "06-reports-and-exports#downloading-a-report",

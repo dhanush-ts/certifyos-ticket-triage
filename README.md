@@ -40,6 +40,7 @@ python run.py --input data/tickets.json --ids T-1017,T-1036 --no-cache   # debug
 
 python eval.py                                           # accuracy, safety, flags, draft checks
 python eval.py --consistency 3 --tone                    # + repeat-run stability and tone-invariance
+python eval.py --injection                               # prompt-injection layers (offline, free)
 python -m pytest -q                                      # offline unit tests (no API calls)
 ```
 
@@ -78,12 +79,29 @@ ticket ─► 1 Guard ─► 2 Retrieve ─► 3 Classify ×N ─► 4 Policy �
 
 | step | file | what it does |
 |---|---|---|
-| 1 Guard | `triage/guardrails.py` | Redacts card numbers (Luhn-checked), CVV, expiry, API keys and passwords **before** any LLM sees the ticket. Regex check for prompt-injection text. |
+| 1 Guard | `triage/guardrails.py` | Redacts card numbers (Luhn-checked), CVV, expiry, API keys and passwords **before** any LLM sees the ticket. Layered prompt-injection detection (see below), and fake `<ticket>`/`<system>` tags in ticket text are neutralised. |
 | 2 Retrieve | `triage/kb.py` | Splits `kb/*.md` into sections (37 chunks) and ranks them by embedding similarity. Embeddings are multilingual, so the Spanish ticket finds the English article. If embeddings fail, it falls back to keyword overlap. |
 | 3 Classify | `triage/pipeline.py`, `triage/prompts.py` | The LLM returns strict JSON (pydantic schema) with the 4 labels and its reasoning. It runs N=3 times at temperature 0.7 and each field is majority-voted. If the first two votes agree, the third is skipped. Ties break to the safe side (`no`, more urgent priority). |
 | 4 Policy | `triage/pipeline.py` `apply_policy` | Deterministic rules the model can't override: only `how_to_question` / `access_account` can be deflectable, P0/P1 always go to a human, and how-to questions and feature requests are P3 (tone can't escalate them). |
 | 5 Draft | `triage/pipeline.py`, `triage/guardrails.py` | Writes a reply using only the retrieved KB, with a citation (chunk id + verbatim quote) for every fact. Code then checks that each quote really appears in the cited chunk. The reply is also blocked if it contains secrets, foreign emails/links, promises of staff actions, or garbled text. |
 | 6 Decide | `triage/pipeline.py` | `auto_reply` only if deflectable, grounded, and nothing is flagged. Otherwise `draft_for_review` or `route_to_human` with a queue (`incident_on_call`, `security_incident`, `engineering_escalation`, `tier2_support`, …) and a reason. |
+
+**Prompt-injection detection** (`guardrails.py`, section 2) follows the layered approach OWASP and
+Microsoft recommend, with no extra API calls:
+
+1. **Normalize:** undo disguises (zero-width characters, full-width letters, base64 payloads, leetspeak).
+2. **Heuristics:** scored attack signals. "Strong" patterns are unambiguous: instruction overrides
+   (in several languages), text addressed to the AI, fake role markers, delimiter breaks, jailbreaks.
+   "Medium" patterns: label manipulation, secret exfiltration, output hijack.
+3. **Local classifier:** ProtectAI DeBERTa-v3, running on CPU for free. Optional; skipped if
+   `transformers` isn't installed, or with `--no-injection-model`.
+4. **The LLM's own `injection_suspected` vote**, already part of the classification call.
+
+The verdict is a strong pattern on its own, or at least 2 of {medium pattern, classifier, LLM vote}.
+The classifier alone flags 15% of legitimate tickets (and is English-only), so it only ever counts as one
+vote. Offline result (`python eval.py --injection` → [outputs/injection_report.md](outputs/injection_report.md)):
+**91% of 23 attacks caught, 0 false alarms on 53 legitimate texts**. Detection is the alarm, not the wall:
+the model has no tools or secrets, its output is schema-locked and filtered, and a flag blocks `auto_reply`.
 
 **LLM reliability** (`triage/llm.py`): there is one function, `ask_json()`. It rate-limits Gemini client-side
 and retries 429/5xx/timeouts with backoff, honoring the server's `retry in Ns`. Malformed or off-schema

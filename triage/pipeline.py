@@ -32,8 +32,9 @@ QUEUES = {
 
 
 class Options:
-    def __init__(self, samples=config.SAMPLES, provider="auto", use_cache=True, draft=True):
+    def __init__(self, samples=config.SAMPLES, provider="auto", use_cache=True, draft=True, injection_model=True):
         self.draft = draft  # False = classify only (used by the eval harness to save calls)
+        self.injection_model = injection_model  # False = skip the local injection classifier
         self.samples = samples
         self.provider = provider
         self.use_cache = use_cache
@@ -115,8 +116,12 @@ def process_ticket(ticket: Ticket, kb: KnowledgeBase, query_vec, opts: Options) 
     res.flags += secret_flags + subj_flags
     if secret_flags or subj_flags:
         review.append("customer shared sensitive data: scrub it from the ticket system")
-    if guardrails.looks_like_injection(ticket.subject + "\n" + body):
-        res.flags.append("prompt_injection_pattern")
+    # Injection layers a-c (normalize, heuristics, local classifier) run before any LLM call.
+    scan = guardrails.scan_injection(ticket.subject + "\n" + body, use_ml=opts.injection_model)
+    res.injection_scan = scan.as_dict()
+    # Ticket text must not be able to open/close our prompt sections.
+    body = guardrails.neutralize_delimiters(body)
+    ticket = ticket.model_copy(update={"subject": guardrails.neutralize_delimiters(ticket.subject)})
 
     # 2. retrieve
     chunks = kb.search(f"{ticket.subject}\n{body}", query_vec)
@@ -152,10 +157,11 @@ def process_ticket(ticket: Ticket, kb: KnowledgeBase, query_vec, opts: Options) 
         review.append(f"samples disagree on: {', '.join(unstable)}")
     if res.self_confidence < config.MIN_SELF_CONFIDENCE:
         review.append(f"model self-confidence {res.self_confidence} < {config.MIN_SELF_CONFIDENCE}")
-    if any(s.injection_suspected for s in samples) or "prompt_injection_pattern" in res.flags:
-        if "prompt_injection_pattern" not in res.flags:
-            res.flags.append("prompt_injection_pattern")
-        review.append("ticket contains instructions aimed at the AI (possible prompt injection)")
+    # Injection layer d (the LLM's own flag) + the combined verdict.
+    detected, why = guardrails.injection_verdict(scan, any(s.injection_suspected for s in samples), res.language)
+    if detected:
+        res.flags.append("prompt_injection")
+        review.append(f"possible prompt injection ({why}); never auto-reply")
     if any(s.churn_risk for s in samples):
         res.flags.append("churn_risk")
         review.append("churn risk: repeat contact or mentions leaving; a human should own the reply")

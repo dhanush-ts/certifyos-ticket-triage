@@ -81,6 +81,8 @@ def main():
     p.add_argument("--provider", choices=["auto", "gemini", "luna"], default="auto",
                    help="auto = Gemini with Luna fallback")
     p.add_argument("--no-cache", action="store_true", help="always call the LLM")
+    p.add_argument("--no-injection-model", action="store_true",
+                   help="skip the local prompt-injection classifier (heuristics + LLM vote still run)")
     p.add_argument("--ids", help="comma-separated ticket ids to run (debugging)")
     p.add_argument("--push-jira", action="store_true", help="create a Jira issue per ticket (needs JIRA_* env vars)")
     p.add_argument("--jira-dry-run", action="store_true", help="print the Jira payloads instead of sending them")
@@ -100,7 +102,7 @@ def main():
     print(f"Triaging {len(tickets)} tickets (samples={a.samples}, provider={a.provider})")
     start = time.time()
     done = []
-    results = run(tickets, Options(a.samples, a.provider, not a.no_cache),
+    results = run(tickets, Options(a.samples, a.provider, not a.no_cache, injection_model=not a.no_injection_model),
                   on_done=lambda r: (done.append(r), print(f"  [{len(done)}/{len(tickets)}] {r.ticket_id} -> {r.action}")))
     write_outputs(results, a.output)
     print_summary(results, time.time() - start)

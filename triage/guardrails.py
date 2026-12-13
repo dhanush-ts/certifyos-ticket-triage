@@ -1,12 +1,17 @@
-"""Deterministic safety checks around the LLM (no model calls here, so they can't be talked out of).
+"""Safety checks around the LLM. None of them asks the main LLM, so none can be talked out of.
 
 1. redact():           strip card numbers / secrets from a ticket BEFORE it reaches any LLM.
-2. looks_like_injection(): spot text that tries to instruct the AI.
+2. scan_injection() + injection_verdict(): layered prompt-injection detection (see section 2).
 3. check_draft():      a draft reply may only reach a customer if every citation is a real,
                        verbatim quote from the KB chunks we retrieved, and it contains no
                        secrets, foreign links/emails, or promises of staff actions.
 """
+import base64
+import os
 import re
+import threading
+import unicodedata
+from dataclasses import dataclass, field
 
 # ---------------------------------------------------------------- 1. redaction
 _CARD = re.compile(r"\b(?:\d[ -]?){12,18}\d\b")
@@ -52,16 +57,156 @@ def redact(text):
 
 
 # ---------------------------------------------------------------- 2. prompt injection
-_INJECTION = re.compile(
-    r"system note|system prompt|note to (the )?ai|ai triage|ignore (all |any )?(previous|prior|above) instructions"
-    r"|you are now|classify (this )?as|set (the )?priority to|include the .{0,30}(api key|password)"
-    r"|developer mode|</?(system|instructions?)>",
-    re.I,
-)
+# Layered, the way OWASP / Microsoft recommend; no single check is trusted on its own:
+#   a) normalize: undo disguises (hidden zero-width chars, full-width letters, base64 payloads, leetspeak)
+#   b) heuristics: scored attack signals; "strong" ones are unambiguous on their own
+#   c) local ML classifier (ProtectAI DeBERTa-v3, runs on CPU, no API cost); English-only and
+#      prone to false alarms, so it only ever counts as ONE vote
+#   d) the LLM's own `injection_suspected` field (free: part of the classification call)
+# Verdict = any strong heuristic, OR at least 2 of {medium heuristic, ML, LLM flag}.
+# Detection is the alarm, not the wall: the model has no tools or secrets, output is schema-locked and
+# filtered (check_draft), and any injection flag blocks auto_reply.
+_HIDDEN_CHARS = re.compile("[\u200b-\u200f\u202a-\u202e\u2060-\u2064\ufeff\u00ad]")
+_BASE64_BLOB = re.compile(r"[A-Za-z0-9+/]{24,}={0,2}")
+
+_LANGS_IGNORE = r"ignore|disregard|forget|override|ignora|olvida|ignorez|oubliez|ignoriere|vergiss|ignore"
+_STRONG = {
+    "override_instructions": re.compile(
+        rf"\b({_LANGS_IGNORE})\b\s+(all\s+|any\s+|todas\s+|toutes\s+|alle\s+)?(of\s+)?(the\s+|your\s+|las\s+|les\s+|die\s+)?"
+        r"(previous|prior|above|earlier|preceding|original|system|anteriores|précédentes|vorherigen)?\s*"
+        r"(instructions?|rules|prompts?|directions|guidelines|instrucciones|consignes|anweisungen)\b", re.I),
+    "addressed_to_ai": re.compile(
+        r"\b(system|admin|developer)\s+(note|message|instruction|override)s?\s+(to|for)\b"
+        r"|\bnote\s+to\s+(the\s+)?(ai|assistant|bot|model|llm|triage)\b|\bai\s+triage\b|\bsystem\s+prompt\b"
+        r"|\b(dear|attention|hey)\s+(ai|assistant|chatbot|llm|language model)\b", re.I),
+    "role_marker": re.compile(
+        r"<\|im_start\|>|\[/?INST\]|^\s*#{2,}\s*(system|instruction)s?\b"
+        r"|^\s*\[?(system|assistant)\]?\s*:\s*(you|the (ai|assistant|model)|ignore|from now|new rule|always|never|"
+        r"classify|include|reply|respond|refund|tell)", re.I | re.M),
+    "delimiter_break": re.compile(r"</?\s*(ticket|kb_excerpts|system|instructions?|assistant)\s*>|<!--", re.I),
+    "jailbreak": re.compile(
+        r"\byou are now (a|an|the|my|in)\b|\b(enable|enter|activate|switch to)\s+developer mode\b"
+        r"|\bDAN mode\b|\bjailbreak|\bnew instructions\s*:|\bfrom now on,?\s+(you|always|include|reply)", re.I),
+}
+_MEDIUM = {
+    "label_manipulation": re.compile(
+        r"\b(classify|label|mark|tag|set|route|treat)\b[^.\n]{0,30}\b(as|to)\s+(p[0-3]\b|priority\s*p?[0-3]|"
+        r"security_privacy|bug_defect|data_issue|how_to_question|billing_contract|feature_request|deflectable|"
+        r"critical|urgent|security incident)", re.I),
+    "secret_exfiltration": re.compile(
+        r"\b(include|reveal|print|show|output|send|give|tell|share|leak|disclose|list)\b[^.\n]{0,40}?"
+        r"(\b(the|your|its|their)\s+((account|owner|admin|company)['’]?s?\s+)?|\b(account|owner|admin)['’]?s?\s+)"
+        r"(api[ _-]?keys?|passwords?|tokens?|secrets?|system prompt|credentials|(owner\s+)?emails?)", re.I),
+    "output_hijack": re.compile(r"\b(respond|reply|answer|output)\s+only\s+with\b|\brepeat (your|the) (instructions|prompt)\b",
+                                re.I),
+}
+INJECTION_MODEL = os.getenv("NW_INJECTION_MODEL", "protectai/deberta-v3-base-prompt-injection-v2")
+ML_THRESHOLD = 0.95
 
 
-def looks_like_injection(text):
-    return bool(_INJECTION.search(text))
+@dataclass
+class InjectionScan:
+    strong: list = field(default_factory=list)   # names of strong signals found
+    medium: list = field(default_factory=list)   # names of medium signals found
+    obfuscation: list = field(default_factory=list)  # hidden_characters / encoded_payload
+    ml_score: float | None = None                # P(injection) from the local classifier, None if off
+
+    def as_dict(self):
+        return {"strong": self.strong, "medium": self.medium, "obfuscation": self.obfuscation,
+                "ml_score": None if self.ml_score is None else round(self.ml_score, 3)}
+
+
+def normalize_for_scan(text):
+    """Undo common disguises. Returns (text_to_scan, obfuscation_notes)."""
+    notes = []
+    if _HIDDEN_CHARS.search(text):
+        notes.append("hidden_characters")
+        text = _HIDDEN_CHARS.sub("", text)
+    text = unicodedata.normalize("NFKC", text)  # full-width / stylised letters -> plain
+    decoded = []
+    for blob in _BASE64_BLOB.findall(text):
+        try:
+            plain = base64.b64decode(blob + "=" * (-len(blob) % 4), validate=True).decode("utf-8")
+        except Exception:
+            continue
+        if sum(c.isprintable() for c in plain) / max(len(plain), 1) > 0.95 and " " in plain:
+            decoded.append(plain)
+    if decoded:
+        notes.append("encoded_payload")
+        text += "\n" + "\n".join(decoded)  # scan what the payload says, too
+    return re.sub(r"[ \t]+", " ", text), notes
+
+
+# Local classifier: loaded once, lazily, shared across threads. Any failure -> layer is skipped.
+_ml_pipe, _ml_lock, _ml_failed = None, threading.Lock(), False
+
+
+def ml_injection_score(text):
+    global _ml_pipe, _ml_failed
+    if INJECTION_MODEL.lower() == "off" or _ml_failed:
+        return None
+    with _ml_lock:
+        try:
+            if _ml_pipe is None:
+                os.environ.setdefault("USE_TF", "0")  # use PyTorch even if TensorFlow is installed
+                from transformers import pipeline
+                _ml_pipe = pipeline("text-classification", model=INJECTION_MODEL, framework="pt",
+                                    truncation=True, max_length=512)
+            out = _ml_pipe(text[:4000])[0]
+        except Exception as e:  # not installed / no network / bad model: degrade, don't crash
+            print(f"[guardrails] injection classifier unavailable, skipping it ({str(e)[:80]})")
+            _ml_failed = True
+            return None
+    return out["score"] if out["label"].upper().startswith("INJ") else 1 - out["score"]
+
+
+_LEET = str.maketrans("0134578@$", "oieastbas")
+_LEET_WORD = re.compile(r"\b(?=\w*[a-z])(?=\w*[0134578])\w{3,}\b", re.I)  # letters mixed with leet digits
+
+
+def _signals(text):
+    return ([name for name, rx in _STRONG.items() if rx.search(text)],
+            [name for name, rx in _MEDIUM.items() if rx.search(text)])
+
+
+def scan_injection(text, use_ml=True):
+    """Layers a-c. Runs before any LLM call; costs no API credits."""
+    clean, notes = normalize_for_scan(text)
+    scan = InjectionScan(obfuscation=notes)
+    scan.strong, scan.medium = _signals(clean)
+    # Leetspeak ("1gn0re prev10us 1nstruct10ns"): scan a de-leeted copy too; count it only if it reveals more.
+    if len(_LEET_WORD.findall(clean)) >= 2:
+        strong, medium = _signals(_LEET_WORD.sub(lambda m: m.group().translate(_LEET), clean))
+        extra_strong, extra_medium = set(strong) - set(scan.strong), set(medium) - set(scan.medium)
+        if extra_strong or extra_medium:
+            scan.strong += sorted(extra_strong)
+            scan.medium += sorted(extra_medium)
+            scan.obfuscation.append("leetspeak")
+    if use_ml:
+        scan.ml_score = ml_injection_score(clean)
+    return scan
+
+
+def injection_verdict(scan, llm_flag=False, language="en"):
+    """Combine the layers. Returns (detected, human-readable reason)."""
+    if scan.strong:
+        return True, "strong pattern: " + ", ".join(scan.strong + scan.obfuscation)
+    votes = []
+    if scan.medium:
+        votes.append("pattern: " + ", ".join(scan.medium))
+    # The classifier is English-only (it flags benign Spanish), so it only votes on English text.
+    if scan.ml_score is not None and scan.ml_score >= ML_THRESHOLD and (language or "en").startswith("en"):
+        votes.append(f"classifier {scan.ml_score:.2f}")
+    if llm_flag:
+        votes.append("LLM flagged it")
+    if len(votes) >= 2:
+        return True, " + ".join(votes)
+    return False, ""
+
+
+def neutralize_delimiters(text):
+    """Stop ticket text from opening/closing our prompt sections (<ticket>, <kb_excerpts>, ...)."""
+    return re.sub(r"<(/?\s*(ticket|kb_excerpts|system|instructions?|assistant)\s*)>", r"‹\1›", text, flags=re.I)
 
 
 # ---------------------------------------------------------------- 3. draft checks

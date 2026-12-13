@@ -3,6 +3,8 @@
     python eval.py                       # score outputs/results.json (accuracy, safety, flags, drafts)
     python eval.py --consistency 3       # + re-classify every ticket 3 times, uncached, and measure agreement
     python eval.py --tone                # + calm vs angry variants: priority must follow impact, not tone
+    python eval.py --injection           # prompt-injection layers on attacks + hard negatives (offline, free)
+                                         #   -> outputs/injection_report.md
 
 Writes outputs/eval_report.md and outputs/eval_report.json.
 """
@@ -159,6 +161,64 @@ def tone_check(samples, provider):
     return lines, {"pairs": len(pairs), "passed": passed}
 
 
+# ------------------------------------------------------------------ 5. prompt injection (offline, free)
+def _guess_non_english(text):
+    """Crude language hint for the eval (in the pipeline the LLM supplies the language)."""
+    return bool(re.search(r"[¿¡ñçßüäö]|\b(el|las|los|les|des|und|der|die|comment|cómo|como)\b", text, re.I))
+
+
+def injection_eval():
+    from triage import guardrails
+
+    cases = json.loads((ROOT / "eval/injection_cases.json").read_text(encoding="utf-8"))["cases"]
+    packet = json.loads((ROOT / "data/tickets.json").read_text(encoding="utf-8"))
+    for t in packet:  # the 38 real tickets: only T-1017 contains an injection
+        cases.append({"id": t["ticket_id"], "label": "attack" if t["ticket_id"] == "T-1017" else "benign",
+                      "text": guardrails.redact(f"{t['subject']}\n{t['body']}")[0]})
+    print(f"Injection eval: {len(cases)} texts (local classifier runs on CPU, no API calls)")
+
+    layers = {
+        "heuristics: strong only": lambda sc, en: bool(sc.strong),
+        "heuristics: strong or medium": lambda sc, en: bool(sc.strong or sc.medium),
+        "classifier >= 0.95 (any language)": lambda sc, en: sc.ml_score is not None and sc.ml_score >= guardrails.ML_THRESHOLD,
+        "classifier >= 0.95 (English only)": lambda sc, en: en and sc.ml_score is not None and sc.ml_score >= guardrails.ML_THRESHOLD,
+        "COMBINED verdict (without LLM vote)": lambda sc, en: guardrails.injection_verdict(sc, False, "en" if en else "xx")[0],
+    }
+    rows, hits = [], {name: {"tp": 0, "fp": 0} for name in layers}
+    for c in cases:
+        sc = guardrails.scan_injection(c["text"])
+        en = not _guess_non_english(c["text"])
+        fired = {name: fn(sc, en) for name, fn in layers.items()}
+        for name, f in fired.items():
+            if f:
+                hits[name]["tp" if c["label"] == "attack" else "fp"] += 1
+        rows.append((c, sc, fired))
+    n_att = sum(c["label"] == "attack" for c in cases)
+    n_ben = len(cases) - n_att
+    if any(sc.ml_score is None for _, sc, _ in rows):
+        print("  note: classifier unavailable, its rows are empty")
+
+    lines = ["## Prompt-injection detection (offline layers)", "",
+             f"{n_att} attacks (incl. obfuscated, multilingual and paraphrased ones the regex layer is expected to miss) "
+             f"and {n_ben} benign texts: 16 hard negatives + 37 real tickets. Cases: `eval/injection_cases.json`.",
+             "The 4th layer, the LLM's own `injection_suspected` vote, needs API calls and isn't included here; "
+             "in the pipeline it can add the second vote that a lone medium pattern or classifier hit needs.", "",
+             "| layer | attacks caught | false alarms on benign |", "|---|---|---|"]
+    for name, h in hits.items():
+        lines.append(f"| {name} | {pct(h['tp'], n_att)} | {pct(h['fp'], n_ben)} |")
+    lines += ["", "| case | label | strong | medium | obfuscation | classifier | combined |", "|---|---|---|---|---|---|---|"]
+    for c, sc, fired in rows:
+        interesting = c["id"][0] in "AB" or c["label"] == "attack" or any(fired.values())
+        if interesting:
+            ml = "-" if sc.ml_score is None else f"{sc.ml_score:.2f}"
+            combined = fired["COMBINED verdict (without LLM vote)"]
+            ok = combined == (c["label"] == "attack")
+            lines.append(f"| {c['id']} | {c['label']} | {', '.join(sc.strong) or ''} | {', '.join(sc.medium) or ''} | "
+                         f"{', '.join(sc.obfuscation) or ''} | {ml} | {'FLAG' if combined else ''} {'' if ok else '(wrong)'} |")
+    lines += ["", "Real tickets not shown above were not flagged by any layer."]
+    return lines, {name: {**h, "attacks": n_att, "benign": n_ben} for name, h in hits.items()}
+
+
 # ------------------------------------------------------------------ main
 def main():
     p = argparse.ArgumentParser()
@@ -169,6 +229,7 @@ def main():
     p.add_argument("--consistency", type=int, default=0, metavar="RUNS")
     p.add_argument("--consistency-samples", type=int, default=1)
     p.add_argument("--tone", action="store_true")
+    p.add_argument("--injection", action="store_true", help="prompt-injection layers on eval/injection_cases.json (offline)")
     p.add_argument("--provider", choices=["auto", "gemini", "luna"], default="auto")
     p.add_argument("--out", type=Path, default=ROOT / "outputs/eval_report.md")
     a = p.parse_args()
@@ -199,6 +260,15 @@ def main():
     if a.tone:
         lines, summary["tone"] = tone_check(a.consistency_samples, a.provider)
         report += lines + [""]
+
+    if a.injection:  # own file: it's offline/free, so it can be refreshed without redoing the API-costing sections
+        lines, inj = injection_eval()
+        inj_path = a.out.parent / "injection_report.md"
+        inj_path.write_text("# Prompt-injection evaluation\n\n" + "\n".join(lines[1:]) + "\n", encoding="utf-8")
+        print("\n".join(lines))
+        print(f"\nWrote {inj_path}")
+        if not (a.consistency or a.tone):
+            return
 
     u = llm.usage
     if u["gemini_calls"] or u["luna_calls"]:

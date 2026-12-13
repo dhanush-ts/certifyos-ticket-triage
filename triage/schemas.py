@@ -73,6 +73,7 @@ class TicketResult(BaseModel):
     reasoning: str | None = None
     language: str | None = None
     flags: list[str] = []
+    injection_scan: dict = {}          # what each injection-detection layer saw
     kb_chunks: list[dict] = []          # [{chunk_id, sim}]
     related_tickets: list[str] = []
     draft: str | None = None

@@ -8,6 +8,7 @@
 """
 import hashlib
 import json
+import logging
 import random
 import re
 import sys
@@ -20,6 +21,11 @@ from google.genai import types
 from pydantic import BaseModel, ValidationError
 
 from . import config
+
+# Gemini 2.5 replies carry a "thought_signature" part next to the JSON. The SDK warns about
+# it on every call while it builds response.parsed internally. It's harmless, so hide only that message.
+logging.getLogger("google_genai.types").addFilter(
+    lambda record: "non-text parts in the response" not in record.getMessage())
 
 
 class LLMError(Exception):
@@ -115,7 +121,10 @@ def _call_gemini(system, user, schema, temperature):
     _count(gemini_calls=1,
            input_tokens=(meta.prompt_token_count or 0) if meta else 0,
            output_tokens=((meta.candidates_token_count or 0) + (meta.thoughts_token_count or 0)) if meta else 0)
-    return resp.text or ""
+    # Read the answer parts ourselves. resp.text warns when the reply also carries
+    # thinking metadata ("thought_signature"), which we never need.
+    parts = (resp.candidates[0].content.parts or []) if resp.candidates and resp.candidates[0].content else []
+    return "".join(p.text for p in parts if p.text and not p.thought)
 
 
 def _strict_schema(schema):

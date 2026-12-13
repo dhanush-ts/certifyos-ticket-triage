@@ -167,7 +167,10 @@ def ml_injection_score(text):
         try:
             if _ml_pipe is None:
                 os.environ.setdefault("USE_TF", "0")  # use PyTorch even if TensorFlow is installed
+                os.environ.setdefault("HF_HUB_DISABLE_PROGRESS_BARS", "1")
                 from transformers import pipeline
+                from transformers.utils import logging as hf_logging
+                hf_logging.set_verbosity_error()  # hide "Device set to use cpu" and similar info lines
                 _ml_pipe = pipeline("text-classification", model=INJECTION_MODEL, framework="pt",
                                     truncation=True, max_length=512)
             out = _ml_pipe(text[:4000])[0]

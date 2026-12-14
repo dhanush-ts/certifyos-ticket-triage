@@ -53,11 +53,22 @@ Gap: the flags catch few of the remaining *confident* label disagreements; there
 - **The verbatim-quote check** is cheap and deterministic; it can over-flag a correct paraphrase, but only in
   the safe direction.
 
-**Label disagreements:** the bug_defect / data_issue line is the hard one. Rule 2 now says: intended
-behaviour (a deliberate hold or review, or a delay caused by an outside party) is not a bug, but if the KB says
-the thing is stuck, broken or failing, it is. That fixed T-1014 and T-1020 (3/3 runs each). The one official
-miss is T-1004 (a bank feed Delayed past the KB's 3-day window, so "delay" or "failing" both fit), argued both
-ways in [eval.md](eval.md). Its priority (P1) and routing are correct.
+**Label disagreements: bug_defect vs data_issue.** The taxonomy says bug_defect = "the product is behaving
+incorrectly", data_issue = "a specific record… needs investigation". Three tickets sit on that line, and fixing
+one moved another, so rule 2 now spells out the difference: *intended behaviour (a deliberate hold or review,
+or a delay caused by an outside party) is not a bug; but if the KB says the thing is stuck, broken or failing,
+it is bug_defect even if it looks like a delay.*
+
+| Ticket | What the KB says | Official | Before rule 2 | After |
+|---|---|---|---|---|
+| T-1014 $48k payment "Held for review" | large first payments "may be held for review" (intended) | data_issue | often bug_defect ("stuck") | data_issue, 3/3 |
+| T-1020 import "Processing" for 6 h | over 2 hours "it's probably stuck" | bug_defect | bug_defect (but 0/3 with only the "intended behaviour" half) | bug_defect, 3/3 |
+| T-1004 bank feed "Delayed" 6 days | Delayed = "your bank hasn't sent"; over 3 business days, open a ticket and "we'll escalate" | data_issue | bug_defect | 1/3: **the one official miss** |
+
+**The 1 miss out of 12 (T-1004, category only).** The feed's delay comes from the bank (an outside party,
+so data_issue), but it is twice the KB's normal 3-day window and the KB tells the customer to escalate, which
+reads as "failing" (bug_defect). Both readings fit the KB, so the model splits between them; the case is argued
+both ways in [eval.md](eval.md). Its priority (P1), area (bank_feeds) and routing to a human are correct.
 
 **Cost and latency** (GLM 5.3 at $0.40 / $1.33 per 1M tokens; checked against the RouterHub balance):
 
@@ -72,32 +83,11 @@ Embeddings (Gemini) cost a fraction of a cent: an unchanged KB is never re-embed
 this exercise cost $1.15 in total. Retries, a daily-quota circuit breaker and the fallback chain
 (GLM → Gemini → Luna) absorbed provider 503s and quota exhaustion with zero failed tickets.
 
-**Lesson: models change under a fixed name.** The same code and prompt gave different answers once the
-provider swapped the model behind `gemini-2.5-flash`. In production: pin exact model versions, log which model
-answered each call, and re-run the eval (`eval.py`) before any model or prompt change ships.
-
 **At 10× / 100×**
 - **Quotas:** paid tier, queue, per-provider rate limits and circuit breakers.
 - **Cost:** adaptive voting (1 call when clear, 3 when uncertain).
 - **KB growth:** pgvector, hybrid BM25 + embeddings, a reranker.
 - **Outage storms:** cluster duplicates (T-1009 ↔ T-1034 are already linked) and answer the incident once.
-
-**Production deployment.** The same pipeline code, made event-driven: *helpdesk webhook → API → queue →
-stateless workers → write back.* Tickets are asynchronous, so seconds of latency are fine. The queue keeps
-the helpdesk independent of LLM outages and absorbs spikes. Shown on Google Cloud (the embeddings are
-Gemini); the same shape maps to AWS as API Gateway → SQS → Lambda/ECS, with Bedrock for the model:
-
-| Piece | Runs on | Why |
-|---|---|---|
-| Webhook intake | Cloud Run (FastAPI) | validates, enqueues, returns in ms; scales to zero |
-| Queue | Pub/Sub | retries + dead-letter queue; a failed ticket is never lost |
-| Workers | Cloud Run, the `triage` package + DeBERTa in the image | stateless, autoscaled, capped by LLM quota |
-| LLM | a model hosted in our cloud account (e.g. Vertex AI), re-validated with `eval.py` | paid quota, SLA, data stays in region; GLM via a third-party router is fine for this demo's fictional data, not for real customers |
-| Results, audit, KB vectors | Cloud SQL Postgres + pgvector | one database for everything |
-| Embedding cache, rate limits | Memorystore (Redis) | shared across workers (replaces the local file) |
-| KB | Markdown in git | reviewed like code; CI re-embeds on merge |
-| Secrets | Secret Manager | no keys in code or images |
-| Observability | Cloud Monitoring + LLM traces (e.g. Langfuse) | every prompt, vote and decision traceable |
 
 Results go back to the helpdesk as tags, an internal note and a suggested macro. Auto-send is enabled per
 category only after shadow mode shows precision ≥ 98%.

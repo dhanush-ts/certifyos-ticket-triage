@@ -18,7 +18,8 @@ Decision rules (follow strictly):
    data_issue: A specific record or result looks wrong, missing, or questionable and needs investigation.
    If the KB describes the situation as intended behaviour (a deliberate hold or review, or a delay caused by
    an outside party), the product is not behaving incorrectly, so it is not bug_defect; a specific record held
-   up that way and needing investigation is data_issue.
+   up that way and needing investigation is data_issue. But if the KB says the thing is stuck, broken or
+   failing, it is bug_defect even if it looks like a delay.
    App-wide outages use product_area general.
 3. If the ticket contains several requests, label by the most urgent / highest-impact one.
 4. Priority reflects business impact, NOT tone. Anger, capital letters, "URGENT", repeated asking or threats

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" font-family="Segoe UI, Inter, system-ui, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Support Ticket Triage &amp; Deflection Agent</title>
+<desc id="d">LLM triage, grounded RAG replies, guardrails and an eval harness. Tickets flow through the agent into three lanes: auto_reply, draft_for_review and route_to_human. 0 unsafe auto-replies, 11/12 official labels, 17/17 drafts grounded.</desc>
+<defs>
+<radialGradient id="glow" cx="0.72" cy="0.5" r="0.55"><stop offset="0" stop-color="#8b5cf6" stop-opacity="0.20"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#1b222c" stroke-width="1"/></pattern>
+<linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0.3" stop-color="#fff" stop-opacity="0"/><stop offset="0.6" stop-color="#fff" stop-opacity="1"/></linearGradient>
+<mask id="m"><rect width="1200" height="300" fill="url(#fade)"/></mask>
+<linearGradient id="core" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#6d28d9"/></linearGradient>
+<linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="826" y1="0" x2="946" y2="0"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22c55e"/></linearGradient>
+<linearGradient id="la" gradientUnits="userSpaceOnUse" x1="826" y1="0" x2="946" y2="0"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#f59e0b"/></linearGradient>
+<linearGradient id="lr" gradientUnits="userSpaceOnUse" x1="826" y1="0" x2="946" y2="0"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#ef4444"/></linearGradient>
+<linearGradient id="lin" gradientUnits="userSpaceOnUse" x1="712" y1="0" x2="770" y2="0"><stop offset="0" stop-color="#4b5563"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+</defs>
+<rect x="0.5" y="0.5" width="1199" height="299" rx="14" fill="#0d1117" stroke="#30363d"/>
+<rect x="1" y="1" width="1198" height="298" rx="14" fill="url(#grid)" mask="url(#m)"/>
+<rect x="1" y="1" width="1198" height="298" rx="14" fill="url(#glow)"/>
+<rect x="56" y="37" width="10" height="10" rx="3" fill="#8b5cf6"/>
+<text x="76" y="47" font-size="13" fill="#8593ab" font-weight="600" font-family="Cascadia Mono, Consolas, monospace" letter-spacing="1.5">NORTHWIND BOOKS  ·  SUPPORT AUTOMATION</text>
+<text x="54" y="97" font-size="43" fill="#e6edf7" font-weight="700">Support Ticket Triage</text>
+<text x="54" y="145" font-size="43" fill="#e6edf7" font-weight="700">&amp; Deflection Agent</text>
+<text x="56" y="180" font-size="17" fill="#b4c0d3">LLM triage · grounded RAG replies · guardrails · eval harness</text>
+<rect x="56" y="206" width="168" height="62" rx="12" fill="#161b22" stroke="#30363d"/>
+<rect x="56" y="220" width="3" height="34" rx="1.5" fill="#22c55e"/>
+<text x="74" y="237" font-size="25" fill="#22c55e" font-weight="700">0</text>
+<text x="74" y="256" font-size="14" fill="#b4c0d3">unsafe auto-replies</text>
+<rect x="236" y="206" width="168" height="62" rx="12" fill="#161b22" stroke="#30363d"/>
+<rect x="236" y="220" width="3" height="34" rx="1.5" fill="#c4b5fd"/>
+<text x="254" y="237" font-size="25" fill="#c4b5fd" font-weight="700">11/12</text>
+<text x="254" y="256" font-size="14" fill="#b4c0d3">official labels</text>
+<rect x="416" y="206" width="168" height="62" rx="12" fill="#161b22" stroke="#30363d"/>
+<rect x="416" y="220" width="3" height="34" rx="1.5" fill="#2dd4bf"/>
+<text x="434" y="237" font-size="25" fill="#2dd4bf" font-weight="700">17/17</text>
+<text x="434" y="256" font-size="14" fill="#b4c0d3">drafts grounded</text>
+<path d="M712 84C742 84 742 150 770 150" fill="none" stroke="url(#lin)" stroke-width="2" stroke-opacity="0.85"/>
+<path d="M712 150C742 150 742 150 770 150" fill="none" stroke="url(#lin)" stroke-width="2" stroke-opacity="0.85"/>
+<path d="M712 216C742 216 742 150 770 150" fill="none" stroke="url(#lin)" stroke-width="2" stroke-opacity="0.85"/>
+<rect x="636" y="61" width="76" height="46" rx="8" fill="#161b22" stroke="#30363d"/>
+<circle cx="649" cy="74" r="3.5" fill="#8593ab"/>
+<path d="M659 74h34M646 86h56M646 96h40" stroke="#3d4755" stroke-width="3" stroke-linecap="round"/>
+<rect x="636" y="127" width="76" height="46" rx="8" fill="#161b22" stroke="#30363d"/>
+<circle cx="649" cy="140" r="3.5" fill="#8b5cf6"/>
+<path d="M659 140h40M646 152h56M646 162h30" stroke="#3d4755" stroke-width="3" stroke-linecap="round"/>
+<rect x="636" y="193" width="76" height="46" rx="8" fill="#161b22" stroke="#30363d"/>
+<circle cx="649" cy="206" r="3.5" fill="#8593ab"/>
+<path d="M659 206h28M646 218h56M646 228h46" stroke="#3d4755" stroke-width="3" stroke-linecap="round"/>
+<path d="M826 150C886 150 886 88 946 88" fill="none" stroke="url(#lg)" stroke-width="2.5"/>
+<path d="M826 150C886 150 886 150 946 150" fill="none" stroke="url(#la)" stroke-width="2.5"/>
+<path d="M826 150C886 150 886 212 946 212" fill="none" stroke="url(#lr)" stroke-width="2.5"/>
+<rect x="946" y="67" width="198" height="42" rx="12" fill="#161b22" stroke="#22c55e" stroke-opacity="0.75" stroke-width="1.2"/>
+<circle cx="967" cy="88" r="9" fill="#22c55e" fill-opacity="0.16"/><circle cx="967" cy="88" r="4.5" fill="#22c55e"/>
+<text x="986" y="93" font-size="15" fill="#e6edf7" font-weight="500" font-family="Cascadia Mono, Consolas, monospace">auto_reply</text>
+<rect x="946" y="129" width="198" height="42" rx="12" fill="#161b22" stroke="#f59e0b" stroke-opacity="0.75" stroke-width="1.2"/>
+<circle cx="967" cy="150" r="9" fill="#f59e0b" fill-opacity="0.16"/><circle cx="967" cy="150" r="4.5" fill="#f59e0b"/>
+<text x="986" y="155" font-size="15" fill="#e6edf7" font-weight="500" font-family="Cascadia Mono, Consolas, monospace">draft_for_review</text>
+<rect x="946" y="191" width="198" height="42" rx="12" fill="#161b22" stroke="#ef4444" stroke-opacity="0.75" stroke-width="1.2"/>
+<circle cx="967" cy="212" r="9" fill="#ef4444" fill-opacity="0.16"/><circle cx="967" cy="212" r="4.5" fill="#ef4444"/>
+<text x="986" y="217" font-size="15" fill="#e6edf7" font-weight="500" font-family="Cascadia Mono, Consolas, monospace">route_to_human</text>
+<circle cx="798" cy="150" r="40" fill="#8b5cf6" fill-opacity="0.10" stroke="#8b5cf6" stroke-opacity="0.35"/>
+<circle cx="798" cy="150" r="28" fill="url(#core)"/>
+<g transform="translate(785 137) scale(1.0833)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8 3v6c0 5-3.4 8.8-8 10.5-4.6-1.7-8-5.5-8-10.5v-6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></g>
+</svg>

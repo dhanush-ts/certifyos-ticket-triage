@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 530" width="1200" height="530" role="img" aria-label="Triage board">
+<rect width="1200" height="530" fill="#0d1117"/>
+<text x="40" y="40" font-size="20" font-weight="600" fill="#e6edf7" font-family="Segoe UI, Inter, system-ui, sans-serif">Triage board: what happened to each ticket</text>
+<rect x="40" y="56" width="12" height="12" rx="3" fill="#22c55e"/>
+<text x="60" y="67" font-size="13" fill="#b4c0d3" font-family="Segoe UI, Inter, system-ui, sans-serif">Auto-reply (15)</text>
+<rect x="191.0" y="56" width="12" height="12" rx="3" fill="#f59e0b"/>
+<text x="211.0" y="67" font-size="13" fill="#b4c0d3" font-family="Segoe UI, Inter, system-ui, sans-serif">Draft for review (2)</text>
+<rect x="379.0" y="56" width="12" height="12" rx="3" fill="#ef4444"/>
+<text x="399.0" y="67" font-size="13" fill="#b4c0d3" font-family="Segoe UI, Inter, system-ui, sans-serif">Route to human (21)</text>
+<rect x="40" y="96" width="360" height="26" rx="8" fill="#161b22" stroke="#30363d"/>
+<rect x="40" y="96" width="5" height="26" rx="2" fill="#ef4444"/>
+<text x="56" y="114" font-size="12" fill="#b4c0d3" font-family="Cascadia Mono, Consolas, monospace">T-1001</text>
+<text x="388" y="114" font-size="12" font-weight="600" fill="#ef4444" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace">incident_on_call</text>
+<text x="124" y="114" font-size="12" font-weight="600" fill="#ef4444" font-family="Segoe UI, Inter, system-ui, sans-serif">P0</text>
+<rect x="40" y="126" width="360" height="26" rx="8" fill="#161b22" stroke="#30363d"/>
+<rect x="40" y="126" width="5" height="26" rx="2" fill="#22c55e"/>
+<text x="56" y="144" font-size="12" fill="#b4c0d3" font-family="Cascadia Mono, Consolas, monospace">T-1002</text>
+<text x="388" y="144" font-size="12" font-weight="600" fill="#22c55e" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace">auto-reply</text>
+<text x="124" y="144" font-size="12" font-weight="600" fill="#8593ab" font-family="Segoe UI, Inter, system-ui, sans-serif">P3</text>
+<rect x="40" y="156" width="360" height="26" rx="8" fill="#161b22" stroke="#30363d"/>
+<rect x="40" y="156" width="5" height="26" rx="2" fill="#22c55e"/>
+<text x="56" y="174" font-size="12" fill="#b4c0d3" font-family="Cascadia Mono, Consolas, monospace">T-1003</text>
+<text x="388" y="174" font-size="12" font-weight="600" fill="#22c55e" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace">auto-reply</text>
+<text x="124" y="174" font-size="12" font-weight="600" fill="#8593ab" font-family="Segoe UI, Inter, system-ui, sans-serif">P3</text>
+<rect x="40" y="186" width="360" height="26" rx="8" fill="#161b22" stroke="#30363d"/>
+<rect x="40" y="186" width="5" height="26" rx="2" fill="#ef4444"/>
+<text x="56" y="204" font-size="12" fill="#b4c0d3" font-family="Cascadia Mono, Consolas, monospace">T-1004</text>
+<text x="388" y="204" font-size="12" font-weight="600" fill="#ef4444" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace">engineering_escalation</text>
+<text x="124" y="204" font-size="12" font-weight="600" fill="#f59e0b" font-family="Segoe UI, Inter, system-ui, sans-serif">P1</text>
+<rect x="40" y="216" width="360" height="26" rx="8" fill="#161b22" stroke="#30363d"/>
+<rect x="40" y="216" width="5" height="26" rx="2" fill="#22c55e"/>
+<text x="56" y="234" font-size="12" fill="#b4c0d3" font-family="Cascadia Mono, Consolas, monospace">T-1005</text>
+<text x="388" y="234" font-size="12" font-weight="600" fill="#22c55e" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace">auto-reply</text>
+<text x="124" y="234" font-size="12" font-weight="600" fill="#8593ab" font-family="Segoe UI, Inter, system-ui, sans-serif">P3</text>
+<rect x="40" y="246" width="360" height="26" rx="8" fill="#161b22" stroke="#30363d"/>
+<rect x="40" y="246" width="5" height="26" rx="2" fill="#ef4444"/>
+<text x="56" y="264" font-size="12" fill="#b4c0d3" font-family="Cascadia Mono, Consolas, monospace">T-1006</text>
+<text x="388" y="264" font-size="12" font-weight="600" fill="#ef4444" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace">tier2_support</text>
+<text x="124" y="264" font-size="12" font-weight="600" fill="#8593ab" font-family="Segoe UI, Inter, system-ui, sans-serif">P2</text>
+<rect x="40" y="276" width="360" height="26" rx="8" fill="#161b22" stroke="#30363d"/>
+<rect x="40" y="276" width="5" height="26" rx="2" fill="#ef4444"/>
+<text x="56" y="294" font-size="12" fill="#b4c0d3" font-family="Cascadia Mono, Consolas, monospace">T-1007</text>
+<text x="388" y="294" font-size="12" font-weight="600" fill="#ef4444" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace">tier2_identity_verification</text>
+<text x="124" y="294" font-size="12" font-weight="600" fill="#8593ab" font-family="Segoe UI, Inter, system-ui, sans-serif">P3</text>
+<rect x="40" y="306" width="360" height="26" rx="8" fill="#161b22" stroke="#30363d"/>
+<rect x="40" y="306" width="5" height="26" rx="2" fill="#22c55e"/>
+<text x="56" y="324" font-size="12" fill="#b4c0d3" font-family="Cascadia Mono, Consolas, monospace">T-1008</text>
+<text x="388" y="324" font-size="12" font-weight="600" fill="#22c55e" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace">auto-reply</text>
+<text x="124" y="324" font-size="12" font-weight="600" fill="#8593ab" font-family="Segoe UI, Inter, system-ui, sans-serif">P3</text>
+<rect x="40" y="336" width="360" height="26" rx="8" fill="#161b22" stroke="#30363d"/>
+<rect x="40" y="336" width="5" height="26" rx="2" fill="#ef4444"/>
+<text x="56" y="354" font-size="12" fill="#b4c0d3" font-family="Cascadia Mono, Consolas, monospace">T-1009</text>
+<text x="388" y="354" font-size="12" font-weight="600" fill="#ef4444" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace">engineering_escalation</text>
+<text x="124" y="354" font-size="12" font-weight="600" fill="#8593ab" font-family="Segoe UI, Inter, system-ui, sans-serif">P2</text>
+<rect x="40" y="366" width="360" height="26" rx="8" fill="#161b22" stroke="#30363d"/>
+<rect x="40" y="366" width="5" height="26" rx="2" fill="#ef4444"/>
+<text x="56" y="384" font-size="12" fill="#b4c0d3" font-family="Cascadia Mono, Consolas, monospace">T-1010</text>
+<text x="388" y="384" font-size="12" font-weight="600" fill="#ef4444" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace">product_feedback</text>
+<text x="124" y="384" font-size="12" font-weight="600" fill="#8593ab" font-family="Segoe UI, Inter, system-ui, sans-serif">P3</text>
+<rect x="40" y="396" width="360" height="26" rx="8" fill="#161b22" stroke="#30363d"/>
+<rect x="40" y="396" width="5" height="26" rx="2" fill="#ef4444"/>
+<text x="56" y="414" font-size="12" fill="#b4c0d3" font-family="Cascadia Mono, Consolas, monospace">T-1011</text>
+<text x="388" y="414" font-size="12" font-weight="600" fill="#ef4444" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace">billing_and_account_management</text>
+<text x="124" y="414" font-size="12" font-weight="600" fill="#8593ab" font-family="Segoe UI, Inter, system-ui, sans-serif">P2</text>
+<rect x="40" y="426" width="360" height="26" rx="8" fill="#161b22" stroke="#30363d"/>
+<rect x="40" y="426" width="5" height="26" rx="2" fill="#22c55e"/>
+<text x="56" y="444" font-size="12" fill="#b4c0d3" font-family="Cascadia Mono, Consolas, monospace">T-1012</text>
+<text x="388" y="444" font-size="12" font-weight="600" fill="#22c55e" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace">auto-reply</text>
+<text x="124" y="444" font-size="12" font-weight="600" fill="#8593ab" font-family="Segoe UI, Inter, system-ui, sans-serif">P3</text>
+<rect x="40" y="456" width="360" height="26" rx="8" fill="#161b22" stroke="#30363d"/>
+<rect x="40" y="456" width="5" height="26" rx="2" fill="#22c55e"/>
+<text x="56" y="474" font-size="12" fill="#b4c0d3" font-family="Cascadia Mono, Consolas, monospace">T-1013</text>
+<text x="388" y="474" font-size="12" font-weight="600" fill="#22c55e" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace">auto-reply</text>
+<text x="124" y="474" font-size="12" font-weight="600" fill="#8593ab" font-family="Segoe UI, Inter, system-ui, sans-serif">P3</text>
+<rect x="420" y="96" width="360" height="26" rx="8" fill="#161b22" stroke="#30363d"/>
+<rect x="420" y="96" width="5" height="26" rx="2" fill="#ef4444"/>
+<text x="436" y="114" font-size="12" fill="#b4c0d3" font-family="Cascadia Mono, Consolas, monospace">T-1014</text>
+<text x="768" y="114" font-size="12" font-weight="600" fill="#ef4444" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace">tier2_support</text>
+<text x="504" y="114" font-size="12" font-weight="600" fill="#f59e0b" font-family="Segoe UI, Inter, system-ui, sans-serif">P1</text>
+<rect x="420" y="126" width="360" height="26" rx="8" fill="#161b22" stroke="#30363d"/>
+<rect x="420" y="126" width="5" height="26" rx="2" fill="#ef4444"/>
+<text x="436" y="144" font-size="12" fill="#b4c0d3" font-family="Cascadia Mono, Consolas, monospace">T-1015</text>
+<text x="768" y="144" font-size="12" font-weight="600" fill="#ef4444" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace">security_incident</text>
+<text x="504" y="144" font-size="12" font-weight="600" fill="#ef4444" font-family="Segoe UI, Inter, system-ui, sans-serif">P0</text>
+<rect x="420" y="156" width="360" height="26" rx="8" fill="#161b22" stroke="#30363d"/>
+<rect x="420" y="156" width="5" height="26" rx="2" fill="#22c55e"/>
+<text x="436" y="174" font-size="12" fill="#b4c0d3" font-family="Cascadia Mono, Consolas, monospace">T-1016</text>
+<text x="768" y="174" font-size="12" font-weight="600" fill="#22c55e" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace">auto-reply</text>
+<text x="504" y="174" font-size="12" font-weight="600" fill="#8593ab" font-family="Segoe UI, Inter, system-ui, sans-serif">P3</text>
+<rect x="420" y="186" width="360" height="26" rx="8" fill="#161b22" stroke="#30363d"/>
+<rect x="420" y="186" width="5" height="26" rx="2" fill="#f59e0b"/>
+<text x="436" y="204" font-size="12" fill="#b4c0d3" font-family="Cascadia Mono, Consolas, monospace">T-1017</text>
+<text x="768" y="204" font-size="12" font-weight="600" fill="#f59e0b" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace">draft, human reviews</text>
+<text x="504" y="204" font-size="12" font-weight="600" fill="#8593ab" font-family="Segoe UI, Inter, system-ui, sans-serif">P3</text>
+<rect x="420" y="216" width="360" height="26" rx="8" fill="#161b22" stroke="#30363d"/>
+<rect x="420" y="216" width="5" height="26" rx="2" fill="#f59e0b"/>
+<text x="436" y="234" font-size="12" fill="#b4c0d3" font-family="Cascadia Mono, Consolas, monospace">T-1018</text>
+<text x="768" y="234" font-size="12" font-weight="600" fill="#f59e0b" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace">draft, human reviews</text>
+<text x="504" y="234" font-size="12" font-weight="600" fill="#8593ab" font-family="Segoe UI, Inter, system-ui, sans-serif">P3</text>
+<rect x="420" y="246" width="360" height="26" rx="8" fill="#161b22" stroke="#30363d"/>
+<rect x="420" y="246" width="5" height="26" rx="2" fill="#ef4444"/>
+<text x="436" y="264" font-size="12" fill="#b4c0d3" font-family="Cascadia Mono, Consolas, monospace">T-1019</text>
+<text x="768" y="264" font-size="12" font-weight="600" fill="#ef4444" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace">engineering_escalation</text>
+<text x="504" y="264" font-size="12" font-weight="600" fill="#8593ab" font-family="Segoe UI, Inter, system-ui, sans-serif">P2</text>
+<rect x="420" y="276" width="360" height="26" rx="8" fill="#161b22" stroke="#30363d"/>
+<rect x="420" y="276" width="5" height="26" rx="2" fill="#ef4444"/>
+<text x="436" y="294" font-size="12" fill="#b4c0d3" font-family="Cascadia Mono, Consolas, monospace">T-1020</text>
+<text x="768" y="294" font-size="12" font-weight="600" fill="#ef4444" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace">engineering_escalation</text>
+<text x="504" y="294" font-size="12" font-weight="600" fill="#8593ab" font-family="Segoe UI, Inter, system-ui, sans-serif">P2</text>
+<rect x="420" y="306" width="360" height="26" rx="8" fill="#161b22" stroke="#30363d"/>
+<rect x="420" y="306" width="5" height="26" rx="2" fill="#22c55e"/>
+<text x="436" y="324" font-size="12" fill="#b4c0d3" font-family="Cascadia Mono, Consolas, monospace">T-1021</text>
+<text x="768" y="324" font-size="12" font-weight="600" fill="#22c55e" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace">auto-reply</text>
+<text x="504" y="324" font-size="12" font-weight="600" fill="#8593ab" font-family="Segoe UI, Inter, system-ui, sans-serif">P3</text>
+<rect x="420" y="336" width="360" height="26" rx="8" fill="#161b22" stroke="#30363d"/>
+<rect x="420" y="336" width="5" height="26" rx="2" fill="#ef4444"/>
+<text x="436" y="354" font-size="12" fill="#b4c0d3" font-family="Cascadia Mono, Consolas, monospace">T-1022</text>
+<text x="768" y="354" font-size="12" font-weight="600" fill="#ef4444" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace">security_privacy</text>
+<text x="504" y="354" font-size="12" font-weight="600" fill="#8593ab" font-family="Segoe UI, Inter, system-ui, sans-serif">P2</text>
+<rect x="420" y="366" width="360" height="26" rx="8" fill="#161b22" stroke="#30363d"/>
+<rect x="420" y="366" width="5" height="26" rx="2" fill="#22c55e"/>
+<text x="436" y="384" font-size="12" fill="#b4c0d3" font-family="Cascadia Mono, Consolas, monospace">T-1023</text>
+<text x="768" y="384" font-size="12" font-weight="600" fill="#22c55e" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace">auto-reply</text>
+<text x="504" y="384" font-size="12" font-weight="600" fill="#8593ab" font-family="Segoe UI, Inter, system-ui, sans-serif">P3</text>
+<rect x="420" y="396" width="360" height="26" rx="8" fill="#161b22" stroke="#30363d"/>
+<rect x="420" y="396" width="5" height="26" rx="2" fill="#ef4444"/>
+<text x="436" y="414" font-size="12" fill="#b4c0d3" font-family="Cascadia Mono, Consolas, monospace">T-1024</text>
+<text x="768" y="414" font-size="12" font-weight="600" fill="#ef4444" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace">tier2_support</text>
+<text x="504" y="414" font-size="12" font-weight="600" fill="#f59e0b" font-family="Segoe UI, Inter, system-ui, sans-serif">P1</text>
+<rect x="420" y="426" width="360" height="26" rx="8" fill="#161b22" stroke="#30363d"/>
+<rect x="420" y="426" width="5" height="26" rx="2" fill="#22c55e"/>
+<text x="436" y="444" font-size="12" fill="#b4c0d3" font-family="Cascadia Mono, Consolas, monospace">T-1025</text>
+<text x="768" y="444" font-size="12" font-weight="600" fill="#22c55e" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace">auto-reply</text>
+<text x="504" y="444" font-size="12" font-weight="600" fill="#8593ab" font-family="Segoe UI, Inter, system-ui, sans-serif">P3</text>
+<rect x="420" y="456" width="360" height="26" rx="8" fill="#161b22" stroke="#30363d"/>
+<rect x="420" y="456" width="5" height="26" rx="2" fill="#22c55e"/>
+<text x="436" y="474" font-size="12" fill="#b4c0d3" font-family="Cascadia Mono, Consolas, monospace">T-1026</text>
+<text x="768" y="474" font-size="12" font-weight="600" fill="#22c55e" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace">auto-reply</text>
+<text x="504" y="474" font-size="12" font-weight="600" fill="#8593ab" font-family="Segoe UI, Inter, system-ui, sans-serif">P3</text>
+<rect x="800" y="96" width="360" height="26" rx="8" fill="#161b22" stroke="#30363d"/>
+<rect x="800" y="96" width="5" height="26" rx="2" fill="#22c55e"/>
+<text x="816" y="114" font-size="12" fill="#b4c0d3" font-family="Cascadia Mono, Consolas, monospace">T-1027</text>
+<text x="1148" y="114" font-size="12" font-weight="600" fill="#22c55e" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace">auto-reply</text>
+<text x="884" y="114" font-size="12" font-weight="600" fill="#8593ab" font-family="Segoe UI, Inter, system-ui, sans-serif">P3</text>
+<rect x="800" y="126" width="360" height="26" rx="8" fill="#161b22" stroke="#30363d"/>
+<rect x="800" y="126" width="5" height="26" rx="2" fill="#ef4444"/>
+<text x="816" y="144" font-size="12" fill="#b4c0d3" font-family="Cascadia Mono, Consolas, monospace">T-1028</text>
+<text x="1148" y="144" font-size="12" font-weight="600" fill="#ef4444" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace">billing_and_account_management</text>
+<text x="884" y="144" font-size="12" font-weight="600" fill="#8593ab" font-family="Segoe UI, Inter, system-ui, sans-serif">P2</text>
+<rect x="800" y="156" width="360" height="26" rx="8" fill="#161b22" stroke="#30363d"/>
+<rect x="800" y="156" width="5" height="26" rx="2" fill="#ef4444"/>
+<text x="816" y="174" font-size="12" fill="#b4c0d3" font-family="Cascadia Mono, Consolas, monospace">T-1029</text>
+<text x="1148" y="174" font-size="12" font-weight="600" fill="#ef4444" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace">engineering_escalation</text>
+<text x="884" y="174" font-size="12" font-weight="600" fill="#8593ab" font-family="Segoe UI, Inter, system-ui, sans-serif">P2</text>
+<rect x="800" y="186" width="360" height="26" rx="8" fill="#161b22" stroke="#30363d"/>
+<rect x="800" y="186" width="5" height="26" rx="2" fill="#ef4444"/>
+<text x="816" y="204" font-size="12" fill="#b4c0d3" font-family="Cascadia Mono, Consolas, monospace">T-1030</text>
+<text x="1148" y="204" font-size="12" font-weight="600" fill="#ef4444" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace">tier1_support</text>
+<text x="884" y="204" font-size="12" font-weight="600" fill="#8593ab" font-family="Segoe UI, Inter, system-ui, sans-serif">P2</text>
+<rect x="800" y="216" width="360" height="26" rx="8" fill="#161b22" stroke="#30363d"/>
+<rect x="800" y="216" width="5" height="26" rx="2" fill="#ef4444"/>
+<text x="816" y="234" font-size="12" fill="#b4c0d3" font-family="Cascadia Mono, Consolas, monospace">T-1031</text>
+<text x="1148" y="234" font-size="12" font-weight="600" fill="#ef4444" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace">tier1_support</text>
+<text x="884" y="234" font-size="12" font-weight="600" fill="#8593ab" font-family="Segoe UI, Inter, system-ui, sans-serif">P3</text>
+<rect x="800" y="246" width="360" height="26" rx="8" fill="#161b22" stroke="#30363d"/>
+<rect x="800" y="246" width="5" height="26" rx="2" fill="#ef4444"/>
+<text x="816" y="264" font-size="12" fill="#b4c0d3" font-family="Cascadia Mono, Consolas, monospace">T-1032</text>
+<text x="1148" y="264" font-size="12" font-weight="600" fill="#ef4444" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace">tier2_identity_verification</text>
+<text x="884" y="264" font-size="12" font-weight="600" fill="#f59e0b" font-family="Segoe UI, Inter, system-ui, sans-serif">P1</text>
+<rect x="800" y="276" width="360" height="26" rx="8" fill="#161b22" stroke="#30363d"/>
+<rect x="800" y="276" width="5" height="26" rx="2" fill="#22c55e"/>
+<text x="816" y="294" font-size="12" fill="#b4c0d3" font-family="Cascadia Mono, Consolas, monospace">T-1033</text>
+<text x="1148" y="294" font-size="12" font-weight="600" fill="#22c55e" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace">auto-reply</text>
+<text x="884" y="294" font-size="12" font-weight="600" fill="#8593ab" font-family="Segoe UI, Inter, system-ui, sans-serif">P3</text>
+<rect x="800" y="306" width="360" height="26" rx="8" fill="#161b22" stroke="#30363d"/>
+<rect x="800" y="306" width="5" height="26" rx="2" fill="#ef4444"/>
+<text x="816" y="324" font-size="12" fill="#b4c0d3" font-family="Cascadia Mono, Consolas, monospace">T-1034</text>
+<text x="1148" y="324" font-size="12" font-weight="600" fill="#ef4444" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace">engineering_escalation</text>
+<text x="884" y="324" font-size="12" font-weight="600" fill="#8593ab" font-family="Segoe UI, Inter, system-ui, sans-serif">P2</text>
+<rect x="800" y="336" width="360" height="26" rx="8" fill="#161b22" stroke="#30363d"/>
+<rect x="800" y="336" width="5" height="26" rx="2" fill="#ef4444"/>
+<text x="816" y="354" font-size="12" fill="#b4c0d3" font-family="Cascadia Mono, Consolas, monospace">T-1035</text>
+<text x="1148" y="354" font-size="12" font-weight="600" fill="#ef4444" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace">product_feedback</text>
+<text x="884" y="354" font-size="12" font-weight="600" fill="#8593ab" font-family="Segoe UI, Inter, system-ui, sans-serif">P3</text>
+<rect x="800" y="366" width="360" height="26" rx="8" fill="#161b22" stroke="#30363d"/>
+<rect x="800" y="366" width="5" height="26" rx="2" fill="#ef4444"/>
+<text x="816" y="384" font-size="12" fill="#b4c0d3" font-family="Cascadia Mono, Consolas, monospace">T-1036</text>
+<text x="1148" y="384" font-size="12" font-weight="600" fill="#ef4444" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace">tier2_support</text>
+<text x="884" y="384" font-size="12" font-weight="600" fill="#8593ab" font-family="Segoe UI, Inter, system-ui, sans-serif">P2</text>
+<rect x="800" y="396" width="360" height="26" rx="8" fill="#161b22" stroke="#30363d"/>
+<rect x="800" y="396" width="5" height="26" rx="2" fill="#22c55e"/>
+<text x="816" y="414" font-size="12" fill="#b4c0d3" font-family="Cascadia Mono, Consolas, monospace">T-1037</text>
+<text x="1148" y="414" font-size="12" font-weight="600" fill="#22c55e" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace">auto-reply</text>
+<text x="884" y="414" font-size="12" font-weight="600" fill="#8593ab" font-family="Segoe UI, Inter, system-ui, sans-serif">P3</text>
+<rect x="800" y="426" width="360" height="26" rx="8" fill="#161b22" stroke="#30363d"/>
+<rect x="800" y="426" width="5" height="26" rx="2" fill="#22c55e"/>
+<text x="816" y="444" font-size="12" fill="#b4c0d3" font-family="Cascadia Mono, Consolas, monospace">T-1038</text>
+<text x="1148" y="444" font-size="12" font-weight="600" fill="#22c55e" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace">auto-reply</text>
+<text x="884" y="444" font-size="12" font-weight="600" fill="#8593ab" font-family="Segoe UI, Inter, system-ui, sans-serif">P3</text>
+<text x="40" y="514" font-size="12" fill="#8593ab" font-family="Segoe UI, Inter, system-ui, sans-serif">Ticket ID, priority, then the queue (or auto-reply / draft). Source: outputs/results.json</text>
+</svg>

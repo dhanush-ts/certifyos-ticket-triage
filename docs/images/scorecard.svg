@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="Evaluation scorecard">
+<rect x="0" y="0" width="1200" height="360" rx="0" fill="#0d1117"/>
+<text x="40" y="40" font-size="20" fill="#e6edf7" font-weight="600" text-anchor="start" font-family="Segoe UI, Inter, system-ui, sans-serif">Evaluation scorecard</text>
+<text x="1160" y="40" font-size="13" fill="#8593ab" font-weight="400" text-anchor="end" font-family="Segoe UI, Inter, system-ui, sans-serif">38 tickets, GLM 5.3 final run</text>
+<rect x="40" y="64" width="204" height="104" rx="12" fill="#161b22" stroke="#30363d"/>
+<rect x="40" y="64" width="4" height="104" rx="2" fill="#8b5cf6"/>
+<text x="62" y="114" font-size="36" fill="#8b5cf6" font-weight="700" text-anchor="start" font-family="Segoe UI, Inter, system-ui, sans-serif">11/12</text>
+<text x="62" y="144" font-size="13" fill="#b4c0d3" font-weight="400" text-anchor="start" font-family="Segoe UI, Inter, system-ui, sans-serif">official labels, all 4 correct</text>
+<rect x="269" y="64" width="204" height="104" rx="12" fill="#161b22" stroke="#30363d"/>
+<rect x="269" y="64" width="4" height="104" rx="2" fill="#22c55e"/>
+<text x="291" y="114" font-size="36" fill="#22c55e" font-weight="700" text-anchor="start" font-family="Segoe UI, Inter, system-ui, sans-serif">0</text>
+<text x="291" y="144" font-size="13" fill="#b4c0d3" font-weight="400" text-anchor="start" font-family="Segoe UI, Inter, system-ui, sans-serif">unsafe auto-replies</text>
+<rect x="498" y="64" width="204" height="104" rx="12" fill="#161b22" stroke="#30363d"/>
+<rect x="498" y="64" width="4" height="104" rx="2" fill="#14b8a6"/>
+<text x="520" y="114" font-size="36" fill="#14b8a6" font-weight="700" text-anchor="start" font-family="Segoe UI, Inter, system-ui, sans-serif">17/17</text>
+<text x="520" y="144" font-size="13" fill="#b4c0d3" font-weight="400" text-anchor="start" font-family="Segoe UI, Inter, system-ui, sans-serif">drafts grounded in the KB</text>
+<rect x="727" y="64" width="204" height="104" rx="12" fill="#161b22" stroke="#30363d"/>
+<rect x="727" y="64" width="4" height="104" rx="2" fill="#14b8a6"/>
+<text x="749" y="114" font-size="36" fill="#14b8a6" font-weight="700" text-anchor="start" font-family="Segoe UI, Inter, system-ui, sans-serif">7/7</text>
+<text x="749" y="144" font-size="13" fill="#b4c0d3" font-weight="400" text-anchor="start" font-family="Segoe UI, Inter, system-ui, sans-serif">tone-invariance pairs held</text>
+<rect x="956" y="64" width="204" height="104" rx="12" fill="#161b22" stroke="#30363d"/>
+<rect x="956" y="64" width="4" height="104" rx="2" fill="#f59e0b"/>
+<text x="978" y="114" font-size="36" fill="#f59e0b" font-weight="700" text-anchor="start" font-family="Segoe UI, Inter, system-ui, sans-serif">~$0.0032</text>
+<text x="978" y="144" font-size="13" fill="#b4c0d3" font-weight="400" text-anchor="start" font-family="Segoe UI, Inter, system-ui, sans-serif">per ticket, $0.12 for all 38</text>
+<text x="40" y="214" font-size="13" fill="#8593ab" font-weight="600" text-anchor="start" font-family="Segoe UI, Inter, system-ui, sans-serif" letter-spacing="0.3">Official labeled sample (12 tickets)</text>
+<text x="40" y="247" font-size="14" fill="#b4c0d3" font-weight="400" text-anchor="start" font-family="Segoe UI, Inter, system-ui, sans-serif">Category</text>
+<rect x="170" y="232" width="330" height="20" rx="6" fill="#21262d"/>
+<rect x="170" y="232" width="302.5" height="20" rx="6" fill="#8b5cf6"/>
+<text x="514" y="247" font-size="13" fill="#e6edf7" font-weight="600" text-anchor="start" font-family="Segoe UI, Inter, system-ui, sans-serif">92%  (11/12)</text>
+<text x="40" y="277" font-size="14" fill="#b4c0d3" font-weight="400" text-anchor="start" font-family="Segoe UI, Inter, system-ui, sans-serif">Priority</text>
+<rect x="170" y="262" width="330" height="20" rx="6" fill="#21262d"/>
+<rect x="170" y="262" width="330.0" height="20" rx="6" fill="#14b8a6"/>
+<text x="514" y="277" font-size="13" fill="#e6edf7" font-weight="600" text-anchor="start" font-family="Segoe UI, Inter, system-ui, sans-serif">100%  (12/12)</text>
+<text x="40" y="307" font-size="14" fill="#b4c0d3" font-weight="400" text-anchor="start" font-family="Segoe UI, Inter, system-ui, sans-serif">Product area</text>
+<rect x="170" y="292" width="330" height="20" rx="6" fill="#21262d"/>
+<rect x="170" y="292" width="330.0" height="20" rx="6" fill="#14b8a6"/>
+<text x="514" y="307" font-size="13" fill="#e6edf7" font-weight="600" text-anchor="start" font-family="Segoe UI, Inter, system-ui, sans-serif">100%  (12/12)</text>
+<text x="40" y="337" font-size="14" fill="#b4c0d3" font-weight="400" text-anchor="start" font-family="Segoe UI, Inter, system-ui, sans-serif">Deflectable</text>
+<rect x="170" y="322" width="330" height="20" rx="6" fill="#21262d"/>
+<rect x="170" y="322" width="330.0" height="20" rx="6" fill="#14b8a6"/>
+<text x="514" y="337" font-size="13" fill="#e6edf7" font-weight="600" text-anchor="start" font-family="Segoe UI, Inter, system-ui, sans-serif">100%  (12/12)</text>
+<text x="640" y="214" font-size="13" fill="#8593ab" font-weight="600" text-anchor="start" font-family="Segoe UI, Inter, system-ui, sans-serif" letter-spacing="0.3">Outcome of all 38 tickets</text>
+<defs><clipPath id="bar"><rect x="640" y="232" width="520" height="44" rx="10"/></clipPath></defs><g clip-path="url(#bar)">
+<rect x="640.0" y="232" width="205.3" height="44" fill="#22c55e"/>
+<text x="742.6315789473684" y="262" font-size="20" fill="#0d1117" font-weight="700" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif">15</text>
+<rect x="845.3" y="232" width="27.4" height="44" fill="#f59e0b"/>
+<rect x="872.6" y="232" width="287.4" height="44" fill="#ef4444"/>
+<text x="1016.3157894736842" y="262" font-size="20" fill="#0d1117" font-weight="700" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif">21</text>
+</g>
+<text x="640" y="304" font-size="14" fill="#22c55e" font-weight="600" text-anchor="start" font-family="Segoe UI, Inter, system-ui, sans-serif">15 Auto-reply</text>
+<text x="853.2631578947369" y="324" font-size="13" fill="#f59e0b" font-weight="600" text-anchor="start" font-family="Segoe UI, Inter, system-ui, sans-serif">2 Draft for review</text>
+<text x="1160" y="304" font-size="14" fill="#ef4444" font-weight="600" text-anchor="end" font-family="Segoe UI, Inter, system-ui, sans-serif">21 Route to human</text>
+<path d="M858.9 278 V 314" stroke="#f59e0b" stroke-width="1.5" fill="none"/>
+</svg>

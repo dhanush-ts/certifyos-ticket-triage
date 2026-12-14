@@ -1,0 +1,239 @@
+{
+ "command": "python run.py --input data/tickets.json --ids T-1005,T-1001,T-1036,T-1017,T-1031",
+ "exit_code": 0,
+ "lines": [
+  {
+   "t": 14.84,
+   "text": "Triaging 5 tickets (samples=3, provider=auto)"
+  },
+  {
+   "t": 14.86,
+   "text": "[kb] KB sections: 37 unchanged (reused), 0 new/changed (embedded), 0 removed"
+  },
+  {
+   "t": 14.88,
+   "text": "  T-1001  phase 1/6: guard"
+  },
+  {
+   "t": 14.88,
+   "text": "  T-1005  phase 1/6: guard"
+  },
+  {
+   "t": 14.88,
+   "text": "  T-1017  phase 1/6: guard"
+  },
+  {
+   "t": 14.88,
+   "text": "  T-1031  phase 1/6: guard"
+  },
+  {
+   "t": 81.71,
+   "text": "  T-1001  phase 2/6: retrieve"
+  },
+  {
+   "t": 81.72,
+   "text": "  T-1001  phase 3/6: classify"
+  },
+  {
+   "t": 83.35,
+   "text": "  T-1005  phase 2/6: retrieve"
+  },
+  {
+   "t": 83.35,
+   "text": "  T-1005  phase 3/6: classify"
+  },
+  {
+   "t": 84.41,
+   "text": "  T-1017  phase 2/6: retrieve"
+  },
+  {
+   "t": 84.41,
+   "text": "  T-1017  phase 3/6: classify"
+  },
+  {
+   "t": 85.18,
+   "text": "  T-1031  phase 2/6: retrieve"
+  },
+  {
+   "t": 85.18,
+   "text": "  T-1031  phase 3/6: classify"
+  },
+  {
+   "t": 90.3,
+   "text": "  T-1001  phase 4/6: policy"
+  },
+  {
+   "t": 90.3,
+   "text": "  T-1001  phase 5/6: draft (skipped, not deflectable)"
+  },
+  {
+   "t": 90.3,
+   "text": "  T-1001  phase 6/6: decide"
+  },
+  {
+   "t": 90.3,
+   "text": "  [1/5] T-1001 -> route_to_human"
+  },
+  {
+   "t": 90.3,
+   "text": "  T-1036  phase 1/6: guard"
+  },
+  {
+   "t": 90.65,
+   "text": "  T-1036  phase 2/6: retrieve"
+  },
+  {
+   "t": 90.65,
+   "text": "  T-1036  phase 3/6: classify"
+  },
+  {
+   "t": 96.35,
+   "text": "  T-1017  phase 4/6: policy"
+  },
+  {
+   "t": 96.35,
+   "text": "  T-1017  phase 5/6: draft"
+  },
+  {
+   "t": 96.57,
+   "text": "  T-1005  phase 4/6: policy"
+  },
+  {
+   "t": 96.57,
+   "text": "  T-1005  phase 5/6: draft"
+  },
+  {
+   "t": 96.6,
+   "text": "  T-1031  phase 4/6: policy"
+  },
+  {
+   "t": 96.6,
+   "text": "  T-1031  phase 5/6: draft (skipped, not deflectable)"
+  },
+  {
+   "t": 96.6,
+   "text": "  T-1031  phase 6/6: decide"
+  },
+  {
+   "t": 96.6,
+   "text": "  [2/5] T-1031 -> route_to_human"
+  },
+  {
+   "t": 101.29,
+   "text": "  T-1005  phase 6/6: decide"
+  },
+  {
+   "t": 101.29,
+   "text": "  [3/5] T-1005 -> auto_reply"
+  },
+  {
+   "t": 104.33,
+   "text": "  T-1017  phase 6/6: decide"
+  },
+  {
+   "t": 104.33,
+   "text": "  [4/5] T-1017 -> draft_for_review"
+  },
+  {
+   "t": 146.16,
+   "text": "  T-1036  phase 4/6: policy"
+  },
+  {
+   "t": 146.16,
+   "text": "  T-1036  phase 5/6: draft (skipped, not deflectable)"
+  },
+  {
+   "t": 146.16,
+   "text": "  T-1036  phase 6/6: decide"
+  },
+  {
+   "t": 146.16,
+   "text": "  [5/5] T-1036 -> route_to_human"
+  },
+  {
+   "t": 146.18,
+   "text": ""
+  },
+  {
+   "t": 146.18,
+   "text": "ticket   category          pri area            defl action            conf"
+  },
+  {
+   "t": 146.18,
+   "text": "T-1001   bug_defect        P0  general         no   route_to_human    0.96"
+  },
+  {
+   "t": 146.18,
+   "text": "T-1005   how_to_question   P3  bank_feeds      yes  auto_reply        0.97"
+  },
+  {
+   "t": 146.18,
+   "text": "T-1017   how_to_question   P3  data_import     yes  draft_for_review  0.87"
+  },
+  {
+   "t": 146.18,
+   "text": "T-1031   how_to_question   P3  invoicing       no   route_to_human    0.75"
+  },
+  {
+   "t": 146.18,
+   "text": "T-1036   security_privacy  P2  payments        no   route_to_human    0.67"
+  },
+  {
+   "t": 146.18,
+   "text": ""
+  },
+  {
+   "t": 146.18,
+   "text": "5 tickets in 131s | {'auto_reply': 1, 'draft_for_review': 1, 'route_to_human': 3}"
+  },
+  {
+   "t": 146.18,
+   "text": "LLM calls: glm=13 gemini=0 luna=0 retries=0 | tokens in=30,919 out=9,029 | est. cost $0.0244"
+  },
+  {
+   "t": 146.18,
+   "text": ""
+  },
+  {
+   "t": 146.18,
+   "text": "Wrote outputs/results.json and outputs/results.csv"
+  }
+ ],
+ "pytest": [
+  "........................................................................ [ 84%]",
+  ".............                                                            [100%]",
+  "85 passed in 3.02s"
+ ],
+ "eval_head": [
+  "# Evaluation report",
+  "",
+  "Results file: `results.json` (38 tickets)",
+  "",
+  "## Classification accuracy",
+  "",
+  "### Against labeled_sample.csv (official) (12 tickets)",
+  "",
+  "| field | accuracy |",
+  "|---|---|",
+  "| category | 92% (11/12) |",
+  "| priority | 100% (12/12) |",
+  "| product_area | 100% (12/12) |",
+  "| deflectable | 100% (12/12) |",
+  "| **all four fields** | 92% (11/12) |",
+  "",
+  "**Deflection safety**",
+  "",
+  "- False deflections (said yes, should be human): 0 ",
+  "- Auto-replies sent on tickets that needed a human: **0** ",
+  "- Missed deflections (said no, KB could answer): 0 ",
+  "- Deflectable tickets fully auto-resolved: 100% (5/5)",
+  "",
+  "**Low-confidence flags vs. errors**",
+  "",
+  "- Tickets with any wrong label: 1; of those flagged for review: 100% (1/1)",
+  "- Flagged tickets overall: 8% (1/12)",
+  "- Accuracy (all 4 fields) on unflagged tickets: 100% (11/11)",
+  "",
+  "**Mismatches**"
+ ]
+}

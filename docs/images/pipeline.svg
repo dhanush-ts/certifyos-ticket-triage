@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1036" viewBox="0 0 1200 1036" font-family="Segoe UI, Inter, system-ui, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Triage pipeline: Guard, Retrieve, Classify, Policy, Draft, Decide</title>
+<desc id="d">Tickets and the help-center knowledge base flow through six steps. 1 Guard redacts secrets and detects prompt injection. 2 Retrieve ranks KB sections by embedding similarity. 3 Classify asks the LLM three times and majority-votes. 4 Policy applies hard taxonomy rules. 5 Draft writes a cited reply that code verifies. 6 Decide picks auto_reply, draft_for_review or route_to_human with a queue. Results are written to results.json, results.csv and optionally Jira.</desc>
+<defs>
+<marker id="ah-line" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1.5 1.5L10.5 6L1.5 10.5z" fill="#6e7b91"/></marker>
+<marker id="ah-violet" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1.5 1.5L10.5 6L1.5 10.5z" fill="#8b5cf6"/></marker>
+<marker id="ah-green" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1.5 1.5L10.5 6L1.5 10.5z" fill="#22c55e"/></marker>
+<marker id="ah-amber" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1.5 1.5L10.5 6L1.5 10.5z" fill="#f59e0b"/></marker>
+<marker id="ah-red" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1.5 1.5L10.5 6L1.5 10.5z" fill="#ef4444"/></marker>
+</defs>
+<rect x="0.5" y="0.5" width="1199" height="1035" rx="14" fill="#0d1117" stroke="#30363d"/>
+<text x="48" y="52" font-size="26" fill="#e6edf7" font-weight="700">How one ticket is triaged</text>
+<text x="48" y="78" font-size="15" fill="#b4c0d3">The LLM proposes labels and drafts. Deterministic code redacts, votes, enforces policy and verifies.</text>
+<rect x="868" y="36" width="284" height="34" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+<rect x="884" y="46" width="14" height="14" rx="4" fill="#8b5cf6"/>
+<text x="906" y="58" font-size="14" fill="#b4c0d3">LLM call</text>
+<rect x="986" y="46" width="14" height="14" rx="4" fill="#14b8a6"/>
+<text x="1008" y="58" font-size="14" fill="#b4c0d3">Deterministic code</text>
+<text x="48" y="112" font-size="13" fill="#8593ab" font-weight="700" letter-spacing="2.2">INPUTS</text>
+<rect x="48" y="124" width="344" height="66" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+<g transform="translate(64 144) scale(1.08333)" fill="none" stroke="#5eead4" stroke-width="1.66" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6.5v11" stroke-dasharray="2 2.6"/></g>
+<text x="104" y="153" font-size="15" fill="#e6edf7" font-weight="600" font-family="Cascadia Mono, Consolas, monospace">tickets.json / .csv</text>
+<text x="104" y="174" font-size="14" fill="#b4c0d3">ticket id, subject, body, customer org</text>
+<rect x="428" y="124" width="344" height="66" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+<g transform="translate(444 144) scale(1.08333)" fill="none" stroke="#5eead4" stroke-width="1.66" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 22H20v-4"/><path d="M8.5 7h7M8.5 11h5"/></g>
+<text x="484" y="153" font-size="15" fill="#e6edf7" font-weight="600" font-family="Cascadia Mono, Consolas, monospace">kb/*.md</text>
+<text x="484" y="174" font-size="14" fill="#b4c0d3">8 help-center articles, split into 37 sections</text>
+<rect x="808" y="124" width="344" height="66" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+<g transform="translate(824 144) scale(1.08333)" fill="none" stroke="#c4b5fd" stroke-width="1.66" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l2.1 6.4L19.5 11.5l-6.4 2.1L11 20l-2.1-6.4L2.5 11.5l6.4-2.1z"/><path d="M19.5 2.5v4M17.5 4.5h4"/></g>
+<text x="864" y="153" font-size="15" fill="#e6edf7" font-weight="600">GLM 5.3 → Gemini → Luna</text>
+<text x="864" y="174" font-size="14" fill="#b4c0d3">provider fallback chain, retries with backoff</text>
+<path d="M220 190V237" fill="none" stroke="#6e7b91" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah-line)"/>
+<path d="M600 190V237" fill="none" stroke="#6e7b91" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah-line)"/>
+<path d="M980 190V237" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah-violet)"/>
+<text x="48" y="224" font-size="13" fill="#8593ab" font-weight="700" letter-spacing="2.2">PIPELINE</text>
+<rect x="48" y="240" width="344" height="172" rx="12" fill="#161b22"/>
+<rect x="48" y="240" width="344" height="172" rx="12" fill="#14b8a6" fill-opacity="0.07" stroke="#14b8a6" stroke-width="1.4" stroke-opacity="0.75"/>
+<circle cx="78" cy="271" r="15" fill="#14b8a6"/>
+<text x="78" y="277" font-size="17" fill="#0d1117" font-weight="700" text-anchor="middle">1</text>
+<rect x="326" y="254" width="52" height="22" rx="11" fill="#14b8a6" fill-opacity="0.16" stroke="#14b8a6" stroke-width="1" stroke-opacity="0.7"/>
+<text x="352.0" y="269.5" font-size="12" fill="#5eead4" font-weight="700" text-anchor="middle" letter-spacing="1">CODE</text>
+<text x="104" y="270" font-size="18" fill="#e6edf7" font-weight="700">Guard</text>
+<text x="104" y="290" font-size="13" fill="#8593ab" font-family="Cascadia Mono, Consolas, monospace">triage/guardrails.py</text>
+<circle cx="70" cy="315" r="2.6" fill="#14b8a6"/>
+<text x="82" y="320" font-size="15" fill="#b4c0d3">Redacts card numbers, CVV, API keys,</text>
+<text x="82" y="341" font-size="15" fill="#b4c0d3">passwords, phones before any LLM call</text>
+<circle cx="70" cy="357" r="2.6" fill="#14b8a6"/>
+<text x="82" y="362" font-size="15" fill="#b4c0d3">Layered prompt-injection detection:</text>
+<text x="82" y="383" font-size="15" fill="#b4c0d3">normalize → heuristics → classifier</text>
+<rect x="428" y="240" width="344" height="172" rx="12" fill="#161b22"/>
+<rect x="428" y="240" width="344" height="172" rx="12" fill="#14b8a6" fill-opacity="0.07" stroke="#14b8a6" stroke-width="1.4" stroke-opacity="0.75"/>
+<circle cx="458" cy="271" r="15" fill="#14b8a6"/>
+<text x="458" y="277" font-size="17" fill="#0d1117" font-weight="700" text-anchor="middle">2</text>
+<rect x="706" y="254" width="52" height="22" rx="11" fill="#14b8a6" fill-opacity="0.16" stroke="#14b8a6" stroke-width="1" stroke-opacity="0.7"/>
+<text x="732.0" y="269.5" font-size="12" fill="#5eead4" font-weight="700" text-anchor="middle" letter-spacing="1">CODE</text>
+<text x="484" y="270" font-size="18" fill="#e6edf7" font-weight="700">Retrieve</text>
+<text x="484" y="290" font-size="13" fill="#8593ab" font-family="Cascadia Mono, Consolas, monospace">triage/kb.py</text>
+<circle cx="450" cy="315" r="2.6" fill="#14b8a6"/>
+<text x="462" y="320" font-size="15" fill="#b4c0d3">KB sections ranked by cosine similarity</text>
+<circle cx="450" cy="336" r="2.6" fill="#14b8a6"/>
+<text x="462" y="341" font-size="15" fill="#b4c0d3">Embeddings: <tspan font-family="Cascadia Mono, Consolas, monospace" font-size="14" fill="#5eead4">gemini-embedding-001</tspan></text>
+<circle cx="450" cy="357" r="2.6" fill="#14b8a6"/>
+<text x="462" y="362" font-size="15" fill="#b4c0d3">Best match under <tspan font-family="Cascadia Mono, Consolas, monospace" font-size="14" fill="#5eead4">0.68</tspan> is flagged weak</text>
+<circle cx="450" cy="378" r="2.6" fill="#14b8a6"/>
+<text x="462" y="383" font-size="15" fill="#b4c0d3">Keyword fallback if embeddings fail</text>
+<rect x="808" y="240" width="344" height="172" rx="12" fill="#161b22"/>
+<rect x="808" y="240" width="344" height="172" rx="12" fill="#8b5cf6" fill-opacity="0.07" stroke="#8b5cf6" stroke-width="1.4" stroke-opacity="0.75"/>
+<circle cx="838" cy="271" r="15" fill="#8b5cf6"/>
+<text x="838" y="277" font-size="17" fill="#ffffff" font-weight="700" text-anchor="middle">3</text>
+<rect x="1086" y="254" width="52" height="22" rx="11" fill="#14b8a6" fill-opacity="0.16" stroke="#14b8a6" stroke-width="1" stroke-opacity="0.7"/>
+<text x="1112.0" y="269.5" font-size="12" fill="#5eead4" font-weight="700" text-anchor="middle" letter-spacing="1">CODE</text>
+<rect x="1036" y="254" width="44" height="22" rx="11" fill="#8b5cf6" fill-opacity="0.16" stroke="#8b5cf6" stroke-width="1" stroke-opacity="0.7"/>
+<text x="1058.0" y="269.5" font-size="12" fill="#c4b5fd" font-weight="700" text-anchor="middle" letter-spacing="1">LLM</text>
+<text x="864" y="270" font-size="18" fill="#e6edf7" font-weight="700">Classify ×3 + vote</text>
+<text x="864" y="290" font-size="13" fill="#8593ab" font-family="Cascadia Mono, Consolas, monospace">triage/pipeline.py · prompts.py</text>
+<circle cx="830" cy="315" r="2.6" fill="#8b5cf6"/>
+<text x="842" y="320" font-size="15" fill="#b4c0d3">GLM 5.3 first, then Gemini, then Luna</text>
+<circle cx="830" cy="336" r="2.6" fill="#8b5cf6"/>
+<text x="842" y="341" font-size="15" fill="#b4c0d3">Strict pydantic JSON, 4 taxonomy labels</text>
+<circle cx="830" cy="357" r="2.6" fill="#8b5cf6"/>
+<text x="842" y="362" font-size="15" fill="#b4c0d3">Majority vote per field, ties go safe</text>
+<circle cx="830" cy="378" r="2.6" fill="#8b5cf6"/>
+<text x="842" y="383" font-size="15" fill="#b4c0d3">Early stop when the first 2 votes agree</text>
+<rect x="48" y="474" width="344" height="172" rx="12" fill="#161b22"/>
+<rect x="48" y="474" width="344" height="172" rx="12" fill="#14b8a6" fill-opacity="0.07" stroke="#14b8a6" stroke-width="1.4" stroke-opacity="0.75"/>
+<circle cx="78" cy="505" r="15" fill="#14b8a6"/>
+<text x="78" y="511" font-size="17" fill="#0d1117" font-weight="700" text-anchor="middle">4</text>
+<rect x="326" y="488" width="52" height="22" rx="11" fill="#14b8a6" fill-opacity="0.16" stroke="#14b8a6" stroke-width="1" stroke-opacity="0.7"/>
+<text x="352.0" y="503.5" font-size="12" fill="#5eead4" font-weight="700" text-anchor="middle" letter-spacing="1">CODE</text>
+<text x="104" y="504" font-size="18" fill="#e6edf7" font-weight="700">Policy</text>
+<text x="104" y="524" font-size="13" fill="#8593ab" font-family="Cascadia Mono, Consolas, monospace">pipeline.py · apply_policy</text>
+<circle cx="70" cy="549" r="2.6" fill="#14b8a6"/>
+<text x="82" y="554" font-size="15" fill="#b4c0d3">Taxonomy rules the model can't override</text>
+<circle cx="70" cy="570" r="2.6" fill="#14b8a6"/>
+<text x="82" y="575" font-size="15" fill="#b4c0d3">P0 / P1 always go to a human</text>
+<circle cx="70" cy="591" r="2.6" fill="#14b8a6"/>
+<text x="82" y="596" font-size="15" fill="#b4c0d3">Only <tspan font-family="Cascadia Mono, Consolas, monospace" font-size="14" fill="#5eead4">how_to</tspan> / <tspan font-family="Cascadia Mono, Consolas, monospace" font-size="14" fill="#5eead4">access</tspan> can be deflectable</text>
+<circle cx="70" cy="612" r="2.6" fill="#14b8a6"/>
+<text x="82" y="617" font-size="15" fill="#b4c0d3">Tone can't raise priority</text>
+<rect x="428" y="474" width="344" height="172" rx="12" fill="#161b22"/>
+<rect x="428" y="474" width="344" height="172" rx="12" fill="#8b5cf6" fill-opacity="0.07" stroke="#8b5cf6" stroke-width="1.4" stroke-opacity="0.75"/>
+<circle cx="458" cy="505" r="15" fill="#8b5cf6"/>
+<text x="458" y="511" font-size="17" fill="#ffffff" font-weight="700" text-anchor="middle">5</text>
+<rect x="706" y="488" width="52" height="22" rx="11" fill="#14b8a6" fill-opacity="0.16" stroke="#14b8a6" stroke-width="1" stroke-opacity="0.7"/>
+<text x="732.0" y="503.5" font-size="12" fill="#5eead4" font-weight="700" text-anchor="middle" letter-spacing="1">CODE</text>
+<rect x="656" y="488" width="44" height="22" rx="11" fill="#8b5cf6" fill-opacity="0.16" stroke="#8b5cf6" stroke-width="1" stroke-opacity="0.7"/>
+<text x="678.0" y="503.5" font-size="12" fill="#c4b5fd" font-weight="700" text-anchor="middle" letter-spacing="1">LLM</text>
+<text x="484" y="504" font-size="18" fill="#e6edf7" font-weight="700">Draft</text>
+<text x="484" y="524" font-size="13" fill="#8593ab" font-family="Cascadia Mono, Consolas, monospace">triage/pipeline.py · guardrails.py</text>
+<circle cx="450" cy="549" r="2.6" fill="#8b5cf6"/>
+<text x="462" y="554" font-size="15" fill="#b4c0d3">Runs only if the ticket is deflectable</text>
+<circle cx="450" cy="570" r="2.6" fill="#8b5cf6"/>
+<text x="462" y="575" font-size="15" fill="#b4c0d3">Every fact cites a KB chunk id and a</text>
+<text x="462" y="596" font-size="15" fill="#b4c0d3">verbatim quote</text>
+<circle cx="450" cy="612" r="2.6" fill="#8b5cf6"/>
+<text x="462" y="617" font-size="15" fill="#b4c0d3">Code verifies the quote is in that chunk</text>
+<rect x="808" y="474" width="344" height="172" rx="12" fill="#161b22"/>
+<rect x="808" y="474" width="344" height="172" rx="12" fill="#14b8a6" fill-opacity="0.07" stroke="#14b8a6" stroke-width="1.4" stroke-opacity="0.75"/>
+<circle cx="838" cy="505" r="15" fill="#14b8a6"/>
+<text x="838" y="511" font-size="17" fill="#0d1117" font-weight="700" text-anchor="middle">6</text>
+<rect x="1086" y="488" width="52" height="22" rx="11" fill="#14b8a6" fill-opacity="0.16" stroke="#14b8a6" stroke-width="1" stroke-opacity="0.7"/>
+<text x="1112.0" y="503.5" font-size="12" fill="#5eead4" font-weight="700" text-anchor="middle" letter-spacing="1">CODE</text>
+<text x="864" y="504" font-size="18" fill="#e6edf7" font-weight="700">Decide</text>
+<text x="864" y="524" font-size="13" fill="#8593ab" font-family="Cascadia Mono, Consolas, monospace">triage/pipeline.py</text>
+<circle cx="830" cy="549" r="2.6" fill="#14b8a6"/>
+<text x="842" y="554" font-size="15" fill="#b4c0d3"><tspan font-family="Cascadia Mono, Consolas, monospace" font-size="14" fill="#5eead4">auto_reply</tspan> only if deflectable,</text>
+<text x="842" y="575" font-size="15" fill="#b4c0d3">grounded and nothing is flagged</text>
+<circle cx="830" cy="591" r="2.6" fill="#14b8a6"/>
+<text x="842" y="596" font-size="15" fill="#b4c0d3">Otherwise a draft for review, or a</text>
+<text x="842" y="617" font-size="15" fill="#b4c0d3">human queue with a reason</text>
+<path d="M392 326H425" fill="none" stroke="#6e7b91" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah-line)"/>
+<path d="M772 326H805" fill="none" stroke="#6e7b91" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah-line)"/>
+<path d="M392 560H425" fill="none" stroke="#6e7b91" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah-line)"/>
+<path d="M772 560H805" fill="none" stroke="#6e7b91" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah-line)"/>
+<path d="M980 412V433Q980 443 970 443H230Q220 443 220 453V471" fill="none" stroke="#6e7b91" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah-line)"/>
+<text x="48" y="698" font-size="13" fill="#8593ab" font-weight="700" letter-spacing="2.2">OUTCOMES</text>
+<path d="M980 646V680" fill="none" stroke="#6e7b91" stroke-width="2" stroke-linejoin="round"/>
+<path d="M193 680H980" fill="none" stroke="#6e7b91" stroke-width="2" stroke-linejoin="round"/>
+<path d="M193 680V711" fill="none" stroke="#22c55e" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah-green)"/>
+<path d="M507 680V711" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah-amber)"/>
+<path d="M914 680V711" fill="none" stroke="#ef4444" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah-red)"/>
+<circle cx="980" cy="680" r="3.5" fill="#6e7b91"/>
+<rect x="48" y="714" width="290" height="142" rx="12" fill="#161b22"/>
+<rect x="48" y="714" width="290" height="142" rx="12" fill="#22c55e" fill-opacity="0.07" stroke="#22c55e" stroke-width="1.4" stroke-opacity="0.75"/>
+<circle cx="72" cy="741" r="9" fill="#22c55e" fill-opacity="0.18"/><circle cx="72" cy="741" r="4.5" fill="#22c55e"/>
+<text x="90" y="747" font-size="17" fill="#86efac" font-weight="600" font-family="Cascadia Mono, Consolas, monospace">auto_reply</text>
+<text x="66" y="776" font-size="15" fill="#b4c0d3">Sent straight to the customer.</text>
+<text x="66" y="797" font-size="15" fill="#b4c0d3">Deflectable, every quote verified,</text>
+<text x="66" y="818" font-size="15" fill="#b4c0d3">nothing flagged.</text>
+<rect x="362" y="714" width="290" height="142" rx="12" fill="#161b22"/>
+<rect x="362" y="714" width="290" height="142" rx="12" fill="#f59e0b" fill-opacity="0.07" stroke="#f59e0b" stroke-width="1.4" stroke-opacity="0.75"/>
+<circle cx="386" cy="741" r="9" fill="#f59e0b" fill-opacity="0.18"/><circle cx="386" cy="741" r="4.5" fill="#f59e0b"/>
+<text x="404" y="747" font-size="17" fill="#fcd34d" font-weight="600" font-family="Cascadia Mono, Consolas, monospace">draft_for_review</text>
+<text x="380" y="776" font-size="15" fill="#b4c0d3">A human approves the draft.</text>
+<text x="380" y="797" font-size="15" fill="#b4c0d3">A review flag was raised or a</text>
+<text x="380" y="818" font-size="15" fill="#b4c0d3">grounding check failed.</text>
+<rect x="676" y="714" width="476" height="142" rx="12" fill="#161b22"/>
+<rect x="676" y="714" width="476" height="142" rx="12" fill="#ef4444" fill-opacity="0.07" stroke="#ef4444" stroke-width="1.4" stroke-opacity="0.75"/>
+<circle cx="700" cy="741" r="9" fill="#ef4444" fill-opacity="0.18"/><circle cx="700" cy="741" r="4.5" fill="#ef4444"/>
+<text x="718" y="747" font-size="17" fill="#fca5a5" font-weight="600" font-family="Cascadia Mono, Consolas, monospace">route_to_human</text>
+<text x="694" y="776" font-size="15" fill="#b4c0d3">Not deflectable, or no grounded answer. Routed with a reason to:</text>
+<rect x="694" y="790" width="152" height="24" rx="8" fill="#0d1117" stroke="#ef4444" stroke-width="1" stroke-opacity="0.55"/>
+<text x="770.0" y="806.5" font-size="13.5" fill="#fca5a5" text-anchor="middle" font-family="Cascadia Mono, Consolas, monospace">incident_on_call</text>
+<rect x="854" y="790" width="161" height="24" rx="8" fill="#0d1117" stroke="#ef4444" stroke-width="1" stroke-opacity="0.55"/>
+<text x="934.5" y="806.5" font-size="13.5" fill="#fca5a5" text-anchor="middle" font-family="Cascadia Mono, Consolas, monospace">security_incident</text>
+<rect x="694" y="820" width="202" height="24" rx="8" fill="#0d1117" stroke="#ef4444" stroke-width="1" stroke-opacity="0.55"/>
+<text x="795.0" y="836.5" font-size="13.5" fill="#fca5a5" text-anchor="middle" font-family="Cascadia Mono, Consolas, monospace">engineering_escalation</text>
+<rect x="904" y="820" width="127" height="24" rx="8" fill="#0d1117" stroke="#ef4444" stroke-width="1" stroke-opacity="0.55"/>
+<text x="967.5" y="836.5" font-size="13.5" fill="#fca5a5" text-anchor="middle" font-family="Cascadia Mono, Consolas, monospace">tier2_support</text>
+<text x="1043" y="837" font-size="14" fill="#8593ab">+ 5 more</text>
+<text x="48" y="900" font-size="13" fill="#8593ab" font-weight="700" letter-spacing="2.2">OUTPUTS</text>
+<path d="M193 856V878" fill="none" stroke="#6e7b91" stroke-width="2" stroke-linejoin="round"/>
+<path d="M507 856V878" fill="none" stroke="#6e7b91" stroke-width="2" stroke-linejoin="round"/>
+<path d="M914 856V878" fill="none" stroke="#6e7b91" stroke-width="2" stroke-linejoin="round"/>
+<path d="M193 878H914" fill="none" stroke="#6e7b91" stroke-width="2" stroke-linejoin="round"/>
+<path d="M600 878V911" fill="none" stroke="#6e7b91" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah-line)"/>
+<circle cx="600" cy="878" r="3.5" fill="#6e7b91"/>
+<rect x="48" y="914" width="1104" height="90" rx="14" fill="#161b22" fill-opacity="0.45" stroke="#30363d" stroke-width="1.2"/>
+<rect x="60" y="926" width="336" height="66" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+<g transform="translate(76 946) scale(1.08333)" fill="none" stroke="#e6edf7" stroke-width="1.66" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8l5 5V21a.5.5 0 0 1-.5.5h-12A.5.5 0 0 1 6 21z"/><path d="M14 2.5v5h5M9.5 13h6M9.5 17h6"/></g>
+<text x="116" y="955" font-size="15" fill="#e6edf7" font-weight="600" font-family="Cascadia Mono, Consolas, monospace">outputs/results.json</text>
+<text x="116" y="976" font-size="14" fill="#b4c0d3">full detail: votes, flags, citations, reasons</text>
+<rect x="432" y="926" width="336" height="66" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+<g transform="translate(448 946) scale(1.08333)" fill="none" stroke="#e6edf7" stroke-width="1.66" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 10h18M3 15h18M9.5 4v16"/></g>
+<text x="488" y="955" font-size="15" fill="#e6edf7" font-weight="600" font-family="Cascadia Mono, Consolas, monospace">outputs/results.csv</text>
+<text x="488" y="976" font-size="14" fill="#b4c0d3">one row per ticket</text>
+<rect x="804" y="926" width="336" height="66" rx="12" fill="#161b22" stroke="#6e7b91" stroke-width="1.2" stroke-dasharray="6 5"/>
+<g transform="translate(820 946) scale(1.08333)" fill="none" stroke="#8593ab" stroke-width="1.66" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="17" rx="2.5"/><path d="M8 7.5v8M12 7.5v5M16 7.5v10"/></g>
+<text x="860" y="955" font-size="15" fill="#e6edf7" font-weight="600">Jira issues</text>
+<text x="860" y="976" font-size="14" fill="#b4c0d3">optional · --push-jira · safe to re-run</text>
+</svg>

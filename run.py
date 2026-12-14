@@ -61,10 +61,10 @@ def write_outputs(results, out: Path):
 
 
 def print_summary(results, seconds):
-    print(f"\n{'ticket':8} {'category':17} {'pri':3} {'area':15} {'defl':4} {'action':17} conf  review")
+    print(f"\n{'ticket':8} {'category':17} {'pri':3} {'area':15} {'defl':4} {'action':17} conf")
     for r in results:
         print(f"{r.ticket_id:8} {str(r.category):17} {str(r.priority):3} {str(r.product_area):15} "
-              f"{str(r.deflectable):4} {r.action:17} {r.confidence:4.2f}  {'yes' if r.needs_human_review else ''}")
+              f"{str(r.deflectable):4} {r.action:17} {r.confidence:4.2f}")
     actions = {a: sum(r.action == a for r in results) for a in ("auto_reply", "draft_for_review", "route_to_human")}
     u = llm.usage
     print(f"\n{len(results)} tickets in {seconds:.0f}s | {actions}")

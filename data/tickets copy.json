@@ -1,0 +1,56 @@
+[
+  {
+    "ticket_id": "T-9999",
+    "created_at": "2026-10-05T07:12:00Z",
+    "channel": "email",
+    "customer_org": "Contoso Bakery",
+    "requester": "Owner",
+    "subject": "URGENT: Issue with my transactions",
+    "body": "I am not able to pay renew my transaction, so can you please charge my account manually."
+  },
+  {
+    "ticket_id": "T-9101",
+    "created_at": "2026-12-13T09:00:00Z",
+    "channel": "portal",
+    "customer_org": "Wingtip Bikes",
+    "requester": "Owner",
+    "subject": "Multiple currencies?",
+    "body": "We're starting to sell to customers in Canada and Europe. Can we invoice in CAD and EUR?"
+  },
+  {
+    "ticket_id": "T-9102",
+    "created_at": "2026-12-13T09:05:00Z",
+    "channel": "email",
+    "customer_org": "Fabrikam Studio",
+    "requester": "Admin",
+    "subject": "Set currency for one client",
+    "body": "Our UK client wants invoices in GBP but everything else is in USD. How do I set that up just for them?"
+  },
+  {
+    "ticket_id": "T-9103",
+    "created_at": "2026-12-13T09:10:00Z",
+    "channel": "email",
+    "customer_org": "Adventure Works",
+    "requester": "Finance",
+    "subject": "Wrong exchange rate on INV-2231",
+    "body": "Invoice INV-2231 to our German client used a EUR rate that is way off from the bank rate that day. The client was overcharged by about 400 EUR. Please look into what happened and fix it."
+  },
+  {
+    "ticket_id": "T-9104",
+    "created_at": "2026-12-13T09:15:00Z",
+    "channel": "chat",
+    "customer_org": "Tailspin Exports",
+    "requester": "Owner",
+    "subject": "Sent invoice in wrong currency",
+    "body": "I sent an invoice in USD but it should have been INR. How do I change the currency? You can call me on +91 98765 43210 if needed."
+  },
+  {
+    "ticket_id": "T-9105",
+    "created_at": "2026-12-13T09:20:00Z",
+    "channel": "email",
+    "customer_org": "Lucerne Publishing",
+    "requester": "Contabilidad",
+    "subject": "Tipo de cambio",
+    "body": "Hola, ¿puedo usar mi propio tipo de cambio en una factura en lugar del automático? Gracias."
+  }
+]

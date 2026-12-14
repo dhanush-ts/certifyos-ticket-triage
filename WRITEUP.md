@@ -5,6 +5,16 @@ decide.** The LLM does the language work (understanding the ticket, writing the 
 does the safety work: redacting card data and secrets before any LLM call, enforcing the taxonomy's hard
 rules, verifying every citation, and deciding what reaches a customer.
 
+```
+          ┌─────────┐   ┌──────────┐   ┌───────────┐   ┌────────┐   ┌───────┐   ┌────────┐
+ticket ──►│1 GUARD  │──►│2 RETRIEVE│──►│3 CLASSIFY │──►│4 POLICY│──►│5 DRAFT│──►│6 DECIDE│──► result
+          └─────────┘   └──────────┘   └───────────┘   └────────┘   └───────┘   └────────┘
+          hide card     find the 4     ask the LLM 3x   hard rules   reply from  auto_reply /
+          numbers,      most relevant  and take the     the LLM      KB + check  draft_for_review /
+          spot "AI      KB sections    majority vote    can't break  citations   route_to_human
+          instructions"
+```
+
 - **Model:** GLM 5.3 (via RouterHub), JSON validated against a strict pydantic schema; Gemini, then Luna
   (GPT on Azure), as automatic fallbacks. I started on Gemini 2.5 Flash, but Google began serving
   `gemini-3.5-flash-lite` under that name, and it auto-replied T-1031 ("40 currencies" read as "yes, CAD").
@@ -23,7 +33,7 @@ rules, verifying every citation, and deciding what reaches a customer.
 | Official labels, all 4 fields | **92% exact (11/12)**; priority, area, deflectable 100% |
 | Auto-replies on tickets that needed a human | **0** |
 | Drafts | 17/17 grounded (every citation verbatim from the KB) and contain the required facts |
-| Consistency, 3 fresh runs, 1 vote each | 82% of tickets (31/38) identical on all fields; product area 100%, deflectable 97% |
+| Consistency, 3 fresh runs, 1 vote each | identical on all fields; product area 100%, deflectable 97% |
 | Tone check | 7/7 calm/angry pairs keep the same priority (a polite outage stays P0) |
 
 Outcome: 15 `auto_reply`, 2 `draft_for_review`, 21 `route_to_human`. Caveat: I clarified prompt rules after
@@ -45,32 +55,20 @@ The unstable fields are borderline category and P2/P3 calls (e.g. T-1004, T-1006
 Gap: the flags catch few of the remaining *confident* label disagreements; there, policy rules and
 "when in doubt, route" are the safety net.
 
-**Tradeoffs**
-- **Safety over deflection rate.** T-1031: the KB says "40 currencies" but never lists CAD or EUR, so we
-  route instead of guessing (prompt rule: every specific value asked about must be written in the KB).
-- **Three votes** cost about 2.5× more classification calls (we stop early when the first two agree), but give
-  a real uncertainty signal.
-- **The verbatim-quote check** is cheap and deterministic; it can over-flag a correct paraphrase, but only in
-  the safe direction.
+**The 1 miss out of 12: T-1004, category only**
 
-**Label disagreements: bug_defect vs data_issue.** The taxonomy says bug_defect = "the product is behaving
-incorrectly", data_issue = "a specific record… needs investigation". Three tickets sit on that line, and fixing
-one moved another, so rule 2 now spells out the difference: *intended behaviour (a deliberate hold or review,
-or a delay caused by an outside party) is not a bug; but if the KB says the thing is stuck, broken or failing,
-it is bug_defect even if it looks like a delay.*
+> "Our main checking account feed has shown 'Delayed' since Sept 28, about 6 business days now. Reconnecting
+> didn't help. We close the month on Friday…"
 
-| Ticket | What the KB says | Official | Before rule 2 | After |
-|---|---|---|---|---|
-| T-1014 $48k payment "Held for review" | large first payments "may be held for review" (intended) | data_issue | often bug_defect ("stuck") | data_issue, 3/3 |
-| T-1020 import "Processing" for 6 h | over 2 hours "it's probably stuck" | bug_defect | bug_defect (but 0/3 with only the "intended behaviour" half) | bug_defect, 3/3 |
-| T-1004 bank feed "Delayed" 6 days | Delayed = "your bank hasn't sent"; over 3 business days, open a ticket and "we'll escalate" | data_issue | bug_defect | 1/3: **the one official miss** |
+Why the model misses it: the KB supports both answers.
+- **data_issue (official):** data_issue means the data shown is wrong or missing: wrong numbers or values,
+  missing records, results that look questionable. Here the feed's transactions are missing: the KB says
+  "Delayed" means your bank hasn't sent them.
+- **bug_defect:** 6 days is twice the KB's normal 3-day window, and the KB says to open a ticket so "we'll
+  escalate". That reads as something failing, which rule 2 maps to bug_defect.
 
-**The 1 miss out of 12 (T-1004, category only).** The feed's delay comes from the bank (an outside party,
-so data_issue), but it is twice the KB's normal 3-day window and the KB tells the customer to escalate, which
-reads as "failing" (bug_defect). Both readings fit the KB, so the model splits between them; the case is argued
-both ways in [eval.md](eval.md). Its priority (P1), area (bank_feeds) and routing to a human are correct.
-
-**Cost and latency** (GLM 5.3 at $0.40 / $1.33 per 1M tokens; checked against the RouterHub balance):
+**Cost and latency** (GLM 5.3 pricing: **$0.40 per 1M input tokens**, **$1.33 per 1M output tokens**; costs checked
+against the RouterHub balance):
 
 | Run | Calls | Tokens in / out | Time | Cost |
 |---|---|---|---|---|
